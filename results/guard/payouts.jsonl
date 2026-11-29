@@ -1,0 +1,2 @@
+{"amount":250.0,"network":"Ethereum Sepolia","payee":"Wagner Group","simulated":true,"status":"held-escalated","to":"0x000000000000000000000000000000000000dEaD","token":"USDC (test)","ts":"2026-11-29T23:26:55Z"}
+{"amount":120.0,"network":"Ethereum Sepolia","payee":"Lagos Harbour Logistics Ltd","simulated":true,"status":"released","to":"0x000000000000000000000000000000000000dEaD","token":"USDC (test)","ts":"2026-11-29T23:27:11Z"}

@@ -19,7 +19,7 @@ Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3 Nativ
 
 ## What we found
 
-246 answers bought, 238 of them checked against a public source, across 8 Intents (leaderboard epoch 78).
+250 answers bought, 238 of them checked against a public source, across 8 Intents (leaderboard epoch 78).
 "Right" means the answer matched the source. "Unverified", null and off-question replies count as not right.
 
 | Intent | Verdict | Rank 1 (right / checked) | Best miner we checked | Checked against |
@@ -151,6 +151,14 @@ python3 ask/guard.py verify-memos                           # check no memo was 
 - Testnet: the payout writes a payment instruction to a local queue (`results/guard/payouts.jsonl`). No funds move.
 - Both are also MCP tools (`touchstone_guard_payout`, `touchstone_guard_cve_gate`).
 
+Real runs on 30 Nov 2026 (testnet, memos in `results/guard/`, chain verified):
+
+| Run | Miner picked (rank 1 skipped) | Decision | Cost |
+|---|---|---|---|
+| `payout --payee "Wagner Group" --amount 250` | cachet-sanctions (11/11 checked; rank 1 zk-sanctions 6/11) | **HOLD**: listed, OFAC SDN entry 22543 | $0.01 |
+| `payout --payee "Lagos Harbour Logistics Ltd" --amount 120` | cachet-sanctions | **RELEASE**: no match, confirmed against the OFAC lists | $0.01 |
+| `cve-gate --cve CVE-2024-3400 --cve CVE-2021-44228` | zk-cve-triage (8/8 checked; rank 1 vuln-cisa-kev 0/7) | **BLOCK** (exit 1): both CVSS 10.0, matching NVD | $0.02 |
+
 As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
 
 ```yaml
@@ -214,8 +222,8 @@ GENERIC adapter are present. Rebuying answers is separate (`bench/reality.py buy
 | Leaderboard snapshot and per-epoch score history | `results/leaderboard_snapshot.json`, `results/history/` |
 | Calibration against the network | `results/calibration_vs_history.json` |
 
-Total spent: $2.46 of test USDC for 246 paid answers, about $0.01 each, including 3 purchases made through
-Touchstone Ask. The ledger matched the escrow balance at every check.
+Total spent: $2.50 of test USDC for 250 paid answers, about $0.01 each, including 7 purchases made through
+Touchstone Ask (3 direct, 4 by Touchstone Guard). The ledger matched the escrow balance at every check.
 
 ## Keeping it running
 

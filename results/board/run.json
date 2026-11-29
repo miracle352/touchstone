@@ -1,9 +1,9 @@
 {
  "rows": [
   {
-   "paid_answers": 246,
+   "paid_answers": 250,
    "free_failures": 28,
-   "spent_usd": 2.46,
+   "spent_usd": 2.5,
    "budget_usd": 5.0,
    "labelled_answers": 238,
    "intents": 8,
@@ -13,7 +13,7 @@
    "calibration_within_005": 10,
    "calibration_miners": 18,
    "calibration_spearman": 0.416,
-   "built_at": "2026-11-29T18:08:09Z"
+   "built_at": "2026-11-29T23:28:00Z"
   }
  ],
  "meta": [
