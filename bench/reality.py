@@ -122,7 +122,12 @@ CLAIMS = {
     "Venus is the closest planet to the Sun.": False,          # Mercury
     "The Treaty of Versailles was signed in 1919.": True,
     "Mount Kilimanjaro is in Kenya.": False,                   # Tanzania
-    "Abuja is the capital of Nigeria.": True,                  # since 1991 (used in the Touchstone Ask demo)
+    "Abuja is the capital of Nigeria.": True,
+    "The Nile flows into the Mediterranean Sea.": True,
+    "Lagos is the capital of Ghana.": False,                   # Accra
+    "Water is made of hydrogen and oxygen.": True,
+    "The Eiffel Tower was completed in 1889.": True,
+    "Australia is in the Northern Hemisphere.": False,                  # since 1991 (used in the Touchstone Ask demo)
 }
 
 
@@ -473,6 +478,68 @@ PLAN_TOPUP = {
 }
 
 
+# Dec 1 rerun: fresh questions, miners picked from the LIVE leaderboard at run time (rank 1 moves every few epochs).
+DEC1_DEEP = {  # intents where rank 1 failed or changed: current top 3 + the best-checked miner, 5 questions each
+    "VULNERABILITY_TRIAGE_GENERAL": [{"cve_id": c} for c in
+        ["CVE-2023-4863", "CVE-2023-44487", "CVE-2022-0847", "CVE-2019-11510", "CVE-2023-20198"]],
+    "FACT_CHECK_GENERAL": [{"claim": c} for c in [
+        "The Nile flows into the Mediterranean Sea.", "Lagos is the capital of Ghana.", "Water is made of hydrogen and oxygen.",
+        "The Eiffel Tower was completed in 1889.", "Australia is in the Northern Hemisphere."]],
+    "WEATHER_FORECAST_VERIFY_GENERAL": [{"location": l, "date": d} for l, d in [
+        ("Lagos", "2026-11-27"), ("London", "2026-11-26"), ("Tokyo", "2026-11-25"), ("Nairobi", "2026-11-24"), ("New York", "2026-11-23")]],
+    "SANCTIONS_SCREENING_MATCH_GENERAL": [{"name": n} for n in [
+        "Hamas", "Rosoboronexport", "Korea Kwangson Banking Corp", "Ibadan Solar Supplies Ltd", "Enugu Fresh Bakery"]],
+    "ONCHAIN_TX_LOOKUP_GENERAL": None,  # 5 hashes from a finalized block, fetched at run time
+}
+DEC1_LIGHT = {  # rank 1 held: re-check the current rank 1 only, 4 questions each
+    "ACADEMIC_SEARCH_GENERAL": [{"query": q} for q in [
+        "sickle cell gene therapy", "graph neural networks for drug discovery", "coral reef bleaching", "solid-state battery electrolytes"]],
+    "DNS_RECORD_LOOKUP_GENERAL": [{"name": n, "record_type": t} for n, t in [
+        ("github.com", "MX"), ("cloudflare.com", "AAAA"), ("wikipedia.org", "NS"), ("touchstone-nonexistent-dec1.com", "A")]],
+    "MACRO_ECONOMIC_INDICATOR_GENERAL": [{"indicator": "unemployment rate", "country": c, "year": y} for c, y in [
+        ("Japan", 2023), ("Nigeria", 2023), ("India", 2022), ("Germany", 2022)]],
+}
+
+
+def fresh_tx_hashes(n=5):
+    """n value-carrying transactions from a block ~1 day old (finalized), straight from the public RPC."""
+    def rpc(method, params):
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+        req = urllib.request.Request("https://ethereum-rpc.publicnode.com", data=body, headers={**UA, "content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())["result"]
+    head = int(rpc("eth_blockNumber", []), 16)
+    blk = rpc("eth_getBlockByNumber", [hex(head - 7200), True])
+    txs = [t for t in blk["transactions"] if t.get("to") and int(t["value"], 16) > 0][:n]
+    return [{"tx_hash": t["hash"], "chain": "ethereum"} for t in txs]
+
+
+def dec1_plan():
+    """Pick miners from the live leaderboard (saved to results/leaderboard_snapshot_dec1.json) and build the asks."""
+    with urllib.request.urlopen(urllib.request.Request("https://backend.telegraphprotocol.com/leaderboard/miners", headers=UA), timeout=60) as r:
+        lb = json.loads(r.read())
+    lb["fetched_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    json.dump(lb, open(os.path.join(ROOT, "results", "leaderboard_snapshot_dec1.json"), "w"), indent=1)
+    ev = json.load(open(os.path.join(ROOT, "results", "board", "miners.json")))["rows"]
+
+    def active(intent):
+        return sorted([r for r in lb["intents"].get(intent, []) if r.get("activation_status") == "active"], key=lambda r: r["rank"])
+
+    planned = []
+    for intent, inputs in DEC1_DEEP.items():
+        miners = [r["miner_slug"] for r in active(intent)[:3]]
+        checked = sorted([m for m in ev if m["intent_id"] == intent], key=lambda m: (-m["accuracy_pct"], -m["answers"]))
+        if checked and checked[0]["miner"] not in miners:
+            miners.append(checked[0]["miner"])
+        inputs = inputs if inputs is not None else fresh_tx_hashes()
+        planned += [(intent, m, p) for m in miners for p in inputs]
+    for intent, inputs in DEC1_LIGHT.items():
+        r1 = active(intent)[:1]
+        planned += [(intent, r1[0]["miner_slug"], p) for p in inputs] if r1 else []
+    print(f"[dec1] leaderboard epoch {lb['epoch']}")
+    return planned
+
+
 def topup_plan():
     return [(i, m, p) for i, (miners, inputs) in PLAN_TOPUP.items() for m in miners for p in inputs]
 
@@ -503,6 +570,8 @@ def cmd_buy(a):
         planned = rank1_plan()
     if a.topup:
         planned = topup_plan()
+    if a.dec1:
+        planned = dec1_plan()
     out_p = SOURCES[1]
     done = {key(r) for r in load_answers()}
     todo = [x for x in planned if f"{x[0]}|{x[1]}|{json.dumps(x[2], sort_keys=True)}" not in done]
@@ -514,7 +583,7 @@ def cmd_buy(a):
     with open(out_p, "a") as out:
         for intent, miner, params in todo:
             try:
-                rec = asker.ask(miner, intent=intent, params=params, tag="reality-topup" if a.topup else "reality-rank1" if a.rank1 else "reality-v2")
+                rec = asker.ask(miner, intent=intent, params=params, tag="reality-dec1" if a.dec1 else "reality-topup" if a.topup else "reality-rank1" if a.rank1 else "reality-v2")
             except BudgetExceeded as e:
                 print("[reality] STOP:", e); break
             resp = rec["response"] if isinstance(rec["response"], dict) else {}
@@ -552,6 +621,7 @@ def main():
     b = s.add_parser("buy"); b.add_argument("--run-cap", type=float, default=1.50); b.add_argument("--dry", action="store_true")
     b.add_argument("--rank1", action="store_true", help="only the rank-1 miners the earlier plans missed")
     b.add_argument("--topup", action="store_true", help="more answers from rank 1 + best miner on failing intents")
+    b.add_argument("--dec1", action="store_true", help="Dec 1 rerun: live top miners, fresh questions on all 8 intents")
     a = p.parse_args()
     {"label": cmd_label, "report": cmd_report, "buy": cmd_buy, "score": cmd_score}[a.cmd](a)
 
