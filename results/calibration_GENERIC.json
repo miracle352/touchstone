@@ -1,0 +1,746 @@
+{
+ "epoch": 78,
+ "leaderboard_fetched_at": "2026-11-29T09:24:38Z",
+ "n_answers": 66,
+ "n_failed": 6,
+ "variants": {
+  "nlq+json/sigmoid": {
+   "n_miners": 18,
+   "mae": 0.0838,
+   "max_err": 0.272,
+   "within_0.05": 6,
+   "spearman": 0.061,
+   "per_miner": [
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-cisa-kev",
+     "ours": 0.1661,
+     "leaderboard": 0.188409
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-alpine-secdb",
+     "ours": 0.1602,
+     "leaderboard": 0.165974
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "zk-cve-triage",
+     "ours": 0.0554,
+     "leaderboard": 0.1639
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-circl-cve",
+     "ours": 0.0551,
+     "leaderboard": 0.11835
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "san-os-eu",
+     "ours": 0.0961,
+     "leaderboard": 0.211196
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "cachet-sanctions",
+     "ours": 0.0885,
+     "leaderboard": 0.19197
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.0701,
+     "leaderboard": 0.191605
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0665,
+     "leaderboard": 0.18699
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0593,
+     "leaderboard": 0.236588
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "amanat-weather-risk",
+     "ours": 0.0666,
+     "leaderboard": 0.160324
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "zk-scholar",
+     "ours": 0.0795,
+     "leaderboard": 0.351421
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "sentinel-risk-oracle",
+     "ours": 0.141,
+     "leaderboard": 0.180746
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.1527,
+     "leaderboard": 0.159321
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.165,
+     "leaderboard": 0.154906
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "factwire-fact-check",
+     "ours": 0.1264,
+     "leaderboard": 0.171656
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0899,
+     "leaderboard": 0.162587
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "livecert",
+     "ours": 0.0765,
+     "leaderboard": 0.141468
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "telegraph-verity-intelligence",
+     "ours": 0.0749,
+     "leaderboard": 0.140111
+    }
+   ]
+  },
+  "nlq+json/sigmoid_failed_as_0": {
+   "n_miners": 20,
+   "mae": 0.1017,
+   "max_err": 0.272,
+   "within_0.05": 4,
+   "spearman": -0.033,
+   "per_miner": [
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-cisa-kev",
+     "ours": 0.083,
+     "leaderboard": 0.188409
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-alpine-secdb",
+     "ours": 0.0801,
+     "leaderboard": 0.165974
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "zk-cve-triage",
+     "ours": 0.0554,
+     "leaderboard": 0.1639
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-circl-cve",
+     "ours": 0.0551,
+     "leaderboard": 0.11835
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "san-os-eu",
+     "ours": 0.0961,
+     "leaderboard": 0.211196
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "cachet-sanctions",
+     "ours": 0.0885,
+     "leaderboard": 0.19197
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.0701,
+     "leaderboard": 0.191605
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0665,
+     "leaderboard": 0.18699
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0593,
+     "leaderboard": 0.236588
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "wxf-openmeteo-marine",
+     "ours": 0.0,
+     "leaderboard": 0.186727
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "wxf-openmeteo-aq",
+     "ours": 0.0,
+     "leaderboard": 0.177067
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "amanat-weather-risk",
+     "ours": 0.0666,
+     "leaderboard": 0.160324
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "zk-scholar",
+     "ours": 0.0795,
+     "leaderboard": 0.351421
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "sentinel-risk-oracle",
+     "ours": 0.141,
+     "leaderboard": 0.180746
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.1527,
+     "leaderboard": 0.159321
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.165,
+     "leaderboard": 0.154906
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "factwire-fact-check",
+     "ours": 0.1264,
+     "leaderboard": 0.171656
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0899,
+     "leaderboard": 0.162587
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "livecert",
+     "ours": 0.0765,
+     "leaderboard": 0.141468
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "telegraph-verity-intelligence",
+     "ours": 0.0749,
+     "leaderboard": 0.140111
+    }
+   ]
+  },
+  "nlq+json_indent/sigmoid": {
+   "n_miners": 18,
+   "mae": 0.0832,
+   "max_err": 0.2717,
+   "within_0.05": 6,
+   "spearman": 0.071,
+   "per_miner": [
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-cisa-kev",
+     "ours": 0.1663,
+     "leaderboard": 0.188409
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-alpine-secdb",
+     "ours": 0.1604,
+     "leaderboard": 0.165974
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "zk-cve-triage",
+     "ours": 0.057,
+     "leaderboard": 0.1639
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-circl-cve",
+     "ours": 0.0566,
+     "leaderboard": 0.11835
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "san-os-eu",
+     "ours": 0.096,
+     "leaderboard": 0.211196
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "cachet-sanctions",
+     "ours": 0.0885,
+     "leaderboard": 0.19197
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.0706,
+     "leaderboard": 0.191605
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0675,
+     "leaderboard": 0.18699
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0593,
+     "leaderboard": 0.236588
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "amanat-weather-risk",
+     "ours": 0.0665,
+     "leaderboard": 0.160324
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "zk-scholar",
+     "ours": 0.0798,
+     "leaderboard": 0.351421
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "sentinel-risk-oracle",
+     "ours": 0.142,
+     "leaderboard": 0.180746
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.1529,
+     "leaderboard": 0.159321
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.1654,
+     "leaderboard": 0.154906
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "factwire-fact-check",
+     "ours": 0.1304,
+     "leaderboard": 0.171656
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0889,
+     "leaderboard": 0.162587
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "livecert",
+     "ours": 0.076,
+     "leaderboard": 0.141468
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "telegraph-verity-intelligence",
+     "ours": 0.0761,
+     "leaderboard": 0.140111
+    }
+   ]
+  },
+  "nlq+json_indent/sigmoid_failed_as_0": {
+   "n_miners": 20,
+   "mae": 0.1013,
+   "max_err": 0.2717,
+   "within_0.05": 4,
+   "spearman": -0.023,
+   "per_miner": [
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-cisa-kev",
+     "ours": 0.0831,
+     "leaderboard": 0.188409
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-alpine-secdb",
+     "ours": 0.0802,
+     "leaderboard": 0.165974
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "zk-cve-triage",
+     "ours": 0.057,
+     "leaderboard": 0.1639
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-circl-cve",
+     "ours": 0.0566,
+     "leaderboard": 0.11835
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "san-os-eu",
+     "ours": 0.096,
+     "leaderboard": 0.211196
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "cachet-sanctions",
+     "ours": 0.0885,
+     "leaderboard": 0.19197
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.0706,
+     "leaderboard": 0.191605
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0675,
+     "leaderboard": 0.18699
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0593,
+     "leaderboard": 0.236588
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "wxf-openmeteo-marine",
+     "ours": 0.0,
+     "leaderboard": 0.186727
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "wxf-openmeteo-aq",
+     "ours": 0.0,
+     "leaderboard": 0.177067
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "amanat-weather-risk",
+     "ours": 0.0665,
+     "leaderboard": 0.160324
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "zk-scholar",
+     "ours": 0.0798,
+     "leaderboard": 0.351421
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "sentinel-risk-oracle",
+     "ours": 0.142,
+     "leaderboard": 0.180746
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.1529,
+     "leaderboard": 0.159321
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.1654,
+     "leaderboard": 0.154906
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "factwire-fact-check",
+     "ours": 0.1304,
+     "leaderboard": 0.171656
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0889,
+     "leaderboard": 0.162587
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "livecert",
+     "ours": 0.076,
+     "leaderboard": 0.141468
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "telegraph-verity-intelligence",
+     "ours": 0.0761,
+     "leaderboard": 0.140111
+    }
+   ]
+  },
+  "params+json/sigmoid": {
+   "n_miners": 18,
+   "mae": 0.081,
+   "max_err": 0.2718,
+   "within_0.05": 6,
+   "spearman": 0.125,
+   "per_miner": [
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-cisa-kev",
+     "ours": 0.163,
+     "leaderboard": 0.188409
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-alpine-secdb",
+     "ours": 0.1622,
+     "leaderboard": 0.165974
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "zk-cve-triage",
+     "ours": 0.0529,
+     "leaderboard": 0.1639
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-circl-cve",
+     "ours": 0.0525,
+     "leaderboard": 0.11835
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "san-os-eu",
+     "ours": 0.106,
+     "leaderboard": 0.211196
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "cachet-sanctions",
+     "ours": 0.0908,
+     "leaderboard": 0.19197
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.0839,
+     "leaderboard": 0.191605
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0699,
+     "leaderboard": 0.18699
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0636,
+     "leaderboard": 0.236588
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "amanat-weather-risk",
+     "ours": 0.0703,
+     "leaderboard": 0.160324
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "zk-scholar",
+     "ours": 0.0797,
+     "leaderboard": 0.351421
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "sentinel-risk-oracle",
+     "ours": 0.1447,
+     "leaderboard": 0.180746
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.1568,
+     "leaderboard": 0.159321
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.1604,
+     "leaderboard": 0.154906
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "factwire-fact-check",
+     "ours": 0.1331,
+     "leaderboard": 0.171656
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0869,
+     "leaderboard": 0.162587
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "livecert",
+     "ours": 0.0832,
+     "leaderboard": 0.141468
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "telegraph-verity-intelligence",
+     "ours": 0.0697,
+     "leaderboard": 0.140111
+    }
+   ]
+  },
+  "params+json/sigmoid_failed_as_0": {
+   "n_miners": 20,
+   "mae": 0.0993,
+   "max_err": 0.2718,
+   "within_0.05": 4,
+   "spearman": 0.0,
+   "per_miner": [
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-cisa-kev",
+     "ours": 0.0815,
+     "leaderboard": 0.188409
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-alpine-secdb",
+     "ours": 0.0811,
+     "leaderboard": 0.165974
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "zk-cve-triage",
+     "ours": 0.0529,
+     "leaderboard": 0.1639
+    },
+    {
+     "intent": "VULNERABILITY_TRIAGE_GENERAL",
+     "miner": "vuln-circl-cve",
+     "ours": 0.0525,
+     "leaderboard": 0.11835
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "san-os-eu",
+     "ours": 0.106,
+     "leaderboard": 0.211196
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "cachet-sanctions",
+     "ours": 0.0908,
+     "leaderboard": 0.19197
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.0839,
+     "leaderboard": 0.191605
+    },
+    {
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0699,
+     "leaderboard": 0.18699
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0636,
+     "leaderboard": 0.236588
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "wxf-openmeteo-marine",
+     "ours": 0.0,
+     "leaderboard": 0.186727
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "wxf-openmeteo-aq",
+     "ours": 0.0,
+     "leaderboard": 0.177067
+    },
+    {
+     "intent": "WEATHER_FORECAST_GENERAL",
+     "miner": "amanat-weather-risk",
+     "ours": 0.0703,
+     "leaderboard": 0.160324
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "zk-scholar",
+     "ours": 0.0797,
+     "leaderboard": 0.351421
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "sentinel-risk-oracle",
+     "ours": 0.1447,
+     "leaderboard": 0.180746
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "txlens",
+     "ours": 0.1568,
+     "leaderboard": 0.159321
+    },
+    {
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "miner": "a1-preflight",
+     "ours": 0.1604,
+     "leaderboard": 0.154906
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "factwire-fact-check",
+     "ours": 0.1331,
+     "leaderboard": 0.171656
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "txlens",
+     "ours": 0.0869,
+     "leaderboard": 0.162587
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "livecert",
+     "ours": 0.0832,
+     "leaderboard": 0.141468
+    },
+    {
+     "intent": "FACT_CHECK_GENERAL",
+     "miner": "telegraph-verity-intelligence",
+     "ours": 0.0697,
+     "leaderboard": 0.140111
+    }
+   ]
+  }
+ }
+}

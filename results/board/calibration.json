@@ -1,0 +1,196 @@
+{
+ "rows": [
+  {
+   "intent": "Academic Search",
+   "miner": "a1-preflight",
+   "offline": 0.16,
+   "network": 0.172,
+   "network_sd": 0.061,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.012
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "sentinel-risk-oracle",
+   "offline": 0.145,
+   "network": 0.148,
+   "network_sd": 0.029,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.003
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "txlens",
+   "offline": 0.157,
+   "network": 0.172,
+   "network_sd": 0.06,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.015
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "zk-scholar",
+   "offline": 0.08,
+   "network": 0.228,
+   "network_sd": 0.072,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.148
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "offline": 0.133,
+   "network": 0.178,
+   "network_sd": 0.028,
+   "offline_answers": 2,
+   "epochs": 7,
+   "diff": -0.045
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "offline": 0.083,
+   "network": 0.112,
+   "network_sd": 0.046,
+   "offline_answers": 2,
+   "epochs": 7,
+   "diff": -0.029
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "offline": 0.07,
+   "network": 0.126,
+   "network_sd": 0.052,
+   "offline_answers": 2,
+   "epochs": 7,
+   "diff": -0.057
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "offline": 0.087,
+   "network": 0.105,
+   "network_sd": 0.063,
+   "offline_answers": 2,
+   "epochs": 6,
+   "diff": -0.018
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "a1-preflight",
+   "offline": 0.084,
+   "network": 0.226,
+   "network_sd": 0.064,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.142
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "offline": 0.091,
+   "network": 0.135,
+   "network_sd": 0.03,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.044
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "san-os-eu",
+   "offline": 0.106,
+   "network": 0.233,
+   "network_sd": 0.067,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.127
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "txlens",
+   "offline": 0.07,
+   "network": 0.197,
+   "network_sd": 0.026,
+   "offline_answers": 6,
+   "epochs": 7,
+   "diff": -0.127
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "offline": 0.162,
+   "network": 0.151,
+   "network_sd": 0.029,
+   "offline_answers": 1,
+   "epochs": 7,
+   "diff": 0.011
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "offline": 0.052,
+   "network": 0.083,
+   "network_sd": 0.041,
+   "offline_answers": 2,
+   "epochs": 7,
+   "diff": -0.031
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "offline": 0.163,
+   "network": 0.153,
+   "network_sd": 0.03,
+   "offline_answers": 1,
+   "epochs": 7,
+   "diff": 0.01
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "offline": 0.053,
+   "network": 0.118,
+   "network_sd": 0.045,
+   "offline_answers": 2,
+   "epochs": 2,
+   "diff": -0.066
+  },
+  {
+   "intent": "Weather Forecast",
+   "miner": "amanat-weather-risk",
+   "offline": 0.07,
+   "network": 0.144,
+   "network_sd": 0.03,
+   "offline_answers": 2,
+   "epochs": 7,
+   "diff": -0.073
+  },
+  {
+   "intent": "Weather Forecast",
+   "miner": "txlens",
+   "offline": 0.064,
+   "network": 0.142,
+   "network_sd": 0.043,
+   "offline_answers": 2,
+   "epochs": 7,
+   "diff": -0.078
+  }
+ ],
+ "meta": [
+  {
+   "label": "board.py",
+   "value": "\"\"\"Build the Touchstone Board's data files from committed results (free, offline).\n\n    python bench/board.py        # writes results/board/{intents,miners,calibration,evidence,run}.json\n\nEach file is {\"rows\": [...], \"meta\": [...]}; meta carries this script's own text so every number on the\nBoard can be traced to the code and the results files it was computed from.\n\nVerdict per Intent (rank 1 = the miner the network routes to):\n  Holds   rank-1 accuracy within 0.10 of the most accurate miner we checked\n  Broken  rank-1 accuracy below 0.50\n  Shaky   anything in between\nGENERIC AUC is shown only when there are at least 3 answers that were not correct.\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport os\nimport time\n\nROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\nRES = os.path.join(ROOT, \"results\")\nOUT = os.path.join(RES, \"board\")\n\nTRUTH = {\n    \"ACADEMIC_SEARCH_GENERAL\": \"Returned papers are on topic and exist in OpenAlex or Crossref\",\n    \"DNS_RECORD_LOOKUP_GENERAL\": \"DNS-over-HTTPS (dns.google), checked right after each ask\",\n    \"FACT_CHECK_GENERAL\": \"Claims with a settled answer (e.g. capital of Nigeria is Abuja)\",\n    \"MACRO_ECONOMIC_INDICATOR_GENERAL\": \"World Bank unemployment, ILO-modelled or national, within 0.5 pp\",\n    \"ONCHAIN_TX_LOOKUP_GENERAL\": \"Ethereum mainnet RPC (transaction + receipt)\",\n    \"SANCTIONS_SCREENING_MATCH_GENERAL\": \"OFAC SDN, alias and consolidated lists\",\n    \"VULNERABILITY_TRIAGE_GENERAL\": \"NVD CVSS v3 base score (NVD or the CNA's)\",\n    \"WEATHER_FORECAST_VERIFY_GENERAL\": \"Open-Meteo historical archive, max temperature within 2 \u00b0C\",\n}\n\n\ndef short(intent):\n    return intent.replace(\"_GENERAL\", \"\").replace(\"_\", \" \").title().replace(\"Dns\", \"DNS\").replace(\"Onchain\", \"On-chain\").replace(\"Tx\", \"TX\")\n\n\ndef pct(x):\n    return None if x is None else round(100 * x, 1)\n\n\ndef r3(x):\n    return None if x is None else round(float(x), 3)\n\n\ndef verdict(r1, best):\n    if r1 is None:\n        return \"Not checked\"\n    if r1 >= best - 0.10:\n        return \"Holds\"\n    if r1 < 0.50:\n        return \"Broken\"\n    return \"Shaky\"\n\n\ndef main():\n    code = open(os.path.abspath(__file__)).read()\n    meta = [{\"label\": \"board.py\", \"value\": code, \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Inputs\", \"value\": \"results/reality_v1.json, results/reality_labels.json, results/calibration_vs_history.json, results/asks.jsonl, results/history/*.json\"}]\n    rep = json.load(open(os.path.join(RES, \"reality_v1.json\")))\n    labels = json.load(open(os.path.join(RES, \"reality_labels.json\")))\n    calib = json.load(open(os.path.join(RES, \"calibration_vs_history.json\")))\n    hist = {}\n    for fn in os.listdir(os.path.join(RES, \"history\")):\n        i = fn[:-5]\n        by = {}\n        for r in json.load(open(os.path.join(RES, \"history\", fn)))[\"scores\"]:\n            if r.get(\"adapter_hash\", \"\").startswith(\"2d70a848\") and not r.get(\"failure_reason\"):\n                by.setdefault(r[\"miner_slug\"], []).append(r[\"score\"])\n        hist[i] = {m: sum(v) / len(v) for m, v in by.items()}\n\n    intents, miners = [], []\n    for intent, r in sorted(rep[\"intents\"].items()):\n        n_not = r[\"n_not_correct\"]\n        intents.append({\n            \"intent\": short(intent), \"intent_id\": intent, \"answers\": r[\"n_answers\"],\n            \"rank1_miner\": r[\"rank1_miner\"], \"rank1_accuracy_pct\": pct(r[\"rank1_accuracy\"]), \"rank1_answers\": r[\"rank1_n\"],\n            \"best_accuracy_pct\": pct(r[\"best_accuracy\"]), \"most_accurate\": \", \".join(r[\"most_accurate\"]),\n            \"generic_auc\": round(r[\"generic_auc_correct_vs_not\"], 2) if n_not >= 3 and r[\"generic_auc_correct_vs_not\"] is not None else None,\n            \"not_correct\": n_not,\n            \"verdict\": verdict(r[\"rank1_accuracy\"], r[\"best_accuracy\"]), \"checked_against\": TRUTH.get(intent, \"\")})\n        for t in r[\"miners\"]:\n            miners.append({\"intent\": short(intent), \"intent_id\": intent, \"miner\": t[\"miner\"],\n                           \"leaderboard_rank\": t[\"leaderboard_rank\"], \"leaderboard_score\": r3(t[\"leaderboard_score\"]),\n                           \"history_mean\": r3(hist.get(intent, {}).get(t[\"miner\"])),\n                           \"answers\": t[\"n\"], \"correct\": t[\"correct\"], \"wrong\": t[\"wrong\"], \"abstain\": t[\"abstain\"],\n                           \"empty\": t[\"empty\"], \"accuracy_pct\": pct(t[\"accuracy\"]), \"generic_mean\": r3(t[\"generic_mean\"])})\n\n    calibration = [{\"intent\": short(m[\"intent\"]), \"miner\": m[\"miner\"], \"offline\": r3(m[\"ours\"]), \"network\": r3(m[\"history_mean\"]),\n                    \"network_sd\": r3(m[\"history_sd\"]), \"offline_answers\": m[\"n_ours\"], \"epochs\": m[\"n_epochs\"],\n                    \"diff\": r3(m[\"ours\"] - m[\"history_mean\"])} for m in calib[\"miners\"]]\n\n    evidence = []\n    for k, v in sorted(labels.items()):\n        if v[\"label\"] == \"unlabeled\":\n            continue\n        p = v[\"params\"]\n        inp = p.get(\"cve_id\") or p.get(\"name\") or p.get(\"claim\") or p.get(\"query\") or (\n            f\"{p['country']} {p['year']}\" if \"country\" in p else None) or (\n            f\"{p['tx_hash'][:12]}\u2026\" if \"tx_hash\" in p else None) or (\n            f\"{p['location']} {p['date']}\" if \"date\" in p else None) or json.dumps(p)\n        if \"record_type\" in p:\n            inp = f\"{p['name']} {p['record_type']}\"\n        evidence.append({\"intent\": short(v[\"intent\"]), \"miner\": v[\"miner\"], \"input\": inp, \"label\": v[\"label\"],\n                         \"why\": v[\"why\"][:220]})\n\n    asks = [json.loads(l) for l in open(os.path.join(RES, \"asks.jsonl\")) if l.strip()]\n    paid = [a for a in asks if a.get(\"http\", 0) < 400]\n    lb = json.load(open(os.path.join(RES, \"leaderboard_snapshot.json\")))\n    run = [{\"paid_answers\": len(paid), \"free_failures\": len(asks) - len(paid),\n            \"spent_usd\": round(sum(float(a.get(\"cost_usd\") or 0) for a in asks), 2), \"budget_usd\": 5.0,\n            \"labelled_answers\": len(evidence), \"intents\": len(intents),\n            \"leaderboard_epoch\": lb[\"epoch\"], \"leaderboard_fetched_at\": lb.get(\"fetched_at\"),\n            \"calibration_mae\": r3(calib[\"mae\"]), \"calibration_within_005\": calib[\"within_0.05\"],\n            \"calibration_miners\": calib[\"n_miners\"], \"calibration_spearman\": calib[\"spearman\"],\n            \"built_at\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())}]\n\n    os.makedirs(OUT, exist_ok=True)\n    for name, rows in ((\"intents\", intents), (\"miners\", miners), (\"calibration\", calibration),\n                       (\"evidence\", evidence), (\"run\", run)):\n        json.dump({\"rows\": rows, \"meta\": meta}, open(os.path.join(OUT, f\"{name}.json\"), \"w\"), indent=1)\n        print(f\"{name}: {len(rows)} rows\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Inputs",
+   "value": "results/reality_v1.json, results/reality_labels.json, results/calibration_vs_history.json, results/asks.jsonl, results/history/*.json"
+  }
+ ]
+}

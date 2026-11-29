@@ -1,0 +1,74 @@
+[
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "miner": "zk-scholar",
+  "lb": 0.351421,
+  "ours": 0.0797,
+  "se": 0.0026,
+  "n": 6,
+  "truncated": 0
+ },
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "miner": "sentinel-risk-oracle",
+  "lb": 0.180746,
+  "ours": 0.1447,
+  "se": 0.0028,
+  "n": 6,
+  "truncated": 0
+ },
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "miner": "txlens",
+  "lb": 0.159321,
+  "ours": 0.1568,
+  "se": 0.005,
+  "n": 6,
+  "truncated": 1
+ },
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "miner": "a1-preflight",
+  "lb": 0.154906,
+  "ours": 0.1604,
+  "se": 0.0063,
+  "n": 6,
+  "truncated": 2
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "miner": "san-os-eu",
+  "lb": 0.211196,
+  "ours": 0.106,
+  "se": 0.0274,
+  "n": 6,
+  "truncated": 1
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "miner": "cachet-sanctions",
+  "lb": 0.19197,
+  "ours": 0.0908,
+  "se": 0.014,
+  "n": 6,
+  "truncated": 0
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "miner": "a1-preflight",
+  "lb": 0.191605,
+  "ours": 0.0839,
+  "se": 0.0048,
+  "n": 6,
+  "truncated": 0
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "miner": "txlens",
+  "lb": 0.18699,
+  "ours": 0.0699,
+  "se": 0.0056,
+  "n": 6,
+  "truncated": 0
+ }
+]

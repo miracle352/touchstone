@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touchstone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, a builder showing receipts, not selling.
+   IDEA: an assay office: every answer is struck against a touchstone and leaves a mark.
+   PICTURE: black hero slab with a falling grid of answers; lime squares are the ones that checked out.
+   COLOUR and TYPE: ink black, paper white, cream panels, one lime accent; Inter Tight 400 large, Inter body.
+   LAYOUT: rounded slabs that reach the page edge, big left titles, stacked numbered steps, results in a cream band. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#1a1a1c,#f3f3ee);--muted:light-dark(rgba(26,26,28,.6),rgba(243,243,238,.62));
+--line:light-dark(rgba(26,26,28,.1),rgba(243,243,238,.12));--cream:light-dark(#f9f7e2,#17170f);--paper:light-dark(#f8f8f3,#141416);
+--tag:light-dark(#ebe9d2,#2a291c);--slab:#000;--on-slab:#fff;--lime:#fffe54;--lime-ink:#1a1a1c;
+--good:light-dark(#3f7d20,#c9f26b);--bad:light-dark(#c2361f,#ff7a63);--warn:light-dark(#9a6a00,#ffc65c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(2vw,12px)}
+.slab{background:var(--slab);color:var(--on-slab);border-radius:clamp(24px,3vw,44px);overflow:hidden;position:relative}
+.tag{display:inline-block;background:var(--tag);color:var(--ink);font-size:13px;padding:5px 14px;border-radius:8px;margin-bottom:18px}
+.lede{color:var(--muted);font-size:17px;max-width:64ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 20px;border-radius:999px;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-style:normal}
+.btn.lime{background:var(--lime);color:var(--lime-ink)}.btn.lime i{background:var(--lime-ink);color:var(--lime)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;padding-right:20px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+/* hero */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(18px,3vw,40px);position:relative;z-index:2;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:500 22px "Inter Tight",sans-serif;text-decoration:none}
+.navlinks{display:flex;gap:22px;font-size:14px;color:rgba(255,255,255,.7);flex-wrap:wrap}
+.navlinks a{text-decoration:none}.navlinks a:hover{color:#fff}
+.hero{position:relative;min-height:clamp(560px,82vh,760px);display:flex;flex-direction:column}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:relative;z-index:1;text-align:center;margin:auto;padding:24px 18px 48px;max-width:860px}
+.hero-copy .kicker{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,7vw,76px)}.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-copy p{color:rgba(255,255,255,.72);font-size:17px;max-width:58ch;margin:20px auto 0}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1)}
+.stats div{background:#000;padding:18px clamp(14px,2vw,28px)}
+.stats b{display:block;font:400 clamp(26px,3.4vw,40px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.stats span{font-size:13px;color:rgba(255,255,255,.6)}
+/* reveal heading */
+.reveal span{transition:opacity .2s linear}
+/* steps */
+.steps{display:grid;gap:14px;margin-top:40px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;position:sticky;top:24px}
+.step .t{padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.step .n{font-size:14px}.step p{color:var(--muted);margin-top:8px;max-width:46ch}
+.vis{background:var(--lime);color:var(--lime-ink);border-radius:20px;padding:22px;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.receipt{background:#fff;border-radius:14px;padding:16px 18px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-width:380px;width:100%;margin:0 auto}
+.receipt div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed rgba(26,26,28,.15)}
+.receipt div:last-child{border:0}.receipt span{color:rgba(26,26,28,.6)}.receipt code{font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{background:#1a1a1c;color:#fffe54;border-radius:999px;padding:7px 14px;font-size:14px}
+.minifig{position:relative;height:230px}.minifig svg{position:absolute;inset:0;width:100%;height:100%}
+/* results */
+.cream{background:var(--cream);border-radius:clamp(24px,3vw,44px);padding:clamp(24px,4vw,56px) clamp(18px,3vw,44px)}
+.dumb{margin-top:34px;display:grid;gap:4px}
+.drow{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 120px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.drow .name{font-size:15px}.drow .val{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.track .bar{position:absolute;top:calc(50% - 2px);height:4px;background:var(--ink);opacity:.18;border-radius:2px}
+.track .dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%)}
+.dot.best{border:2px solid var(--ink);background:var(--cream)}
+.dot.Holds{background:var(--good)}.dot.Broken{background:var(--bad)}.dot.Shaky{background:var(--warn)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:34px}
+.card{background:var(--bg);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.Holds{color:var(--good)}.pill.Broken{color:var(--bad)}.pill.Shaky{color:var(--warn)}
+.card .big{font:400 30px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.card small{color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--muted);margin-top:18px;max-width:80ch}
+/* compare */
+.compare{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:40px}
+.col{border-radius:24px;padding:22px}
+.col h3{font-size:15px;font-family:Inter,sans-serif;font-weight:500;letter-spacing:0;margin-bottom:10px;min-height:22px}
+.col div{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;min-height:72px;display:flex;align-items:center}
+.col div:last-child{border:0}
+.col.q{padding-left:0}.col.q div{color:var(--muted)}
+.col.lb{background:var(--paper);border:1px solid var(--line)}.col.lb div{color:var(--muted)}
+.col.ts{background:var(--cream)}
+/* ask */
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,4vw,56px);align-items:center}
+.ask p{color:rgba(255,255,255,.72)}
+.ask .status{display:inline-block;background:var(--lime);color:var(--lime-ink);font-size:13px;padding:5px 14px;border-radius:8px;margin-bottom:18px}
+pre{background:#121214;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;color:#e9e9e2;font-size:13px;line-height:1.6;overflow-x:auto;margin:0}
+pre .k{color:var(--lime)}pre .c{color:rgba(255,255,255,.45)}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,64px);align-items:start}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:62ch}
+/* footer */
+.end{text-align:center;padding:clamp(48px,7vw,100px) 20px}
+.end h2{font-size:clamp(36px,6vw,64px)}.end h2 em{font-style:normal;color:var(--lime)}
+.end p{color:rgba(255,255,255,.7);margin:16px auto 0;max-width:52ch}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px clamp(18px,3vw,40px);border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.55)}
+@media(max-width:900px){.step{grid-template-columns:1fr;position:static}.compare{grid-template-columns:1fr}.col.q{display:none}.col div::before{content:attr(data-q);display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.col div{flex-direction:column;align-items:flex-start;justify-content:center}.ask,.faq{grid-template-columns:1fr}}
+@media(max-width:600px){.navlinks{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.drow{grid-template-columns:minmax(0,1fr) 92px;row-gap:6px}.drow .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.reveal span{transition:none}}
+</style>
+</head>
+<body>
+<div class="band" style="padding-top:max(1vw,10px)"><div class="slab hero" id="top">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="Touchstone home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="24" height="20" rx="7" fill="#fff"/><path d="M8 18 L14 12 L17 15 L22 10" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="10" r="2.6" fill="#fffe54" stroke="#000" stroke-width="1.4"/></svg>
+      Touchstone</a>
+    <div class="navlinks"><a href="#how">How it works</a><a href="#results">Results</a><a href="#ask">Touchstone Ask</a><a href="#faq">FAQ</a></div>
+    <a class="btn lime" href="#results">See the results <i>→</i></a>
+  </nav>
+  <div class="hero-copy">
+    <div class="kicker">Telegraph Hackathon · Season II · Evaluators track</div>
+    <h1>Is the top-ranked miner <em>actually right?</em></h1>
+    <p>Telegraph ranks miners with an automatic grader. Touchstone buys real answers from those miners, checks every one against a public source, and shows where the ranking holds and where it doesn't.</p>
+    <div class="cta"><a class="btn lime" href="#results">See what we found <i>→</i></a><a class="btn ghost" href="#how">How it works</a></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></div>
+
+<section class="band" id="problem"><div class="wrap">
+  <span class="tag">The problem</span>
+  <h2 class="reveal">A leaderboard is only as good as the grader behind it. So we graded the grader.</h2>
+  <p class="lede">On Telegraph, the miner at rank 1 is the one buyers get routed to. Its rank comes from a model that scores answers on hidden questions. If that model rewards the wrong things, every buyer pays for it. Touchstone checks what rank 1 actually delivers.</p>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <span class="tag">How it works</span>
+  <h2>Three steps, every one of them logged</h2>
+  <div class="steps">
+    <div class="step"><div class="t"><span class="n">01</span><div><h3>Buy real answers</h3><p>Ask the miners the same questions a buyer would, through Telegraph's own ask API. A small client caps spending per run and logs every receipt.</p></div></div>
+      <div class="vis"><div class="receipt" id="receipt"></div></div></div>
+    <div class="step"><div class="t"><span class="n">02</span><div><h3>Check them against reality</h3><p>Every answer is compared with a public source of truth, not with another model's opinion. Each label keeps the reason it was given.</p></div></div>
+      <div class="vis"><div class="chips"><span>NVD</span><span>OFAC sanctions lists</span><span>World Bank</span><span>Ethereum RPC</span><span>DNS over HTTPS</span><span>Open-Meteo archive</span></div></div></div>
+    <div class="step"><div class="t"><span class="n">03</span><div><h3>Grade the grader</h3><p>Run the network's own grader offline on the same answers, line it up against the live leaderboard, and see whether it rewards the answers that were right.</p></div></div>
+      <div class="vis"><div class="minifig" id="mini" role="img" aria-label="Offline grader score against network score, one dot per miner"><svg></svg></div></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap cream">
+  <span class="tag" style="background:var(--bg)">Results</span>
+  <h2 id="res-title"></h2>
+  <p class="lede" id="res-lede"></p>
+  <div class="dumb" id="dumb"></div>
+  <div class="legend"><span><i style="background:var(--good)"></i>rank 1 holds</span><span><i style="background:var(--warn)"></i>shaky</span><span><i style="background:var(--bad)"></i>broken</span><span><i style="border:2px solid var(--ink)"></i>best miner we checked</span></div>
+  <div class="cards" id="cards"></div>
+  <p class="note">Rank 1 is the miner the network routes buyers to. "Right" means the answer matched the public source; "Unverified", null or off-topic replies count as not right. Samples are small, 2 to 14 answers per miner (most have 5 to 8), so a broken verdict means rank 1 was wrong on our questions, not that it is always wrong.</p>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+  <div style="text-align:center"><span class="tag">Comparison</span><h2>The leaderboard vs Touchstone</h2></div>
+  <div class="compare">
+    <div class="col q"><h3></h3><div>What decides the score</div><div>The questions</div><div>What a score means</div><div>What you can check</div></div>
+    <div class="col lb"><h3>The leaderboard</h3><div data-q="What decides the score">One grader judgment per miner per epoch</div><div data-q="The questions">Hidden evaluation pool</div><div data-q="What a score means">How well an answer reads to the grader</div><div data-q="What you can check">A number and a rank</div></div>
+    <div class="col ts"><h3>Touchstone</h3><div data-q="What decides the score">Many paid answers per miner, labelled one by one</div><div data-q="The questions">Published with every answer</div><div data-q="What a score means">Whether the answer matched a public source</div><div data-q="What you can check">Every question, answer, receipt and label</div></div>
+  </div>
+</div></section>
+
+<section class="band" id="ask"><div class="slab ask">
+  <div><span class="status">Live on testnet</span><h2>Touchstone Ask</h2><p style="margin-top:14px">An agent asks a question. Instead of trusting rank 1, Touchstone sends it to the miner that has actually been right on that intent, pays for it, and returns the answer with its receipt and the evidence for the pick. It runs as a command or as an MCP server any agent can plug in.</p></div>
+  <div><pre id="askpre"></pre><p style="font-size:13px;margin-top:10px;color:rgba(255,255,255,.55)" id="askfoot"></p></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faq">
+  <div><span class="tag">FAQ</span><h2>Questions people ask</h2></div>
+  <div>
+    <details><summary>Is this a way to game the grader?</summary><p>No. Touchstone measures whether rankings track reality. Anything that looks like a weakness in the grader goes to the Telegraph team privately first, and nothing that works as a recipe for gaming it is published.</p></details>
+    <details><summary>What did it cost?</summary><p id="faq-cost"></p></details>
+    <details><summary>How do you know your grader matches the network's?</summary><p>We run the same adapter the network serves (its hash is checked) on the released foundation model, then compare against the network's score history averaged over every epoch that adapter graded. Some gap remains because the network grades its own hidden questions.</p></details>
+    <details><summary>How big is the sample?</summary><p id="faq-n"></p></details>
+    <details><summary>Can I run it myself?</summary><p>Yes. The code, the paid-answer ledger, the labels and the truth-source snapshots are all in the repository, along with the scripts that rebuild every number on this page.</p></details>
+  </div>
+</div></section>
+
+<div class="band" style="padding-bottom:max(1vw,10px)"><div class="slab">
+  <div class="end"><h2>Check the <em>checker.</em></h2><p>Built for the Telegraph Hackathon Season II by miracle352. Every number here comes from answers we paid for and checked.</p>
+    <div class="cta"><a class="btn lime" href="https://github.com/miracle352/touchstone">View the code <i>→</i></a><a class="btn ghost" href="#results">Back to the results</a></div></div>
+  <div class="foot"><span>Touchstone</span><span id="foot-meta"></span></div>
+</div></div>
+
+<script>
+{
+const DATA = /*__DATA__*/null;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const run = DATA.run[0], intents = DATA.intents, calib = DATA.calibration;
+const order = {Broken:0, Shaky:1, Holds:2};
+const sorted = [...intents].sort((a,b) => order[a.verdict]-order[b.verdict] || b.best_accuracy_pct-a.best_accuracy_pct);
+const count = (v) => intents.filter((r) => r.verdict === v).length;
+const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const w = (n) => words[n] ?? String(n);
+
+document.getElementById('stats').innerHTML = [
+  [run.labelled_answers, 'answers checked against a source'],
+  [run.intents, 'intents tested'],
+  ['$' + Number(run.spent_usd).toFixed(2), 'of a $5 test budget'],
+  [run.calibration_mae, 'avg gap, our grader vs the network'],
+].map(([v,l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+const ex = intents.find((r) => r.intent_id === 'VULNERABILITY_TRIAGE_GENERAL');
+document.getElementById('receipt').innerHTML = [
+  ['Intent', 'Vulnerability triage'], ['Asked', 'CVE-2024-3400'], ['Answer', 'cvss_base_score: 10'],
+  ['Cost', '$0.01 test USDC'], ['Receipt', '<code>escrow · signed · logged</code>'],
+].map(([k,v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+
+{
+  const zero = intents.filter((r) => r.rank1_accuracy_pct === 0).length;
+  const under = intents.filter((r) => r.rank1_accuracy_pct > 0 && r.rank1_accuracy_pct < 50).length;
+  let t = `Rank 1 held up on ${w(count('Holds'))} of ${w(intents.length)} intents.`;
+  if (zero) t += ` On ${w(zero)}, it got none of our checks right.`;
+  if (under) t += ` On ${w(under)} more, it was right less than half the time.`;
+  document.getElementById('res-title').textContent = t;
+}
+document.getElementById('res-lede').textContent =
+  `We checked ${run.labelled_answers} answers across ${run.intents} intents. Where the ranking breaks, a better miner was usually sitting a few places lower.`;
+
+document.getElementById('dumb').innerHTML = sorted.map((r) => {
+  const a = r.rank1_accuracy_pct, b = r.best_accuracy_pct, lo = Math.min(a,b), hi = Math.max(a,b);
+  return `<div class="drow"><div class="name">${esc(r.intent)}</div>
+    <div class="track" title="rank 1 ${esc(a)}%, best ${esc(b)}%"><span class="bar" style="left:${lo}%;width:${hi-lo}%"></span>
+    <span class="dot best" style="left:${b}%"></span><span class="dot ${esc(r.verdict)}" style="left:${a}%"></span></div>
+    <div class="val">${esc(a)}% vs ${esc(b)}%</div></div>`;
+}).join('');
+
+document.getElementById('cards').innerHTML = sorted.map((r) => `<div class="card">
+  <div class="top"><b>${esc(r.intent)}</b><span class="pill ${esc(r.verdict)}">${esc(r.verdict)}</span></div>
+  <div><span class="big">${esc(r.rank1_accuracy_pct)}%</span> <small>right at rank 1 (${esc(r.rank1_miner)}, ${esc(r.rank1_answers)} answers)</small></div>
+  <small>Best: ${esc(r.best_accuracy_pct)}% · ${esc(r.most_accurate)}</small>
+  <small>Checked against: ${esc(r.checked_against)}</small></div>`).join('');
+
+document.getElementById('faq-cost').textContent =
+  `$${Number(run.spent_usd).toFixed(2)} of test USDC for ${run.paid_answers} paid answers, about one cent each. Asks that fail are never billed, and every ask is logged with its escrow receipt.`;
+document.getElementById('faq-n').textContent =
+  `${run.labelled_answers} labelled answers over ${run.intents} intents, 2 to 14 per miner, most 5 to 8. That is enough to spot a miner that is wrong every time, not enough to rank close competitors.`;
+document.getElementById('foot-meta').textContent = `Leaderboard epoch ${run.leaderboard_epoch} · data built ${String(run.built_at).slice(0,10)}`;
+
+{
+  const d = DATA.ask_log[0];
+  const q = d.params.cve_id ? `Triage ${d.params.cve_id}` : (d.params.claim || JSON.stringify(d.params));
+  document.getElementById('askpre').innerHTML = [
+    '<span class="c"># an agent asks Touchstone (command line or MCP server)</span>',
+    `<span class="k">ask</span>(${esc(JSON.stringify(q))})`, '',
+    '<span class="c"># touchstone picks by checked accuracy, then pays</span>',
+    `skipped  ${esc(d.leaderboard_would_pick)} (rank 1), right ${esc(d.leaderboard_pick_checked)}`,
+    `picked   ${esc(d.picked)}, ${esc(d.why.replace('best checked accuracy on this intent: ', ''))}`,
+    `answer   ${esc(JSON.stringify(d.answer))}`,
+    `checked  ${esc(d.verified ? d.verified.why : 'not checked')}`,
+    `paid     $${esc(d.cost_usd)} test USDC`,
+    `receipt  ${esc(String(d.receipt_hash).slice(0, 18))}…`].join('\n');
+  document.getElementById('askfoot').textContent = `A real purchase from ${String(d.ts).slice(0, 10)}, copied from the decision log. ${DATA.ask_log.length} paid asks made through Touchstone Ask so far.`;
+}
+// mini calibration scatter
+const mini = document.querySelector('#mini svg');
+const drawMini = () => {
+  const W = mini.clientWidth, H = mini.clientHeight, p = 26;
+  const hi = Math.max(...calib.map((r) => Math.max(r.offline, r.network))) + 0.03;
+  const x = (v) => p + v / hi * (W - p * 1.5), y = (v) => H - p - v / hi * (H - p * 1.5);
+  const band = `M${x(0)},${y(0.05)} L${x(hi)},${y(Math.min(hi, hi + 0.05))} L${x(hi)},${y(hi - 0.05)} L${x(0.05)},${y(0)} L${x(0)},${y(0)} Z`;
+  mini.innerHTML = `<path d="${band}" fill="rgba(26,26,28,.12)"/>
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(hi)}" y2="${y(hi)}" stroke="#1a1a1c" stroke-dasharray="4 4" opacity=".5"/>
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(hi)}" y2="${y(0)}" stroke="#1a1a1c" opacity=".3"/>
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(hi)}" stroke="#1a1a1c" opacity=".3"/>
+    ${calib.map((r) => `<circle cx="${x(r.offline)}" cy="${y(r.network)}" r="5" fill="${Math.abs(r.diff) <= 0.05 ? '#1a1a1c' : 'none'}" stroke="#1a1a1c" stroke-width="1.6"/>`).join('')}
+    <text x="${x(hi)}" y="${H - 6}" text-anchor="end" font-size="12" fill="#1a1a1c">our grader →</text>
+    <text x="${p - 18}" y="${p - 8}" font-size="12" fill="#1a1a1c">network ↑</text>
+    <text x="${W - 8}" y="${p}" text-anchor="end" font-size="12" fill="#1a1a1c">${run.calibration_within_005} of ${run.calibration_miners} within 0.05</text>`;
+};
+const miniRO = new ResizeObserver(drawMini); miniRO.observe(mini);
+
+// word reveal on scroll
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revs = [...document.querySelectorAll('.reveal')];
+for (const h of revs) h.innerHTML = h.textContent.split(' ').map((t) => `<span>${esc(t)}</span>`).join(' ');
+const reveal = () => {
+  for (const h of revs) {
+    const spans = h.querySelectorAll('span'), r = h.getBoundingClientRect();
+    const prog = still ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.9 - r.top) / (innerHeight * 0.5)));
+    spans.forEach((s, i) => { s.style.opacity = (i / spans.length) < prog ? 1 : 0.18; });
+  }
+};
+addEventListener('scroll', reveal, {passive: true}); reveal();
+
+// falling answer grid
+const cv = document.getElementById('rain'), ctx = cv.getContext('2d');
+const cell = 7, gap = 2;
+let cols = 0, rows = 0, cells = [], drops = [];
+const size = () => {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cols = Math.ceil(r.width / (cell + gap)); rows = Math.ceil(r.height / (cell + gap));
+  cells = [];
+  for (let c = 0; c < cols; c++) {
+    const edge = rows * (1 - Math.pow(c / cols, 1.2) * 0.9);
+    for (let rr = Math.floor(edge); rr < rows; rr++) {
+      const depth = (rr - edge) / Math.max(1, rows - edge);
+      if (Math.random() < 0.55 - depth * 0.35) cells.push({c, r: rr, a: 0.08 + Math.random() * 0.35, lime: Math.random() < 0.06});
+    }
+  }
+  drops = Array.from({length: Math.round(cols / 3)}, () => ({c: Math.floor(Math.random() * cols), r: Math.random() * rows, v: 0.15 + Math.random() * 0.35}));
+};
+const paint = () => {
+  const W = cv.clientWidth, H = cv.clientHeight; ctx.clearRect(0, 0, W, H);
+  for (const k of cells) { ctx.fillStyle = k.lime ? `rgba(255,254,84,${k.a + 0.3})` : `rgba(255,255,255,${k.a})`; ctx.fillRect(k.c * (cell + gap), k.r * (cell + gap), cell, cell); }
+  for (const d of drops) {
+    for (let t = 0; t < 6; t++) { ctx.fillStyle = `rgba(255,255,255,${0.5 - t * 0.08})`; ctx.fillRect(d.c * (cell + gap), Math.floor(d.r - t) * (cell + gap), cell, cell); }
+    ctx.fillStyle = 'rgba(255,254,84,.9)'; ctx.fillRect(d.c * (cell + gap), Math.floor(d.r) * (cell + gap), cell, cell);
+  }
+};
+let last = 0;
+const tick = (ts) => {
+  if (ts - last > 33) {
+    last = ts;
+    for (const d of drops) { d.r += d.v; if (d.r > rows + 6) { d.r = -2; d.c = Math.floor(Math.random() * cols); } }
+    for (let i = 0; i < 6 && cells.length; i++) { const k = cells[Math.floor(Math.random() * cells.length)]; k.a = 0.08 + Math.random() * 0.35; }
+    paint();
+  }
+  requestAnimationFrame(tick);
+};
+const rainRO = new ResizeObserver(() => { size(); paint(); }); rainRO.observe(cv);
+size(); paint(); if (!still) requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

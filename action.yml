@@ -1,0 +1,51 @@
+name: Touchstone CVE gate
+description: >
+  Buys a CVE triage from the Telegraph miner that has actually matched NVD (not just rank 1), checks it against
+  NVD, and blocks the job when a confirmed CVSS score is at or above the threshold. Testnet, test USDC.
+branding:
+  icon: shield
+  color: yellow
+inputs:
+  cves:
+    description: Space- or comma-separated CVE ids
+    required: false
+    default: ""
+  from:
+    description: Path to pip-audit / npm audit / osv-scanner JSON (CVE ids are pulled out of it)
+    required: false
+    default: ""
+  threshold:
+    description: Block at or above this CVSS v3 base score
+    required: false
+    default: "7.0"
+  max-cves:
+    description: Most CVEs to buy a triage for in one run (each is one paid ask, about $0.01)
+    required: false
+    default: "5"
+  fail-on-review:
+    description: Fail the job when a CVE could not be confirmed against NVD
+    required: false
+    default: "false"
+outputs:
+  decision:
+    description: ALLOW, BLOCK or REVIEW
+    value: ${{ steps.gate.outputs.decision }}
+runs:
+  using: composite
+  steps:
+    - id: gate
+      shell: bash
+      env:
+        INPUT_CVES: ${{ inputs.cves }}
+        INPUT_FROM: ${{ inputs.from }}
+      run: |
+        args=()
+        for c in $(echo "$INPUT_CVES" | tr ',' ' '); do args+=(--cve "$c"); done
+        if [ -n "$INPUT_FROM" ]; then args+=(--from "$INPUT_FROM"); fi
+        if [ "${{ inputs.fail-on-review }}" = "true" ]; then args+=(--fail-on-review); fi
+        set +e
+        python3 "${{ github.action_path }}/ask/guard.py" cve-gate "${args[@]}" \
+          --threshold "${{ inputs.threshold }}" --max-cves "${{ inputs.max-cves }}" | tee /tmp/touchstone-gate.json
+        code=${PIPESTATUS[0]}
+        echo "decision=$(python3 -c 'import json;print(json.load(open("/tmp/touchstone-gate.json"))["decision"])')" >> "$GITHUB_OUTPUT"
+        exit $code

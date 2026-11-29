@@ -1,0 +1,575 @@
+{
+ "epoch": 78,
+ "intents": {
+  "ACADEMIC_SEARCH_GENERAL": {
+   "n_answers": 24,
+   "n_correct": 15,
+   "n_not_correct": 9,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "zk-scholar",
+   "leaderboard_top_accuracy": 1.0,
+   "rank1_miner": "zk-scholar",
+   "rank1_accuracy": 1.0,
+   "rank1_n": 6,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "zk-scholar",
+    "a1-preflight"
+   ],
+   "miners": [
+    {
+     "miner": "zk-scholar",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.351421,
+     "leaderboard_rank": 1
+    },
+    {
+     "miner": "sentinel-risk-oracle",
+     "accuracy": 0.333,
+     "n": 6,
+     "correct": 2,
+     "wrong": 4,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.180746,
+     "leaderboard_rank": 8
+    },
+    {
+     "miner": "txlens",
+     "accuracy": 0.167,
+     "n": 6,
+     "correct": 1,
+     "wrong": 0,
+     "abstain": 5,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.159321,
+     "leaderboard_rank": 2
+    },
+    {
+     "miner": "a1-preflight",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.154906,
+     "leaderboard_rank": 4
+    }
+   ]
+  },
+  "DNS_RECORD_LOOKUP_GENERAL": {
+   "n_answers": 24,
+   "n_correct": 24,
+   "n_not_correct": 0,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "guardwire-dns-record-lookup",
+   "leaderboard_top_accuracy": 1.0,
+   "rank1_miner": "guardwire-dns-record-lookup",
+   "rank1_accuracy": 1.0,
+   "rank1_n": 6,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "guardwire-dns-record-lookup",
+    "a1-preflight",
+    "referenceforge-numeric",
+    "livecert"
+   ],
+   "miners": [
+    {
+     "miner": "guardwire-dns-record-lookup",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.14855,
+     "leaderboard_rank": 1
+    },
+    {
+     "miner": "a1-preflight",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.122637,
+     "leaderboard_rank": 2
+    },
+    {
+     "miner": "referenceforge-numeric",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.1212,
+     "leaderboard_rank": 3
+    },
+    {
+     "miner": "livecert",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.109812,
+     "leaderboard_rank": 5
+    }
+   ]
+  },
+  "FACT_CHECK_GENERAL": {
+   "n_answers": 43,
+   "n_correct": 15,
+   "n_not_correct": 28,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "factwire-fact-check",
+   "leaderboard_top_accuracy": 0.0,
+   "rank1_miner": "factwire-fact-check",
+   "rank1_accuracy": 0.0,
+   "rank1_n": 13,
+   "best_accuracy": 0.929,
+   "most_accurate": [
+    "livecert"
+   ],
+   "miners": [
+    {
+     "miner": "factwire-fact-check",
+     "accuracy": 0.0,
+     "n": 13,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 13,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.171656,
+     "leaderboard_rank": 1
+    },
+    {
+     "miner": "txlens",
+     "accuracy": 0.25,
+     "n": 8,
+     "correct": 2,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 6,
+     "generic_mean": null,
+     "leaderboard_score": 0.162587,
+     "leaderboard_rank": 6
+    },
+    {
+     "miner": "livecert",
+     "accuracy": 0.929,
+     "n": 14,
+     "correct": 13,
+     "wrong": 0,
+     "abstain": 1,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.141468,
+     "leaderboard_rank": 4
+    },
+    {
+     "miner": "telegraph-verity-intelligence",
+     "accuracy": 0.0,
+     "n": 8,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 8,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.140111,
+     "leaderboard_rank": 2
+    }
+   ]
+  },
+  "MACRO_ECONOMIC_INDICATOR_GENERAL": {
+   "n_answers": 23,
+   "n_correct": 22,
+   "n_not_correct": 1,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "txlens",
+   "leaderboard_top_accuracy": 1.0,
+   "rank1_miner": "txlens",
+   "rank1_accuracy": 1.0,
+   "rank1_n": 6,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "txlens",
+    "zk-macro-year",
+    "datawire-macro-economic-indicator"
+   ],
+   "miners": [
+    {
+     "miner": "txlens",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.188463,
+     "leaderboard_rank": 1
+    },
+    {
+     "miner": "a1-preflight",
+     "accuracy": 0.833,
+     "n": 6,
+     "correct": 5,
+     "wrong": 1,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.136934,
+     "leaderboard_rank": 2
+    },
+    {
+     "miner": "zk-macro-year",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.132684,
+     "leaderboard_rank": 9
+    },
+    {
+     "miner": "datawire-macro-economic-indicator",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.130041,
+     "leaderboard_rank": 7
+    }
+   ]
+  },
+  "ONCHAIN_TX_LOOKUP_GENERAL": {
+   "n_answers": 25,
+   "n_correct": 24,
+   "n_not_correct": 1,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "a1-preflight",
+   "leaderboard_top_accuracy": 1.0,
+   "rank1_miner": "praman-compliance-miner",
+   "rank1_accuracy": 1.0,
+   "rank1_n": 5,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "a1-preflight",
+    "zk-txcontext",
+    "truvian-onchain-truth",
+    "praman-compliance-miner"
+   ],
+   "miners": [
+    {
+     "miner": "a1-preflight",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.180644,
+     "leaderboard_rank": 2
+    },
+    {
+     "miner": "zk-txcontext",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.163385,
+     "leaderboard_rank": 3
+    },
+    {
+     "miner": "chainwire-tx-lookup",
+     "accuracy": 0.8,
+     "n": 5,
+     "correct": 4,
+     "wrong": 1,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.161743,
+     "leaderboard_rank": 10
+    },
+    {
+     "miner": "truvian-onchain-truth",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.1592,
+     "leaderboard_rank": 5
+    },
+    {
+     "miner": "praman-compliance-miner",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.136767,
+     "leaderboard_rank": 1
+    }
+   ]
+  },
+  "SANCTIONS_SCREENING_MATCH_GENERAL": {
+   "n_answers": 40,
+   "n_correct": 28,
+   "n_not_correct": 12,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "san-os-eu",
+   "leaderboard_top_accuracy": 0.0,
+   "rank1_miner": "zk-sanctions",
+   "rank1_accuracy": 0.545,
+   "rank1_n": 11,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "cachet-sanctions",
+    "txlens"
+   ],
+   "miners": [
+    {
+     "miner": "san-os-eu",
+     "accuracy": 0.0,
+     "n": 6,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 6,
+     "generic_mean": null,
+     "leaderboard_score": 0.211196,
+     "leaderboard_rank": 4
+    },
+    {
+     "miner": "cachet-sanctions",
+     "accuracy": 1.0,
+     "n": 11,
+     "correct": 11,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.19197,
+     "leaderboard_rank": 3
+    },
+    {
+     "miner": "a1-preflight",
+     "accuracy": 0.833,
+     "n": 6,
+     "correct": 5,
+     "wrong": 1,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.191605,
+     "leaderboard_rank": 5
+    },
+    {
+     "miner": "txlens",
+     "accuracy": 1.0,
+     "n": 6,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.18699,
+     "leaderboard_rank": 7
+    },
+    {
+     "miner": "zk-sanctions",
+     "accuracy": 0.545,
+     "n": 11,
+     "correct": 6,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 5,
+     "generic_mean": null,
+     "leaderboard_score": 0.178532,
+     "leaderboard_rank": 1
+    }
+   ]
+  },
+  "VULNERABILITY_TRIAGE_GENERAL": {
+   "n_answers": 30,
+   "n_correct": 16,
+   "n_not_correct": 14,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "vuln-cisa-kev",
+   "leaderboard_top_accuracy": 0.0,
+   "rank1_miner": "vuln-cisa-kev",
+   "rank1_accuracy": 0.0,
+   "rank1_n": 7,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "zk-cve-triage",
+    "vuln-circl-cve"
+   ],
+   "miners": [
+    {
+     "miner": "vuln-cisa-kev",
+     "accuracy": 0.0,
+     "n": 7,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 7,
+     "generic_mean": null,
+     "leaderboard_score": 0.188409,
+     "leaderboard_rank": 1
+    },
+    {
+     "miner": "vuln-alpine-secdb",
+     "accuracy": 0.0,
+     "n": 7,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 7,
+     "generic_mean": null,
+     "leaderboard_score": 0.165974,
+     "leaderboard_rank": 2
+    },
+    {
+     "miner": "zk-cve-triage",
+     "accuracy": 1.0,
+     "n": 8,
+     "correct": 8,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.1639,
+     "leaderboard_rank": 3
+    },
+    {
+     "miner": "vuln-circl-cve",
+     "accuracy": 1.0,
+     "n": 8,
+     "correct": 8,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.11835,
+     "leaderboard_rank": 6
+    }
+   ]
+  },
+  "WEATHER_FORECAST_VERIFY_GENERAL": {
+   "n_answers": 29,
+   "n_correct": 19,
+   "n_not_correct": 10,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "txlens",
+   "leaderboard_top_accuracy": 1.0,
+   "rank1_miner": "sentinel-risk-oracle",
+   "rank1_accuracy": 0.0,
+   "rank1_n": 10,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "txlens",
+    "a1-preflight",
+    "zk-wxrecord",
+    "zk-wxobs"
+   ],
+   "miners": [
+    {
+     "miner": "txlens",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.177215,
+     "leaderboard_rank": 7
+    },
+    {
+     "miner": "a1-preflight",
+     "accuracy": 1.0,
+     "n": 10,
+     "correct": 10,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.161142,
+     "leaderboard_rank": 5
+    },
+    {
+     "miner": "zk-wxrecord",
+     "accuracy": 1.0,
+     "n": 2,
+     "correct": 2,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.156834,
+     "leaderboard_rank": 9
+    },
+    {
+     "miner": "zk-wxobs",
+     "accuracy": 1.0,
+     "n": 2,
+     "correct": 2,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.156771,
+     "leaderboard_rank": 10
+    },
+    {
+     "miner": "sentinel-risk-oracle",
+     "accuracy": 0.0,
+     "n": 10,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 10,
+     "generic_mean": null,
+     "leaderboard_score": 0.143789,
+     "leaderboard_rank": 1
+    }
+   ]
+  }
+ }
+}

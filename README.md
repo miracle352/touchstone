@@ -1,0 +1,284 @@
+# Touchstone
+
+**Telegraph's test, tested against reality.**
+
+Telegraph ranks the miners that answer each Intent, and routes buyers to the miner at rank 1. The ranking
+comes from an automatic grader. Touchstone checks whether that ranking holds up: it buys real answers from
+miners, checks every one against a public source of truth, and gives agents a way to buy from the miner that
+has actually been right.
+
+Live site: **https://touchstone-main.vercel.app**
+
+> Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
+> Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
+
+Tracks: **Evaluators** (evaluation material, testbench, baseline audit) and **Apps & Agents** (Touchstone Ask).
+Missions: Exchange (#189, counterparty sanctions screening) and Model Economy (#198, CVE triage). The checked
+Intents also feed Stablecoin, Institutional Markets, Legal, Conflict Intelligence, Resources & Agriculture,
+Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3 Native & DeFi.
+
+## What we found
+
+246 answers bought, 238 of them checked against a public source, across 8 Intents (leaderboard epoch 78).
+"Right" means the answer matched the source. "Unverified", null and off-question replies count as not right.
+
+| Intent | Verdict | Rank 1 (right / checked) | Best miner we checked | Checked against |
+|---|---|---|---|---|
+| Fact Check | Broken | factwire-fact-check: 0/13 | livecert: 13/14 (rank 4) | Claims with a settled answer (e.g. the capital of Nigeria is Abuja) |
+| Vulnerability Triage | Broken | vuln-cisa-kev: 0/7 | zk-cve-triage: 8/8 (rank 3) | NVD CVSS v3 base score (NVD or the CNA's) |
+| Weather Forecast Verify | Broken | sentinel-risk-oracle: 0/10 | a1-preflight: 10/10 (rank 5) | Open-Meteo historical archive, max temperature within 2 °C |
+| Sanctions Screening Match | Shaky | zk-sanctions: 6/11 | cachet-sanctions: 11/11 (rank 3) | OFAC SDN, alias and consolidated lists |
+| Academic Search | Holds | zk-scholar: 6/6 | zk-scholar: 6/6 (rank 1) | Papers on topic and found in OpenAlex or Crossref |
+| DNS Record Lookup | Holds | guardwire-dns-record-lookup: 6/6 | (all 4 miners 6/6) | DNS-over-HTTPS (dns.google), checked right after each ask |
+| Macro Economic Indicator | Holds | txlens: 6/6 | (3 miners 6/6) | World Bank unemployment rate, within 0.5 points |
+| On-chain TX Lookup | Holds | praman-compliance-miner: 5/5 | (4 miners 5/5) | Ethereum mainnet RPC (transaction and receipt) |
+
+Holds: rank 1 is within 10 points of the best miner we checked. Broken: rank 1 was right on fewer than half
+its answers. Shaky: in between. On every broken Intent, a miner 2 to 4 places lower was right on (nearly)
+everything.
+
+What else we learned about the leaderboard:
+
+- The leaderboard score is **one judgment per miner per epoch**, so the same miner can swing from about 0.1 to
+  0.9 between epochs. Averaged over every epoch the current grader has scored, our offline scores land within
+  0.05 of the network's for 10 of 18 miners (mean gap 0.058).
+- **Rank doesn't always follow score.** On sanctions screening, the miner with the highest score sits at rank 4.
+  Routing follows rank.
+
+Findings about the grader itself are being reported privately to the Telegraph team and will be
+published after they respond. Judges can get the full baseline comparison on request.
+
+## The parts
+
+| Part | What it is | Where |
+|---|---|---|
+| Reality benchmark | Buys answers through Telegraph's ask API (capped, every ask logged with its receipt), labels each against a public source, and reports per Intent whether rank 1 holds | `bench/` |
+| Touchstone Ask | A command and an MCP server that buys an answer from the miner with the best *checked* accuracy for the Intent, not just rank 1, and can verify it against the source | `ask/` |
+| Touchstone Guard | An agent that buys through Ask, checks the answer, then acts: releases or holds a payment, or allows or blocks a dependency update. Hash-chained memos with receipts; also an MCP tool and a GitHub Action | `ask/guard.py`, `action.yml` |
+| Testbench + material | Runs any Evaluator adapter over the 238 labelled real answers and reports whether it prefers the right one; exports right-vs-not-right pairs as evaluation material | `bench/testbench.py` |
+
+## Try it in 5 minutes
+
+You need Python 3.10+ and two packages (`pip install -r requirements.txt`). The first three steps are free and
+need no account.
+
+```bash
+git clone https://github.com/miracle352/touchstone && cd touchstone
+pip install -r requirements.txt
+
+# 1. Offline tests, no key, no spending: caps, fallbacks, truth checkers, MCP protocol
+python3 tests/test_touchstone.py
+
+# 2. Which miner would Touchstone pick for an Intent, and what would the leaderboard pick? (free)
+python3 ask/touchstone_ask.py pick --intent FACT_CHECK_GENERAL
+
+# 3. Which Intents are covered and what params each takes (free)
+python3 ask/touchstone_ask.py intents
+```
+
+Expected output from step 2 (trimmed):
+
+```json
+{"intent": "FACT_CHECK_GENERAL", "covered": true,
+ "leaderboard_rank1": "factwire-fact-check", "leaderboard_rank1_checked": "0/13",
+ "candidates": [{"miner": "livecert", "checked": "13/14", "wilson_low": 0.685, "leaderboard_rank": 4}, ...]}
+```
+
+### Buy an answer (testnet, about $0.01)
+
+1. Get an Anjoman API key and test USDC from the [Anjoman dashboard](https://anjoman.ai/dashboard) (API keys, Faucet).
+2. Create `.env` in the repo root. It is gitignored. Never commit it.
+
+   ```
+   TELEGRAPH_API_KEY=your-key
+   TELEGRAPH_BUDGET_USD=5
+   ```
+
+3. Ask, and check the answer against the source:
+
+   ```bash
+   python3 ask/touchstone_ask.py ask --intent SANCTIONS_SCREENING_MATCH_GENERAL \
+     --params '{"name": "Wagner Group"}' --verify
+   ```
+
+   A real run on 29 Nov 2026 skipped rank 1 (zk-sanctions, 6/11 checked), bought from cachet-sanctions
+   (11/11 checked) for $0.01, got a match citing OFAC SDN entry 22543, and returned the escrow receipt
+   `0xbc1399de…8f9f02`.
+
+Spending limits: each call has its own cap (`--run-cap`, default $0.05) and the whole repo has a total budget
+(`TELEGRAPH_BUDGET_USD`). Both are checked **before** a request is sent, assuming the worst case of $0.02 per
+ask. Every ask, failed or not, is appended to `results/asks.jsonl` with its cost and receipt; every Ask decision
+also goes to `results/touchstone_ask.jsonl`. Failed asks are not billed by the network.
+
+### Use it from an agent (MCP)
+
+```bash
+claude mcp add touchstone -- python3 /path/to/touchstone/ask/mcp_server.py
+```
+
+or in Claude Desktop's config:
+
+```json
+{"mcpServers": {"touchstone": {"command": "python3", "args": ["/path/to/touchstone/ask/mcp_server.py"]}}}
+```
+
+Tools: `touchstone_intents`, `touchstone_pick` (free) and `touchstone_ask` (paid, capped, returns the answer,
+receipt and why that miner was picked). `python3 ask/demo_agent.py` drives the server the way an agent would.
+The server has no dependencies beyond this repo.
+
+### Touchstone Guard: buy, check, then act
+
+Buying an answer is only half the job. `ask/guard.py` is an agent that buys through Touchstone Ask, checks the
+answer against the public source, and then does something with it:
+
+```bash
+# Exchange: screen a payee before money moves -> RELEASE / HOLD / REVIEW
+python3 ask/guard.py payout --payee "Wagner Group" --amount 250 --to 0xabc...
+
+# Model Economy: gate a dependency update on its CVEs -> ALLOW (exit 0) / BLOCK (exit 1) / REVIEW
+python3 ask/guard.py cve-gate --cve CVE-2024-3400 --threshold 7.0
+python3 ask/guard.py cve-gate --from pip-audit.json        # or npm audit / osv-scanner JSON
+
+python3 ask/guard.py verify-memos                           # check no memo was edited or removed
+```
+
+- Only an answer that matched the public source can RELEASE a payment or ALLOW an update. A null, unparseable or
+  unchecked answer goes to REVIEW. If the paid answer disagrees with the source, the guard says so and doesn't
+  trust it (a miner that says "no match" for a listed name gets the payment HELD and the miner flagged).
+- Every run writes a memo to `results/guard/` (JSON + Markdown) with the miner, why it was picked, the answer,
+  the source check, the escrow receipt, the cost and the latency. Memos are chained by hash, so an edited or
+  deleted memo is caught by `verify-memos`. That makes them tamper-evident; they are not signed.
+- Testnet: the payout writes a payment instruction to a local queue (`results/guard/payouts.jsonl`). No funds move.
+- Both are also MCP tools (`touchstone_guard_payout`, `touchstone_guard_cve_gate`).
+
+As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
+
+```yaml
+- uses: miracle352/touchstone@main
+  env:
+    TELEGRAPH_API_KEY: ${{ secrets.TELEGRAPH_API_KEY }}
+    TELEGRAPH_BUDGET_USD: "0.50"
+  with:
+    from: pip-audit.json      # or: cves: "CVE-2024-3400 CVE-2021-44228"
+    threshold: "7.0"
+```
+
+### Run the testbench on your own adapter
+
+```bash
+# the foundation model Telegraph's adapters run on (~1.7 GB):
+# https://github.com/telegraphprotocol/telegraph-foundation/releases/tag/minicheck-deberta-v3-large-512-v1
+export TG_FOUNDATION=/path/to/foundation
+python3 bench/testbench.py run --adapter my-adapter.safetensors
+```
+
+For each Intent it prints the AUC (chance a right answer outscores a not-right one; 0.5 is a coin flip) and the
+pair win rate (on the same question, how often the right answer scores higher), next to the same numbers for
+GENERIC, the adapter the network uses today. Pair wins are also split by the kind of not-right answer: wrong,
+empty or abstain. Run against GENERIC itself, it reproduces the cached baseline exactly.
+
+## How it works
+
+1. **Buy.** `bench/reality.py buy` asks the top miners (and the rank-1 miner) on each Intent the same fresh
+   questions through `POST /engine/ask/{miner}` with the Intent's params, via the capped client in `bench/ask.py`.
+2. **Check.** Each answer is labelled against a public source, cached in `results/truth/` so labels can be
+   rechecked: NVD for CVSS, the OFAC SDN, alias and consolidated CSVs, DNS over HTTPS, World Bank data,
+   Ethereum RPC, the Open-Meteo archive, and OpenAlex and Crossref for papers. Every label keeps its reason.
+3. **Compare.** `bench/reality.py report` puts accuracy next to leaderboard rank. `bench/history.py` pulls the
+   network's per-epoch scores from the Anjoman explorer API, and `judge/judge.py` runs the network's adapter
+   offline on the released foundation, so our grading can be lined up with the network's.
+4. **Route.** Touchstone Ask ranks miners by the Wilson lower bound of their checked accuracy, so 8/8 beats 2/2
+   and a miner with no evidence never beats one with good evidence. If the pick fails, it tries the next one.
+   For an Intent with no evidence, it falls back to rank 1 and says so.
+
+## Reproduce every number
+
+```bash
+./reproduce.sh
+```
+
+Uses the committed answers, receipts and truth snapshots, and spends nothing. It reruns the tests, labels,
+report, Board data, site data and evaluation-material export, plus the grader steps if `TG_FOUNDATION` and the
+GENERIC adapter are present. Rebuying answers is separate (`bench/reality.py buy`) because it costs money.
+
+## Evidence
+
+| What | File |
+|---|---|
+| Every paid ask: miner, Intent, params, HTTP status, cost, escrow receipt | `results/asks.jsonl` |
+| Every Touchstone Ask decision: candidates, pick, why, answer, verification, receipt | `results/touchstone_ask.jsonl` |
+| Raw answers | `results/calib_answers.jsonl`, `results/reality_answers.jsonl` |
+| Labels with reasons | `results/reality_labels.json` |
+| Truth-source snapshots | `results/truth/` |
+| Per-Intent report | `results/reality_v1.json` |
+| Leaderboard snapshot and per-epoch score history | `results/leaderboard_snapshot.json`, `results/history/` |
+| Calibration against the network | `results/calibration_vs_history.json` |
+
+Total spent: $2.46 of test USDC for 246 paid answers, about $0.01 each, including 3 purchases made through
+Touchstone Ask. The ledger matched the escrow balance at every check.
+
+## Keeping it running
+
+Everything a buyer needs is free except the ask itself, so Touchstone has to pay for its own checking. The plan:
+
+- **Pick fee.** On mainnet, Touchstone Ask adds a small fee on top of each routed ask (about $0.002 on a $0.01
+  ask). That buys the recheck sample: roughly one ask in twenty is bought again from other miners and checked
+  against the source, so the accuracy table stays fresh without a separate budget.
+- **Evaluation rewards.** Labelled right-vs-not-right pairs are what Telegraph's evaluation pools need, and
+  evaluator contributions can earn protocol rewards. Every routed ask that gets checked adds material.
+- **Free tier stays free.** `pick` (which miner, and the evidence) and the testbench cost nothing to run.
+
+The numbers that decide whether this works: cost per *right* answer, and how often a recheck changes the pick.
+In our checks every ask cost $0.01, so a right answer cost about $0.01 from the best-checked miner, about $0.018
+from rank 1 on sanctions screening (6 of 11 right), and could not be bought at all from rank 1 on the three
+broken Intents (0 right).
+
+## Limitations
+
+- **Small samples.** 2 to 14 answers per miner, most 5 to 8. A Broken verdict means rank 1 was wrong on our questions, not
+  that it is always wrong. It's enough to spot a miner that is never right, not to rank close competitors.
+- **Our questions, not the network's.** The network grades its own hidden evaluation questions. Ours are fresh,
+  checkable questions written for this benchmark.
+- **One snapshot.** Rankings are from leaderboard epoch 78 (29 Nov 2026) and change every epoch.
+- **Truth sources have edges.** CVSS can differ between NVD and the CNA (we accept either). Sanctions are
+  checked against OFAC lists only. Fact-check claims were chosen to have settled answers. Academic search is
+  checked for topic and existence, not quality.
+- **Calibration is partial.** Our offline grader matches the network within 0.05 for 10 of 18 miners; the rest
+  differ because the network grades different questions.
+- **Ask only covers the 8 Intents we've checked.** Elsewhere it falls back to rank 1 and says so.
+- **Testnet only.** No production traffic, no paying customers.
+
+## Troubleshooting
+
+- `503 no_compatible_miner`: the miner can't take that input. Check the Intent's params with
+  `python3 ask/touchstone_ask.py intents`, or `GET https://devnode.telegraphprotocol.com/engine/v1/intents/<INTENT>`.
+  Not billed.
+- `BudgetExceeded`: a cap stopped the ask before it was sent. Raise `--run-cap` or `TELEGRAPH_BUDGET_USD`.
+- `HTTP 429` from NVD or Open-Meteo while labelling: the source is rate-limiting. Those answers are left unlabelled
+  and picked up on the next run.
+- `TG_FOUNDATION` errors: download the four foundation files from the release above and point the variable at
+  that folder.
+
+## Related work and credits
+
+Other Season II work on Telegraph evaluation: AdversarialEval (a paid benchmark for security review, which
+doesn't test judges); zkasuran, Truvian, nftking, OathCast and wwwaang3 (adapters and evaluation pairs, each
+measuring their own); investor567768, LiveCert and OathCast (truth sources); Takar (second opinions). Touchstone
+is different in one way: it checks the ranking the network actually routes on, using answers bought from the
+network, against sources outside it.
+
+The tokenizer port and offline runner follow Telegraph's evaluator kit. Truth data comes from NVD, OFAC, Google
+Public DNS, the World Bank, Ethereum public RPC (publicnode), Open-Meteo, OpenAlex and Crossref.
+
+## Help out
+
+- Run `touchstone_pick` on an Intent you care about. If it falls back to rank 1, that Intent needs checking:
+  open an issue with the Intent and a source of truth for it.
+- Run the testbench on your adapter and post the table in an issue.
+- Found a wrong label? Every label has its reason in `results/reality_labels.json`. Open an issue with the key.
+
+Telegraph docs: https://anjoman.ai/docs · Bounties and missions: https://github.com/telegraphprotocol/bounties
+
+## License
+
+MIT, see `LICENSE`.

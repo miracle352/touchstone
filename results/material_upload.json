@@ -1,0 +1,19 @@
+{
+ "what": "Evaluation material contributed through Anjoman Evaluate (anjoman.ai/dashboard/eval), signed by the account wallet",
+ "when_utc": "2026-11-29T18:16Z to 18:33Z",
+ "account_wallet": "0xa5a9cb5551b81Fdf45a2ED0461Ce66d1041b9058",
+ "format": "prompt / chosen / rejected preference pairs, one per question; the hardest pair kept per question (wrong > abstain > empty)",
+ "provenance": "Built from real paid miner answers in results/reality_answers.jsonl and results/calib_answers.jsonl, labelled against public sources (results/reality_labels.json, results/truth/). These answers are public in this repo, so the cases can be rebuilt by anyone.",
+ "per_intent": {
+  "SANCTIONS_SCREENING_MATCH_GENERAL": {"sent": 34, "admitted": 8, "superseded_duplicate_case": 26, "note": "first upload sent every pair; the pool keeps one case per question"},
+  "ACADEMIC_SEARCH_GENERAL": {"sent": 6, "admitted": 6},
+  "FACT_CHECK_GENERAL": {"sent": 13, "admitted": 13},
+  "MACRO_ECONOMIC_INDICATOR_GENERAL": {"sent": 1, "admitted": 1},
+  "ONCHAIN_TX_LOOKUP_GENERAL": {"sent": 1, "admitted": 1},
+  "WEATHER_FORECAST_VERIFY_GENERAL": {"sent": 10, "admitted": 10},
+  "VULNERABILITY_TRIAGE_GENERAL": {"sent": 7, "admitted": 7}
+ },
+ "admitted_total": 46,
+ "refused_total": 0,
+ "status_note": "Admitted rows are checked and frozen at the next epoch rollover and used from the epoch after. Admission is not canonical promotion and not proof of rewards."
+}

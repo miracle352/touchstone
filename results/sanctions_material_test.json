@@ -1,0 +1,29 @@
+{
+ "note": "exploratory, offline, free: does prompt material close the SANCTIONS offset?",
+ "variants": {
+  "baseline": {
+   "san-os-eu": 0.0961,
+   "cachet-sanctions": 0.0885,
+   "a1-preflight": 0.0701,
+   "txlens": 0.0665
+  },
+  "neutral_ctx": {
+   "san-os-eu": 0.0956,
+   "cachet-sanctions": 0.0934,
+   "a1-preflight": 0.0881,
+   "txlens": 0.081
+  },
+  "answer_as_material": {
+   "san-os-eu": 0.1276,
+   "cachet-sanctions": 0.1718,
+   "a1-preflight": 0.1286,
+   "txlens": 0.1122
+  }
+ },
+ "leaderboard": {
+  "san-os-eu": 0.211196,
+  "cachet-sanctions": 0.19197,
+  "a1-preflight": 0.191605,
+  "txlens": 0.18699
+ }
+}

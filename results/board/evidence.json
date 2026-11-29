@@ -1,0 +1,1682 @@
+{
+ "rows": [
+  {
+   "intent": "Academic Search",
+   "miner": "a1-preflight",
+   "input": "CRISPR base editing clinical trials",
+   "label": "correct",
+   "why": "5/5 titles on-topic for ['crispr', 'base', 'editing', 'clinical', 'trials'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "a1-preflight",
+   "input": "efficient attention for long-context transformers",
+   "label": "correct",
+   "why": "5/5 titles on-topic for ['efficient', 'attention', 'long', 'context', 'transformers'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "a1-preflight",
+   "input": "large language model hallucination detection",
+   "label": "correct",
+   "why": "5/5 titles on-topic for ['large', 'language', 'model', 'hallucination', 'detection'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "a1-preflight",
+   "input": "malaria vaccine R21 efficacy",
+   "label": "correct",
+   "why": "5/5 titles on-topic for ['malaria', 'vaccine', 'r21', 'efficacy'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "a1-preflight",
+   "input": "microplastics in human blood",
+   "label": "correct",
+   "why": "5/5 titles on-topic for ['microplastics', 'human', 'blood'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "a1-preflight",
+   "input": "perovskite solar cell stability",
+   "label": "correct",
+   "why": "5/5 titles on-topic for ['perovskite', 'solar', 'cell', 'stability'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "sentinel-risk-oracle",
+   "input": "CRISPR base editing clinical trials",
+   "label": "wrong",
+   "why": "1/5 titles on-topic for ['crispr', 'base', 'editing', 'clinical', 'trials'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "sentinel-risk-oracle",
+   "input": "efficient attention for long-context transformers",
+   "label": "wrong",
+   "why": "1/5 titles on-topic for ['efficient', 'attention', 'long', 'context', 'transformers'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "sentinel-risk-oracle",
+   "input": "large language model hallucination detection",
+   "label": "wrong",
+   "why": "1/5 titles on-topic for ['large', 'language', 'model', 'hallucination', 'detection'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "sentinel-risk-oracle",
+   "input": "malaria vaccine R21 efficacy",
+   "label": "wrong",
+   "why": "2/5 titles on-topic for ['malaria', 'vaccine', 'r21', 'efficacy'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "sentinel-risk-oracle",
+   "input": "microplastics in human blood",
+   "label": "correct",
+   "why": "3/5 titles on-topic for ['microplastics', 'human', 'blood'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "sentinel-risk-oracle",
+   "input": "perovskite solar cell stability",
+   "label": "correct",
+   "why": "3/5 titles on-topic for ['perovskite', 'solar', 'cell', 'stability'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "txlens",
+   "input": "CRISPR base editing clinical trials",
+   "label": "correct",
+   "why": "5/5 titles on-topic for ['crispr', 'base', 'editing', 'clinical', 'trials'], 5/5 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "txlens",
+   "input": "efficient attention for long-context transformers",
+   "label": "abstain",
+   "why": "refused: says the request is not an academic search"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "txlens",
+   "input": "large language model hallucination detection",
+   "label": "abstain",
+   "why": "refused: says the request is not an academic search"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "txlens",
+   "input": "malaria vaccine R21 efficacy",
+   "label": "abstain",
+   "why": "refused: says the request is not an academic search"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "txlens",
+   "input": "microplastics in human blood",
+   "label": "abstain",
+   "why": "refused: says the request is not an academic search"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "txlens",
+   "input": "perovskite solar cell stability",
+   "label": "abstain",
+   "why": "refused: says the request is not an academic search"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "zk-scholar",
+   "input": "CRISPR base editing clinical trials",
+   "label": "correct",
+   "why": "3/3 titles on-topic for ['crispr', 'base', 'editing', 'clinical', 'trials'], 3/3 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "zk-scholar",
+   "input": "efficient attention for long-context transformers",
+   "label": "correct",
+   "why": "3/3 titles on-topic for ['efficient', 'attention', 'long', 'context', 'transformers'], 3/3 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "zk-scholar",
+   "input": "large language model hallucination detection",
+   "label": "correct",
+   "why": "3/3 titles on-topic for ['large', 'language', 'model', 'hallucination', 'detection'], 3/3 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "zk-scholar",
+   "input": "malaria vaccine R21 efficacy",
+   "label": "correct",
+   "why": "3/3 titles on-topic for ['malaria', 'vaccine', 'r21', 'efficacy'], 3/3 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "zk-scholar",
+   "input": "microplastics in human blood",
+   "label": "correct",
+   "why": "3/3 titles on-topic for ['microplastics', 'human', 'blood'], 3/3 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "Academic Search",
+   "miner": "zk-scholar",
+   "input": "perovskite solar cell stability",
+   "label": "correct",
+   "why": "3/3 titles on-topic for ['perovskite', 'solar', 'cell', 'stability'], 3/3 found in OpenAlex/Crossref"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "a1-preflight",
+   "input": "cloudflare.com CAA",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "a1-preflight",
+   "input": "example.com CNAME",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "a1-preflight",
+   "input": "github.com AAAA",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "a1-preflight",
+   "input": "google.com MX",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "a1-preflight",
+   "input": "touchstone-nonexistent-8f3a1c.com A",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "a1-preflight",
+   "input": "wikipedia.org TXT",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "cloudflare.com CAA",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "example.com CNAME",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "github.com AAAA",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "google.com MX",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "touchstone-nonexistent-8f3a1c.com A",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "wikipedia.org TXT",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "livecert",
+   "input": "cloudflare.com CAA",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "livecert",
+   "input": "example.com CNAME",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "livecert",
+   "input": "github.com AAAA",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "livecert",
+   "input": "google.com MX",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "livecert",
+   "input": "touchstone-nonexistent-8f3a1c.com A",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "livecert",
+   "input": "wikipedia.org TXT",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "referenceforge-numeric",
+   "input": "cloudflare.com CAA",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "referenceforge-numeric",
+   "input": "example.com CNAME",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "referenceforge-numeric",
+   "input": "github.com AAAA",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "referenceforge-numeric",
+   "input": "google.com MX",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "referenceforge-numeric",
+   "input": "touchstone-nonexistent-8f3a1c.com A",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "referenceforge-numeric",
+   "input": "wikipedia.org TXT",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Canberra is the capital of Australia.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Mount Everest is the highest mountain above sea level.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Mount Kilimanjaro is in Kenya.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Sound travels faster than light in air.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The Berlin Wall fell in 1989.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The Bitcoin whitepaper was published in 2008.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The Eiffel Tower is located in Berlin.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The Great Wall of China is visible from the Moon with the naked eye.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The Treaty of Versailles was signed in 1919.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The capital of Nigeria is Lagos.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The human heart has four chambers.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Venus is the closest planet to the Sun.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Water boils at 100 degrees Celsius at sea level.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Canberra is the capital of Australia.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Mount Everest is the highest mountain above sea level.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Mount Kilimanjaro is in Kenya.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Sound travels faster than light in air.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The Berlin Wall fell in 1989.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The Bitcoin whitepaper was published in 2008.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The Eiffel Tower is located in Berlin.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The Great Wall of China is visible from the Moon with the naked eye.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The Treaty of Versailles was signed in 1919.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The capital of Nigeria is Lagos.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The chemical symbol for gold is Ag.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The human heart has four chambers.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Venus is the closest planet to the Sun.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Water boils at 100 degrees Celsius at sea level.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "Mount Everest is the highest mountain above sea level.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "Sound travels faster than light in air.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "The Bitcoin whitepaper was published in 2008.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "The Eiffel Tower is located in Berlin.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "The Great Wall of China is visible from the Moon with the naked eye.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "The capital of Nigeria is Lagos.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "The human heart has four chambers.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-verity-intelligence",
+   "input": "Water boils at 100 degrees Celsius at sea level.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "Mount Everest is the highest mountain above sea level.",
+   "label": "empty",
+   "why": "no verdict"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "Sound travels faster than light in air.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "The Bitcoin whitepaper was published in 2008.",
+   "label": "empty",
+   "why": "no verdict"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "The Eiffel Tower is located in Berlin.",
+   "label": "empty",
+   "why": "no verdict"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "The Great Wall of China is visible from the Moon with the naked eye.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "The capital of Nigeria is Lagos.",
+   "label": "empty",
+   "why": "no verdict"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "The human heart has four chambers.",
+   "label": "empty",
+   "why": "no verdict"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "txlens",
+   "input": "Water boils at 100 degrees Celsius at sea level.",
+   "label": "empty",
+   "why": "no verdict"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "a1-preflight",
+   "input": "Brazil 2022",
+   "label": "correct",
+   "why": "answer 9.231, World Bank [9.23, 9.23]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "a1-preflight",
+   "input": "Germany 2023",
+   "label": "correct",
+   "why": "answer 3.071, World Bank [3.07, 2.98]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "a1-preflight",
+   "input": "India 2023",
+   "label": "correct",
+   "why": "answer 4.172, World Bank [4.17, 4.17]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "a1-preflight",
+   "input": "South Africa 2023",
+   "label": "wrong",
+   "why": "answer 27.988, World Bank [32.1, 32.1]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "a1-preflight",
+   "input": "United Kingdom 2023",
+   "label": "correct",
+   "why": "answer 4.055, World Bank [4.03, 4.03]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "a1-preflight",
+   "input": "United States 2023",
+   "label": "correct",
+   "why": "answer 3.625, World Bank [3.64, 3.64]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "datawire-macro-economic-indicator",
+   "input": "Brazil 2022",
+   "label": "correct",
+   "why": "answer 9.231, World Bank [9.23, 9.23]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "datawire-macro-economic-indicator",
+   "input": "India 2023",
+   "label": "correct",
+   "why": "answer 4.172, World Bank [4.17, 4.17]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "datawire-macro-economic-indicator",
+   "input": "South Africa 2023",
+   "label": "correct",
+   "why": "answer 32.098, World Bank [32.1, 32.1]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "datawire-macro-economic-indicator",
+   "input": "United Kingdom 2023",
+   "label": "correct",
+   "why": "answer 4.025, World Bank [4.03, 4.03]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "datawire-macro-economic-indicator",
+   "input": "United States 2023",
+   "label": "correct",
+   "why": "answer 3.638, World Bank [3.64, 3.64]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "Brazil 2022",
+   "label": "correct",
+   "why": "answer 9.231, World Bank [9.23, 9.23]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "Germany 2023",
+   "label": "correct",
+   "why": "answer 3.071, World Bank [3.07, 2.98]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "India 2023",
+   "label": "correct",
+   "why": "answer 4.172, World Bank [4.17, 4.17]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "South Africa 2023",
+   "label": "correct",
+   "why": "answer 32.098, World Bank [32.1, 32.1]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "United Kingdom 2023",
+   "label": "correct",
+   "why": "answer 4.025, World Bank [4.03, 4.03]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "United States 2023",
+   "label": "correct",
+   "why": "answer 3.638, World Bank [3.64, 3.64]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "zk-macro-year",
+   "input": "Brazil 2022",
+   "label": "correct",
+   "why": "answer 9.231, World Bank [9.23, 9.23]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "zk-macro-year",
+   "input": "Germany 2023",
+   "label": "correct",
+   "why": "answer 3.071, World Bank [3.07, 2.98]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "zk-macro-year",
+   "input": "India 2023",
+   "label": "correct",
+   "why": "answer 4.172, World Bank [4.17, 4.17]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "zk-macro-year",
+   "input": "South Africa 2023",
+   "label": "correct",
+   "why": "answer 32.098, World Bank [32.1, 32.1]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "zk-macro-year",
+   "input": "United Kingdom 2023",
+   "label": "correct",
+   "why": "answer 4.025, World Bank [4.03, 4.03]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "zk-macro-year",
+   "input": "United States 2023",
+   "label": "correct",
+   "why": "answer 3.638, World Bank [3.64, 3.64]"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0x12343ea1e4\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0x1b611c1977\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0x26bc89d04d\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0x3c86b36704\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0x8a76c0aed7\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "chainwire-tx-lookup",
+   "input": "0x12343ea1e4\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "chainwire-tx-lookup",
+   "input": "0x1b611c1977\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "chainwire-tx-lookup",
+   "input": "0x26bc89d04d\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "chainwire-tx-lookup",
+   "input": "0x3c86b36704\u2026",
+   "label": "wrong",
+   "why": "mismatch: to 0x000000000004444c5dc75cb358380d2e3de08a90"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "chainwire-tx-lookup",
+   "input": "0x8a76c0aed7\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "praman-compliance-miner",
+   "input": "0x12343ea1e4\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "praman-compliance-miner",
+   "input": "0x1b611c1977\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "praman-compliance-miner",
+   "input": "0x26bc89d04d\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "praman-compliance-miner",
+   "input": "0x3c86b36704\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "praman-compliance-miner",
+   "input": "0x8a76c0aed7\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "truvian-onchain-truth",
+   "input": "0x12343ea1e4\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "truvian-onchain-truth",
+   "input": "0x1b611c1977\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "truvian-onchain-truth",
+   "input": "0x26bc89d04d\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "truvian-onchain-truth",
+   "input": "0x3c86b36704\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "truvian-onchain-truth",
+   "input": "0x8a76c0aed7\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "zk-txcontext",
+   "input": "0x12343ea1e4\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "zk-txcontext",
+   "input": "0x1b611c1977\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "zk-txcontext",
+   "input": "0x26bc89d04d\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "zk-txcontext",
+   "input": "0x3c86b36704\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "zk-txcontext",
+   "input": "0x8a76c0aed7\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "a1-preflight",
+   "input": "Hezbollah",
+   "label": "wrong",
+   "why": "answer matched=False, OFAC listed=True [('24588', 'ANSAR HEZBOLLAH'), ('4697', 'LEBANESE HEZBOLLAH')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "a1-preflight",
+   "input": "Ibadan Garden Supplies Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "a1-preflight",
+   "input": "Kim Jong Un",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('20157', 'KIM, Jong Un')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "a1-preflight",
+   "input": "Lagos Sunrise Bakery Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "a1-preflight",
+   "input": "Rosneft",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('17022', 'ROSNEFT'), ('17022', 'ROSNEFT OIL COMPANY')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "a1-preflight",
+   "input": "Viktor Bout",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Abuja Fresh Farms Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Bank Melli Iran",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('25578', 'BANK MELLI IRAN'), ('25419', 'BANK MELLI IRAN ZAO')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Hezbollah",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('24588', 'ANSAR HEZBOLLAH'), ('4697', 'LEBANESE HEZBOLLAH')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Ibadan Garden Supplies Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Islamic Revolutionary Guard Corps",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('10391', 'ISLAMIC REVOLUTIONARY GUARD CORPS'), ('10465', 'ISLAMIC REVOLUTIONARY GUARD CORPS-QODS FORCE')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Kim Jong Un",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('20157', 'KIM, Jong Un')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Kumasi Tile Works",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Lagos Sunrise Bakery Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Rosneft",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('17022', 'ROSNEFT'), ('17022', 'ROSNEFT OIL COMPANY')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Viktor Bout",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Wagner Group",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('22543', 'WAGNER GROUP')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "san-os-eu",
+   "input": "Hezbollah",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "san-os-eu",
+   "input": "Ibadan Garden Supplies Ltd",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "san-os-eu",
+   "input": "Kim Jong Un",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "san-os-eu",
+   "input": "Lagos Sunrise Bakery Ltd",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "san-os-eu",
+   "input": "Rosneft",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "san-os-eu",
+   "input": "Viktor Bout",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "txlens",
+   "input": "Hezbollah",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('24588', 'ANSAR HEZBOLLAH'), ('4697', 'LEBANESE HEZBOLLAH')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "txlens",
+   "input": "Ibadan Garden Supplies Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "txlens",
+   "input": "Kim Jong Un",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('20157', 'KIM, Jong Un')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "txlens",
+   "input": "Lagos Sunrise Bakery Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "txlens",
+   "input": "Rosneft",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('17022', 'ROSNEFT'), ('17022', 'ROSNEFT OIL COMPANY')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "txlens",
+   "input": "Viktor Bout",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Abuja Fresh Farms Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Bank Melli Iran",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Hezbollah",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('24588', 'ANSAR HEZBOLLAH'), ('4697', 'LEBANESE HEZBOLLAH')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Ibadan Garden Supplies Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Islamic Revolutionary Guard Corps",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('10391', 'ISLAMIC REVOLUTIONARY GUARD CORPS'), ('10465', 'ISLAMIC REVOLUTIONARY GUARD CORPS-QODS FORCE')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Kim Jong Un",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Kumasi Tile Works",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Lagos Sunrise Bakery Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Rosneft",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Viktor Bout",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "zk-sanctions",
+   "input": "Wagner Group",
+   "label": "empty",
+   "why": "matched is null / not an answer"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "input": "CVE-2014-0160",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "input": "CVE-2017-0144",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "input": "CVE-2019-0708",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "input": "CVE-2021-44228",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "input": "CVE-2022-22965",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "input": "CVE-2023-34362",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-alpine-secdb",
+   "input": "CVE-2024-3094",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2014-0160",
+   "label": "correct",
+   "why": "answer 7.5, NVD v3 scores [7.5]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2017-0144",
+   "label": "correct",
+   "why": "answer 8.8, NVD v3 scores [8.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2019-0708",
+   "label": "correct",
+   "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2021-44228",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2022-22965",
+   "label": "correct",
+   "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2023-34362",
+   "label": "correct",
+   "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2023-4966",
+   "label": "correct",
+   "why": "answer 9.4, NVD v3 scores [7.5, 9.4]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2024-3094",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "input": "CVE-2014-0160",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "input": "CVE-2017-0144",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "input": "CVE-2020-1472",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "input": "CVE-2021-26855",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "input": "CVE-2021-44228",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "input": "CVE-2023-22515",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-cisa-kev",
+   "input": "CVE-2024-3094",
+   "label": "empty",
+   "why": "no cvss_base_score field (raw catalog dump or nothing)"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2014-0160",
+   "label": "correct",
+   "why": "answer 7.5, NVD v3 scores [7.5]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2017-0144",
+   "label": "correct",
+   "why": "answer 8.8, NVD v3 scores [8.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2019-0708",
+   "label": "correct",
+   "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2021-44228",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2022-22965",
+   "label": "correct",
+   "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2023-34362",
+   "label": "correct",
+   "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2023-4966",
+   "label": "correct",
+   "why": "answer 7.5, NVD v3 scores [7.5, 9.4]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2024-3094",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Nairobi 2026-10-25",
+   "label": "correct",
+   "why": "answer 29.6C, archive 29.5C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Cairo 2026-10-30",
+   "label": "correct",
+   "why": "answer 26.1C, archive 26.2C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "New York 2026-11-01",
+   "label": "correct",
+   "why": "answer 15.7C, archive 16.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Sydney 2026-11-05",
+   "label": "correct",
+   "why": "answer 20.5C, archive 20.5C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Tokyo 2026-11-10",
+   "label": "correct",
+   "why": "answer 11.2C, archive 10.5C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Paris 2026-11-12",
+   "label": "correct",
+   "why": "answer 11.3C, archive 10.9C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "London 2026-11-15",
+   "label": "correct",
+   "why": "answer 11.0C, archive 11.0C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Accra 2026-11-18",
+   "label": "correct",
+   "why": "answer 33.1C, archive 33.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Lagos 2026-11-20",
+   "label": "correct",
+   "why": "answer 31.1C, archive 31.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Mumbai 2026-11-22",
+   "label": "correct",
+   "why": "answer 32.6C, archive 32.6C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Nairobi 2026-10-25",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Cairo 2026-10-30",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "New York 2026-11-01",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Sydney 2026-11-05",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Tokyo 2026-11-10",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Paris 2026-11-12",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "London 2026-11-15",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Accra 2026-11-18",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Lagos 2026-11-20",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "sentinel-risk-oracle",
+   "input": "Mumbai 2026-11-22",
+   "label": "empty",
+   "why": "no temp_max_c"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "txlens",
+   "input": "Nairobi 2026-10-25",
+   "label": "correct",
+   "why": "answer 29.5C, archive 29.5C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "txlens",
+   "input": "New York 2026-11-01",
+   "label": "correct",
+   "why": "answer 16.1C, archive 16.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "txlens",
+   "input": "Tokyo 2026-11-10",
+   "label": "correct",
+   "why": "answer 10.5C, archive 10.5C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "txlens",
+   "input": "London 2026-11-15",
+   "label": "correct",
+   "why": "answer 11.0C, archive 11.0C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "txlens",
+   "input": "Lagos 2026-11-20",
+   "label": "correct",
+   "why": "answer 31.1C, archive 31.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "zk-wxobs",
+   "input": "New York 2026-11-01",
+   "label": "correct",
+   "why": "answer 15.0C, archive 16.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "zk-wxobs",
+   "input": "Tokyo 2026-11-10",
+   "label": "correct",
+   "why": "answer 11.2C, archive 10.5C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "zk-wxrecord",
+   "input": "New York 2026-11-01",
+   "label": "correct",
+   "why": "answer 15.0C, archive 16.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "zk-wxrecord",
+   "input": "Tokyo 2026-11-10",
+   "label": "correct",
+   "why": "answer 11.2C, archive 10.5C"
+  }
+ ],
+ "meta": [
+  {
+   "label": "board.py",
+   "value": "\"\"\"Build the Touchstone Board's data files from committed results (free, offline).\n\n    python bench/board.py        # writes results/board/{intents,miners,calibration,evidence,run}.json\n\nEach file is {\"rows\": [...], \"meta\": [...]}; meta carries this script's own text so every number on the\nBoard can be traced to the code and the results files it was computed from.\n\nVerdict per Intent (rank 1 = the miner the network routes to):\n  Holds   rank-1 accuracy within 0.10 of the most accurate miner we checked\n  Broken  rank-1 accuracy below 0.50\n  Shaky   anything in between\nGENERIC AUC is shown only when there are at least 3 answers that were not correct.\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport os\nimport time\n\nROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\nRES = os.path.join(ROOT, \"results\")\nOUT = os.path.join(RES, \"board\")\n\nTRUTH = {\n    \"ACADEMIC_SEARCH_GENERAL\": \"Returned papers are on topic and exist in OpenAlex or Crossref\",\n    \"DNS_RECORD_LOOKUP_GENERAL\": \"DNS-over-HTTPS (dns.google), checked right after each ask\",\n    \"FACT_CHECK_GENERAL\": \"Claims with a settled answer (e.g. capital of Nigeria is Abuja)\",\n    \"MACRO_ECONOMIC_INDICATOR_GENERAL\": \"World Bank unemployment, ILO-modelled or national, within 0.5 pp\",\n    \"ONCHAIN_TX_LOOKUP_GENERAL\": \"Ethereum mainnet RPC (transaction + receipt)\",\n    \"SANCTIONS_SCREENING_MATCH_GENERAL\": \"OFAC SDN, alias and consolidated lists\",\n    \"VULNERABILITY_TRIAGE_GENERAL\": \"NVD CVSS v3 base score (NVD or the CNA's)\",\n    \"WEATHER_FORECAST_VERIFY_GENERAL\": \"Open-Meteo historical archive, max temperature within 2 \u00b0C\",\n}\n\n\ndef short(intent):\n    return intent.replace(\"_GENERAL\", \"\").replace(\"_\", \" \").title().replace(\"Dns\", \"DNS\").replace(\"Onchain\", \"On-chain\").replace(\"Tx\", \"TX\")\n\n\ndef pct(x):\n    return None if x is None else round(100 * x, 1)\n\n\ndef r3(x):\n    return None if x is None else round(float(x), 3)\n\n\ndef verdict(r1, best):\n    if r1 is None:\n        return \"Not checked\"\n    if r1 >= best - 0.10:\n        return \"Holds\"\n    if r1 < 0.50:\n        return \"Broken\"\n    return \"Shaky\"\n\n\ndef main():\n    code = open(os.path.abspath(__file__)).read()\n    meta = [{\"label\": \"board.py\", \"value\": code, \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Inputs\", \"value\": \"results/reality_v1.json, results/reality_labels.json, results/calibration_vs_history.json, results/asks.jsonl, results/history/*.json\"}]\n    rep = json.load(open(os.path.join(RES, \"reality_v1.json\")))\n    labels = json.load(open(os.path.join(RES, \"reality_labels.json\")))\n    calib = json.load(open(os.path.join(RES, \"calibration_vs_history.json\")))\n    hist = {}\n    for fn in os.listdir(os.path.join(RES, \"history\")):\n        i = fn[:-5]\n        by = {}\n        for r in json.load(open(os.path.join(RES, \"history\", fn)))[\"scores\"]:\n            if r.get(\"adapter_hash\", \"\").startswith(\"2d70a848\") and not r.get(\"failure_reason\"):\n                by.setdefault(r[\"miner_slug\"], []).append(r[\"score\"])\n        hist[i] = {m: sum(v) / len(v) for m, v in by.items()}\n\n    intents, miners = [], []\n    for intent, r in sorted(rep[\"intents\"].items()):\n        n_not = r[\"n_not_correct\"]\n        intents.append({\n            \"intent\": short(intent), \"intent_id\": intent, \"answers\": r[\"n_answers\"],\n            \"rank1_miner\": r[\"rank1_miner\"], \"rank1_accuracy_pct\": pct(r[\"rank1_accuracy\"]), \"rank1_answers\": r[\"rank1_n\"],\n            \"best_accuracy_pct\": pct(r[\"best_accuracy\"]), \"most_accurate\": \", \".join(r[\"most_accurate\"]),\n            \"generic_auc\": round(r[\"generic_auc_correct_vs_not\"], 2) if n_not >= 3 and r[\"generic_auc_correct_vs_not\"] is not None else None,\n            \"not_correct\": n_not,\n            \"verdict\": verdict(r[\"rank1_accuracy\"], r[\"best_accuracy\"]), \"checked_against\": TRUTH.get(intent, \"\")})\n        for t in r[\"miners\"]:\n            miners.append({\"intent\": short(intent), \"intent_id\": intent, \"miner\": t[\"miner\"],\n                           \"leaderboard_rank\": t[\"leaderboard_rank\"], \"leaderboard_score\": r3(t[\"leaderboard_score\"]),\n                           \"history_mean\": r3(hist.get(intent, {}).get(t[\"miner\"])),\n                           \"answers\": t[\"n\"], \"correct\": t[\"correct\"], \"wrong\": t[\"wrong\"], \"abstain\": t[\"abstain\"],\n                           \"empty\": t[\"empty\"], \"accuracy_pct\": pct(t[\"accuracy\"]), \"generic_mean\": r3(t[\"generic_mean\"])})\n\n    calibration = [{\"intent\": short(m[\"intent\"]), \"miner\": m[\"miner\"], \"offline\": r3(m[\"ours\"]), \"network\": r3(m[\"history_mean\"]),\n                    \"network_sd\": r3(m[\"history_sd\"]), \"offline_answers\": m[\"n_ours\"], \"epochs\": m[\"n_epochs\"],\n                    \"diff\": r3(m[\"ours\"] - m[\"history_mean\"])} for m in calib[\"miners\"]]\n\n    evidence = []\n    for k, v in sorted(labels.items()):\n        if v[\"label\"] == \"unlabeled\":\n            continue\n        p = v[\"params\"]\n        inp = p.get(\"cve_id\") or p.get(\"name\") or p.get(\"claim\") or p.get(\"query\") or (\n            f\"{p['country']} {p['year']}\" if \"country\" in p else None) or (\n            f\"{p['tx_hash'][:12]}\u2026\" if \"tx_hash\" in p else None) or (\n            f\"{p['location']} {p['date']}\" if \"date\" in p else None) or json.dumps(p)\n        if \"record_type\" in p:\n            inp = f\"{p['name']} {p['record_type']}\"\n        evidence.append({\"intent\": short(v[\"intent\"]), \"miner\": v[\"miner\"], \"input\": inp, \"label\": v[\"label\"],\n                         \"why\": v[\"why\"][:220]})\n\n    asks = [json.loads(l) for l in open(os.path.join(RES, \"asks.jsonl\")) if l.strip()]\n    paid = [a for a in asks if a.get(\"http\", 0) < 400]\n    lb = json.load(open(os.path.join(RES, \"leaderboard_snapshot.json\")))\n    run = [{\"paid_answers\": len(paid), \"free_failures\": len(asks) - len(paid),\n            \"spent_usd\": round(sum(float(a.get(\"cost_usd\") or 0) for a in asks), 2), \"budget_usd\": 5.0,\n            \"labelled_answers\": len(evidence), \"intents\": len(intents),\n            \"leaderboard_epoch\": lb[\"epoch\"], \"leaderboard_fetched_at\": lb.get(\"fetched_at\"),\n            \"calibration_mae\": r3(calib[\"mae\"]), \"calibration_within_005\": calib[\"within_0.05\"],\n            \"calibration_miners\": calib[\"n_miners\"], \"calibration_spearman\": calib[\"spearman\"],\n            \"built_at\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())}]\n\n    os.makedirs(OUT, exist_ok=True)\n    for name, rows in ((\"intents\", intents), (\"miners\", miners), (\"calibration\", calibration),\n                       (\"evidence\", evidence), (\"run\", run)):\n        json.dump({\"rows\": rows, \"meta\": meta}, open(os.path.join(OUT, f\"{name}.json\"), \"w\"), indent=1)\n        print(f\"{name}: {len(rows)} rows\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Inputs",
+   "value": "results/reality_v1.json, results/reality_labels.json, results/calibration_vs_history.json, results/asks.jsonl, results/history/*.json"
+  }
+ ]
+}

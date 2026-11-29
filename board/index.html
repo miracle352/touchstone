@@ -1,0 +1,406 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ts { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.ts h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; line-height: 1.2; }
+.ts h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.ts .lede { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; max-width: 72ch; }
+.ts .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; max-width: 80ch; }
+.ts .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.ts .tile, .ts .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.ts .tile .k { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ts .tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; display: block; margin: var(--cds-gap-xs) 0; }
+.ts .chart { position: relative; min-height: 220px; }
+.ts .tablewrap { overflow-x: auto; }
+.ts .tablewrap.tall { max-height: 440px; overflow-y: auto; }
+.ts table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ts th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs) var(--cds-pad-sm); white-space: nowrap; position: sticky; top: 0; background: var(--color-panel); }
+.ts td { border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs) var(--cds-pad-sm); vertical-align: top; }
+.ts .num { text-align: right; }
+.ts .pill { display: inline-block; padding: 0 var(--cds-pad-sm); border-radius: 999px; font-weight: var(--cds-font-weight-medium); border: 1px solid currentColor; white-space: nowrap; }
+.ts .Holds, .ts .correct { color: var(--color-ok); }
+.ts .Shaky, .ts .abstain { color: var(--color-warn); }
+.ts .Broken, .ts .wrong, .ts .empty { color: var(--color-bad); }
+.ts .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 280px; z-index: 2; color: var(--color-fg); }
+.ts .tip .s { color: var(--cds-text-secondary); }
+.ts .axis text, .ts .lbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.ts .axis path, .ts .axis line { stroke: var(--cds-chart-axis); }
+.ts .rowlbl { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.ts .legend { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.ts .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.ts .sw.hollow { border: 2px solid var(--color-fg-muted); width: 6px; height: 6px; }
+.ts .sw.r1 { background: var(--color-bad); }
+.ts .controls { display: flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; margin: var(--cds-gap-sm) 0; }
+.ts .sub { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+.ts details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.ts details p, .ts details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 80ch; }
+.ts .err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="ts">
+  <header id="top">
+    <h1>Does Telegraph's leaderboard pick the miner that's right?</h1>
+    <p class="lede">We bought real answers from Telegraph miners and checked every one against a public source. Of the <b data-draw="n-intents" data-source="run" data-field="intents" data-row="0">—</b> intents checked, the miner the network routes to (rank 1) held up on <b data-draw="n-holds" data-source="verdict_counts" data-field="intents" data-where="verdict=Holds">—</b>, was shaky on <b data-draw="n-shaky" data-source="verdict_counts" data-field="intents" data-where="verdict=Shaky">—</b> and failed on <b data-draw="n-broken" data-source="verdict_counts" data-field="intents" data-where="verdict=Broken">—</b>.</p>
+    <p class="muted">Leaderboard epoch <span data-draw="epoch" data-source="run" data-field="leaderboard_epoch" data-row="0">—</span>. Answers bought on Telegraph's testnet with test USDC, then scored offline with the network's own grader (GENERIC).</p>
+  </header>
+
+  <section class="tiles" id="tiles">
+    <div class="tile" id="tile-checked"><span class="k">Answers checked against a source</span><span class="v dash-skeleton" data-draw="t-checked" data-source="run" data-field="labelled_answers" data-row="0"></span></div>
+    <div class="tile" id="tile-paid"><span class="k">Answers bought</span><span class="v dash-skeleton" data-draw="t-paid" data-source="run" data-field="paid_answers" data-row="0"></span><span class="muted">failed asks are never billed</span></div>
+    <div class="tile" id="tile-spent"><span class="k">Spent of the $5 test budget</span><span class="v dash-skeleton" data-draw="t-spent" data-source="run" data-field="spent_usd" data-row="0"></span><span class="muted">test USDC, every ask logged with its receipt</span></div>
+    <div class="tile" id="tile-calib"><span class="k">Offline grader vs network, average gap</span><span class="v dash-skeleton" data-draw="t-mae" data-source="run" data-field="calibration_mae" data-row="0"></span><span class="muted"><span data-draw="t-within" data-source="run" data-field="calibration_within_005" data-row="0">—</span> of <span data-draw="t-calmin" data-source="run" data-field="calibration_miners" data-row="0">—</span> miners within 0.05</span></div>
+  </section>
+
+  <section class="card" id="verdicts">
+    <h2>Rank-1 miner vs the best miner we found</h2>
+    <p class="muted">Share of answers that matched the public source. Accuracy is right answers over all answers; "Unverified", null or off-topic replies count as not right.</p>
+    <div class="chart dash-skeleton" data-draw="dumbbell" data-source="intents" role="img" aria-label="Rank-1 miner accuracy compared with the most accurate miner, per intent"></div>
+    <div class="legend"><span><span class="sw r1"></span>rank-1 miner (colour = verdict)</span><span><span class="sw hollow"></span>most accurate miner we checked</span></div>
+  </section>
+
+  <section class="card" id="intent-table">
+    <h2>Every intent</h2>
+    <p class="muted">Holds: rank 1 is within 10 points of the best miner. Broken: rank 1 is right on fewer than half its answers. Shaky: in between.</p>
+    <div class="tablewrap">
+      <table data-source="intents" data-row-key="intent">
+        <thead><tr>
+          <th data-field="intent">Intent</th>
+          <th data-field="verdict">Verdict</th>
+          <th data-field="rank1_miner">Rank-1 miner</th>
+          <th class="num" data-field="rank1_accuracy_pct">Rank-1 right</th>
+          <th class="num" data-field="best_accuracy_pct">Best right</th>
+          <th data-field="most_accurate">Most accurate</th>
+          <th class="num" data-field="generic_auc">Grader AUC</th>
+          <th class="num" data-field="answers">Answers</th>
+          <th data-field="checked_against">Checked against</th>
+        </tr></thead>
+        <tbody data-draw="intent-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="grader">
+    <h2>Does the grader score right answers higher?</h2>
+    <p class="muted">AUC is the chance that GENERIC gives a right answer a higher score than a wrong one. 0.5 is a coin flip; below 0.5 it prefers the wrong answer. Shown only where at least 3 answers were wrong.</p>
+    <div class="chart dash-skeleton" data-draw="auc" data-source="intents" role="img" aria-label="Grader AUC per intent against a 0.5 coin-flip line"></div>
+  </section>
+
+  <section class="card" id="drill">
+    <h2>Look inside one intent</h2>
+    <div class="controls">
+      <label class="muted" for="ts-intent">Intent</label>
+      <select class="dash-select" id="ts-intent" data-draw="intent-select" data-source="intents" aria-label="Intent"></select>
+    </div>
+    <p class="sub" id="drill-miners">Miners</p>
+    <p class="muted">Leaderboard score is one epoch's single judgment; the multi-epoch score averages every epoch GENERIC has graded. Grader (offline) is GENERIC's mean on our answers.</p>
+    <div class="tablewrap">
+      <table data-source="miners" data-row-key="intent,miner">
+        <thead><tr>
+          <th data-field="miner">Miner</th>
+          <th class="num" data-field="leaderboard_rank">Rank</th>
+          <th class="num" data-field="leaderboard_score">Leaderboard score</th>
+          <th class="num" data-field="history_mean">Multi-epoch score</th>
+          <th class="num" data-field="accuracy_pct">Right</th>
+          <th class="num" data-field="correct">Correct</th>
+          <th class="num" data-field="wrong">Wrong</th>
+          <th class="num" data-field="abstain">Abstain</th>
+          <th class="num" data-field="empty">Empty</th>
+          <th class="num" data-field="generic_mean">Grader (offline)</th>
+        </tr></thead>
+        <tbody data-draw="miner-rows"></tbody>
+      </table>
+    </div>
+    <p class="sub" id="drill-evidence">Every answer we checked</p>
+    <div class="tablewrap tall">
+      <table data-source="evidence" data-row-key="intent,miner,input">
+        <thead><tr>
+          <th data-field="miner">Miner</th>
+          <th data-field="input">Asked</th>
+          <th data-field="label">Result</th>
+          <th data-field="why">Why</th>
+        </tr></thead>
+        <tbody data-draw="evidence-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="calibration">
+    <h2>How close our offline grader gets to the network</h2>
+    <p class="muted">Each dot is a miner: our offline GENERIC score on answers we bought (across) against the network's average over every epoch GENERIC graded (up). The band is ±0.05. The network grades its own hidden questions, so some gap is expected.</p>
+    <div class="chart dash-skeleton" data-draw="calib" data-source="calibration" role="img" aria-label="Scatter of offline grader score against network multi-epoch score per miner"></div>
+  </section>
+
+  <details id="method">
+    <summary>How this was measured</summary>
+    <ul>
+      <li>Answers were bought one miner at a time through Telegraph's ask API with a hard per-run spend cap. Every ask, receipt and cost is logged.</li>
+      <li>Truth sources: NVD for CVSS scores, OFAC SDN, alias and consolidated lists for sanctions, DNS-over-HTTPS, World Bank unemployment data, Ethereum mainnet RPC, the Open-Meteo archive, and claims with a settled answer. Academic search is judged on whether the returned papers are on topic and exist in OpenAlex or Crossref.</li>
+      <li>Grader scores come from running the network's GENERIC adapter (keccak 2d70a848…) on the released MiniCheck foundation, offline.</li>
+      <li>Samples are small (4 to 8 answers per miner). A Broken verdict means the rank-1 miner was wrong on our questions, not that it is always wrong.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+dash.calc('verdict_counts', {
+  inputs: ['intents'],
+  title: 'Intents per verdict',
+  description: 'How many intents each verdict covers.',
+  fn: (intents) => ['Holds', 'Shaky', 'Broken'].map((verdict) => ({ verdict, intents: intents.filter((r) => r.verdict === verdict).length }))
+});
+
+window.tsFmt = {
+  pct: (v) => (v == null ? '—' : `${v}%`),
+  num: (v) => (v == null ? '—' : String(v)),
+};
+window.tsSel = null;
+
+function tsValue(name, src, pick, fmt) {
+  dash.draw(name, (el) => {
+    const d = dash.data(src);
+    if (d.status === 'loading') { el.textContent = ''; return; }
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    el.textContent = fmt(pick(d.data));
+  });
+}
+tsValue('n-intents', 'run', (r) => r[0].intents, String);
+tsValue('epoch', 'run', (r) => r[0].leaderboard_epoch, String);
+tsValue('t-checked', 'run', (r) => r[0].labelled_answers, String);
+tsValue('t-paid', 'run', (r) => r[0].paid_answers, String);
+tsValue('t-spent', 'run', (r) => r[0].spent_usd, (v) => `$${Number(v).toFixed(2)}`);
+tsValue('t-mae', 'run', (r) => r[0].calibration_mae, String);
+tsValue('t-within', 'run', (r) => r[0].calibration_within_005, String);
+tsValue('t-calmin', 'run', (r) => r[0].calibration_miners, String);
+for (const v of ['Holds', 'Shaky', 'Broken']) {
+  tsValue(`n-${v.toLowerCase()}`, 'verdict_counts', (rows) => (rows.find((r) => r.verdict === v) || {}).intents, String);
+}
+</script>
+
+<script>
+function tsErr(el, cols, msg) {
+  const tr = document.createElement('tr');
+  const td = document.createElement('td');
+  td.colSpan = cols; td.className = 'err'; td.textContent = msg;
+  tr.appendChild(td); el.replaceChildren(tr);
+}
+
+dash.draw('intent-rows', (el) => {
+  const d = dash.data('intents');
+  if (d.status === 'error') return tsErr(el, 9, 'Could not load the intents file.');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const order = { Broken: 0, Shaky: 1, Holds: 2 };
+  const rows = [...d.data].sort((a, b) => order[a.verdict] - order[b.verdict] || a.intent.localeCompare(b.intent));
+  el.replaceChildren();
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    const cells = [
+      [r.intent], [r.verdict, 'pill ' + r.verdict], [r.rank1_miner], [tsFmt.pct(r.rank1_accuracy_pct), 'num'],
+      [tsFmt.pct(r.best_accuracy_pct), 'num'], [r.most_accurate], [tsFmt.num(r.generic_auc), 'num'],
+      [String(r.answers), 'num'], [r.checked_against],
+    ];
+    for (const [text, cls] of cells) {
+      const td = document.createElement('td');
+      if (cls && cls.startsWith('pill')) { const s = document.createElement('span'); s.className = cls; s.textContent = text; td.appendChild(s); }
+      else { td.textContent = text; if (cls) td.className = cls; }
+      tr.appendChild(td);
+    }
+    el.appendChild(tr);
+  }
+});
+
+dash.draw('dumbbell', (el) => {
+  const d = dash.data('intents');
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'Could not load the intents file.'; el.replaceChildren(p); return; }
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const order = { Broken: 0, Shaky: 1, Holds: 2 };
+  const rows = [...d.data].sort((a, b) => order[a.verdict] - order[b.verdict] || a.intent.localeCompare(b.intent));
+  const color = { Holds: 'var(--color-ok)', Shaky: 'var(--color-warn)', Broken: 'var(--color-bad)' };
+  el.replaceChildren();
+  const W = el.clientWidth || 600;
+  const rowH = 34;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img')
+    .attr('aria-label', 'Rank-1 vs best accuracy per intent');
+  const probe = svg.append('g');
+  const widths = rows.map((r) => probe.append('text').attr('class', 'rowlbl').text(r.intent).node().getComputedTextLength());
+  probe.remove();
+  const narrow = W < 480;
+  const m = { top: 24, right: narrow ? 12 : 96, bottom: 8, left: narrow ? 8 : Math.ceil(d3.max(widths) || 120) + 16 };
+  const H = m.top + rows.length * (narrow ? rowH + 16 : rowH) + m.bottom;
+  svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, 100]).range([m.left, W - m.right]);
+  const yy = (i) => m.top + i * (narrow ? rowH + 16 : rowH) + (narrow ? 26 : rowH / 2);
+  const ax = svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.top - 6})`)
+    .call(d3.axisTop(x).tickValues([0, 25, 50, 75, 100]).tickFormat((v) => v + '%').tickSize(0));
+  ax.select('.domain').remove();
+  svg.append('g').selectAll('line').data([0, 25, 50, 75, 100]).join('line')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', m.top).attr('y2', H - m.bottom)
+    .style('stroke', 'var(--cds-chart-grid)');
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  g.append('text').attr('class', 'rowlbl')
+    .attr('x', narrow ? m.left : m.left - 10).attr('y', (r, i) => narrow ? yy(i) - 14 : yy(i))
+    .attr('dy', '0.32em').attr('text-anchor', narrow ? 'start' : 'end').text((r) => r.intent);
+  g.append('line').attr('x1', (r) => x(r.rank1_accuracy_pct)).attr('x2', (r) => x(r.best_accuracy_pct))
+    .attr('y1', (r, i) => yy(i)).attr('y2', (r, i) => yy(i)).style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 3);
+  g.append('circle').attr('cx', (r) => x(r.best_accuracy_pct)).attr('cy', (r, i) => yy(i)).attr('r', 6)
+    .style('fill', 'var(--color-panel)').style('stroke', 'var(--color-fg-muted)').style('stroke-width', 2);
+  g.append('circle').attr('cx', (r) => x(r.rank1_accuracy_pct)).attr('cy', (r, i) => yy(i)).attr('r', 7)
+    .style('fill', (r) => color[r.verdict]);
+  if (!narrow) {
+    g.append('text').attr('class', 'lbl').attr('x', W - m.right + 10).attr('y', (r, i) => yy(i)).attr('dy', '0.32em')
+      .text((r) => `${r.rank1_accuracy_pct}% vs ${r.best_accuracy_pct}%`);
+  }
+  g.append('rect').attr('x', 0).attr('width', W).attr('y', (r, i) => yy(i) - rowH / 2).attr('height', rowH)
+    .style('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, r) => {
+      tip.style('display', null).replaceChildren();
+      tip.append('div').text(r.intent);
+      tip.append('div').attr('class', 's').text(`Rank 1 (${r.rank1_miner}): ${r.rank1_accuracy_pct}% right`);
+      tip.append('div').attr('class', 's').text(`Best: ${r.best_accuracy_pct}% (${r.most_accurate})`);
+      const [px, py] = d3.pointer(ev, el);
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(px + 12, W - tw)) + 'px').style('top', (py + 14) + 'px');
+    })
+    .on('pointerleave', () => tip.style('display', 'none'));
+});
+
+dash.draw('auc', (el) => {
+  const d = dash.data('intents');
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'Could not load the intents file.'; el.replaceChildren(p); return; }
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const rows = d.data.filter((r) => r.generic_auc != null).sort((a, b) => a.generic_auc - b.generic_auc);
+  el.replaceChildren();
+  const W = el.clientWidth || 600;
+  const rowH = 30;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Grader AUC per intent');
+  const probe = svg.append('g');
+  const lw = d3.max(rows.map((r) => probe.append('text').attr('class', 'rowlbl').text(r.intent).node().getComputedTextLength())) || 100;
+  probe.remove();
+  const m = { top: 24, right: 44, bottom: 8, left: Math.min(Math.ceil(lw) + 16, W * 0.45) };
+  const H = m.top + rows.length * rowH + m.bottom;
+  svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, 1]).range([m.left, W - m.right]);
+  const ax = svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.top - 6})`)
+    .call(d3.axisTop(x).tickValues([0, 0.25, 0.5, 0.75, 1]).tickSize(0));
+  ax.select('.domain').remove();
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  const yy = (i) => m.top + i * rowH;
+  g.append('text').attr('class', 'rowlbl').attr('x', m.left - 10).attr('y', (r, i) => yy(i) + rowH / 2).attr('dy', '0.32em')
+    .attr('text-anchor', 'end').text((r) => r.intent);
+  g.append('rect').attr('x', (r) => Math.min(x(0.5), x(r.generic_auc))).attr('width', (r) => Math.max(2, Math.abs(x(r.generic_auc) - x(0.5))))
+    .attr('y', (r, i) => yy(i) + 6).attr('height', rowH - 12)
+    .style('fill', (r) => r.generic_auc < 0.5 ? 'var(--cds-chart-status-critical)' : dash.colors[0]);
+  g.append('text').attr('class', 'lbl').attr('x', (r) => r.generic_auc < 0.5 ? x(r.generic_auc) - 4 : x(r.generic_auc) + 4)
+    .attr('text-anchor', (r) => r.generic_auc < 0.5 ? 'end' : 'start')
+    .attr('y', (r, i) => yy(i) + rowH / 2).attr('dy', '0.32em').text((r) => r.generic_auc);
+  svg.append('line').attr('x1', x(0.5)).attr('x2', x(0.5)).attr('y1', m.top - 4).attr('y2', H - m.bottom)
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  g.append('rect').attr('x', 0).attr('width', W).attr('y', (r, i) => yy(i)).attr('height', rowH).style('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, r) => {
+      tip.style('display', null).replaceChildren();
+      tip.append('div').text(r.intent);
+      tip.append('div').attr('class', 's').text(`AUC ${r.generic_auc} over ${r.answers} answers (${r.not_correct} not right)`);
+      const [px, py] = d3.pointer(ev, el);
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(px + 12, W - tw)) + 'px').style('top', (py + 14) + 'px');
+    })
+    .on('pointerleave', () => tip.style('display', 'none'));
+});
+</script>
+
+<script>
+dash.draw('intent-select', (sel) => {
+  const d = dash.data('intents');
+  const rows = d.status === 'ok' ? [...d.data].sort((a, b) => a.intent.localeCompare(b.intent)) : [];
+  sel.replaceChildren(...rows.map((r) => new Option(`${r.intent} (${r.verdict})`, r.intent)));
+  if (!window.tsSel && rows.length) {
+    const first = rows.find((r) => r.verdict === 'Broken') || rows[0];
+    window.tsSel = first.intent;
+  }
+  if (window.tsSel) sel.value = window.tsSel;
+  sel.onchange = () => { window.tsSel = sel.value; dash.draw('miner-rows'); dash.draw('evidence-rows'); };
+});
+
+dash.draw('miner-rows', (el) => {
+  const d = dash.data('miners');
+  if (d.status === 'error') return tsErr(el, 10, 'Could not load the miners file.');
+  if (d.status !== 'ok' || !window.tsSel) { el.replaceChildren(); return; }
+  const rows = d.data.filter((r) => r.intent === window.tsSel)
+    .sort((a, b) => (a.leaderboard_rank ?? 999) - (b.leaderboard_rank ?? 999));
+  el.replaceChildren();
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = `${encodeURIComponent(r.intent)},${encodeURIComponent(r.miner)}`;
+    const cells = [[r.miner], [tsFmt.num(r.leaderboard_rank), 'num'], [tsFmt.num(r.leaderboard_score), 'num'],
+      [tsFmt.num(r.history_mean), 'num'], [tsFmt.pct(r.accuracy_pct), 'num'], [String(r.correct), 'num'],
+      [String(r.wrong), 'num'], [String(r.abstain), 'num'], [String(r.empty), 'num'], [tsFmt.num(r.generic_mean), 'num']];
+    for (const [text, cls] of cells) { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); }
+    el.appendChild(tr);
+  }
+});
+
+dash.draw('evidence-rows', (el) => {
+  const d = dash.data('evidence');
+  if (d.status === 'error') return tsErr(el, 4, 'Could not load the evidence file.');
+  if (d.status !== 'ok' || !window.tsSel) { el.replaceChildren(); return; }
+  const order = { wrong: 0, empty: 1, abstain: 2, correct: 3 };
+  const rows = d.data.filter((r) => r.intent === window.tsSel)
+    .sort((a, b) => a.miner.localeCompare(b.miner) || order[a.label] - order[b.label]);
+  el.replaceChildren();
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = [r.intent, r.miner, r.input].map(encodeURIComponent).join(',');
+    for (const [text, cls] of [[r.miner], [r.input], [r.label, r.label], [r.why]]) {
+      const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td);
+    }
+    el.appendChild(tr);
+  }
+});
+
+dash.draw('calib', (el) => {
+  const d = dash.data('calibration');
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'Could not load the calibration file.'; el.replaceChildren(p); return; }
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const rows = d.data;
+  el.replaceChildren();
+  const W = el.clientWidth || 600;
+  const H = Math.max(240, Math.min(380, W * 0.7));
+  const m = { top: 12, right: 16, bottom: 40, left: 48 };
+  const hi = Math.min(1, (d3.max(rows, (r) => Math.max(r.offline, r.network)) || 0.3) + 0.05);
+  const x = d3.scaleLinear().domain([0, hi]).range([m.left, W - m.right]);
+  const y = d3.scaleLinear().domain([0, hi]).range([H - m.bottom, m.top]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Offline grader score against network multi-epoch score per miner');
+  svg.append('path').attr('d', d3.area().x((v) => x(v)).y0((v) => y(Math.max(0, v - 0.05))).y1((v) => y(Math.min(hi, v + 0.05)))([0, hi]))
+    .style('fill', 'var(--cds-chart-muted)').style('opacity', 0.35);
+  svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(hi)).attr('y2', y(hi))
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  const nt = W < 420 ? 4 : 6;
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.bottom})`).call(d3.axisBottom(x).ticks(nt));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(nt));
+  svg.append('text').attr('class', 'lbl').attr('x', (m.left + W - m.right) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Offline grader score (our answers)');
+  svg.append('text').attr('class', 'lbl').attr('transform', `translate(12,${(m.top + H - m.bottom) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text('Network score (epoch average)');
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  svg.append('g').selectAll('circle').data(rows).join('circle')
+    .attr('cx', (r) => x(r.offline)).attr('cy', (r) => y(r.network)).attr('r', 6)
+    .style('fill', (r) => Math.abs(r.diff) <= 0.05 ? dash.colors[0] : 'var(--cds-chart-status-critical)').style('opacity', 0.85)
+    .on('pointerenter pointermove', (ev, r) => {
+      tip.style('display', null).replaceChildren();
+      tip.append('div').text(`${r.miner}`);
+      tip.append('div').attr('class', 's').text(r.intent);
+      tip.append('div').attr('class', 's').text(`Offline ${r.offline} (${r.offline_answers} answers) · network ${r.network} (${r.epochs} epochs) · gap ${r.diff}`);
+      const [px, py] = d3.pointer(ev, el);
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(px + 12, W - tw)) + 'px').style('top', (py + 14) + 'px');
+    })
+    .on('pointerleave', () => tip.style('display', 'none'));
+});
+</script>
