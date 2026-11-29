@@ -45,7 +45,7 @@ What else we learned about the leaderboard:
 - **Rank doesn't always follow score.** On sanctions screening, the miner with the highest score sits at rank 4.
   Routing follows rank.
 
-Findings about the grader itself are being reported privately to the Telegraph team and will be
+Findings about the grader itself were reported privately to the Telegraph team on 30 Nov 2026 and will be
 published after they respond. Judges can get the full baseline comparison on request.
 
 ## The parts
