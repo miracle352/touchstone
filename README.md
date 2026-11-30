@@ -274,9 +274,9 @@ GENERIC adapter are present. Rebuying answers is separate (`bench/reality.py buy
 | Leaderboard snapshot and per-epoch score history | `results/leaderboard_snapshot.json`, `results/history/` |
 | Calibration against the network | `results/calibration_vs_history.json` |
 
-Total spent so far: about $2.76 of test USDC (escrow $5.00 → $2.24 on 30 Nov). $2.57 of that is the 256 paid
-asks in `results/asks.jsonl`: the 250 benchmark answers, about $0.01 each, plus the Touchstone Ask and Guard
-purchases. The rest is the miner's upstream buys and the live checks from the try box.
+Total spent: $2.57 of test USDC across the 256 paid asks in `results/asks.jsonl` (the 250 benchmark answers,
+about $0.01 each, plus the Touchstone Ask and Guard purchases), plus a few cents of live checks from the try box
+and the miner's own upstream buys, which are logged by the miner rather than in that file.
 
 ## Two buyers, worked through
 
