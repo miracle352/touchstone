@@ -57,6 +57,46 @@ What else we learned about the leaderboard:
 Findings about the grader itself were reported privately to the Telegraph team on 30 Nov 2026 and will be
 published after they respond. Judges can get the full baseline comparison on request.
 
+## Two buyers, worked through
+
+**A payout desk** (a payroll or B2B payments team, mission 01) screens every new payee before the first payment.
+Say 1,000 new payees a month.
+
+- *Rank-1 routing on SANCTIONS_SCREENING_MATCH:* zk-sanctions came back with no match result for 5 of our 11
+  checks, including names that are on the SDN list (Wagner Group, Viktor Bout, Bank Melli Iran). An integration
+  that reads an empty screen as "no match" clears them. One cleared sanctioned payment is a compliance incident,
+  and the screen that missed it cost one cent.
+- *Touchstone Guard:* buys from cachet-sanctions (11/11 checked), re-checks every answer against the OFAC lists,
+  and never releases on an empty or unchecked screen. Real runs on 29 Nov: Wagner Group → HOLD, a clean company →
+  RELEASE, $0.01 and 12–23 s each.
+- *Cost:* 1,000 screens ≈ **$10 a month** running Guard with your own key ($0.01 a screen), or **$20 a month**
+  buying from the `touchstone-checked` miner ($0.02), with a memo and receipt for every decision. The alternative named in the mission brief is per-seat screening tools and slow manual review.
+
+**A CI pipeline** (mission 10) that gates dependency updates on their CVEs.
+
+- *Rank-1 routing on VULNERABILITY_TRIAGE:* vuln-cisa-kev returned catalogue data instead of a CVSS score on 7 of 7
+  asks. A gate built on it either never blocks (fails open) or sends everything to a human.
+- *Touchstone Guard / the GitHub Action:* buys from zk-cve-triage (8/8 checked in the benchmark, 2/2 more in the
+  Guard run), confirms the score on NVD, blocks at ≥ 7.0. Real run: CVE-2021-44228 + CVE-2024-3400 → BLOCK,
+  $0.02, 11.6 s.
+- *Cost:* about $0.01 per new CVE with your own key, $0.02 through the miner. A busy repo seeing 50 new CVEs a
+  month spends **$0.50 to $1**.
+
+What's left before production: mainnet pricing, a recheck schedule that keeps the accuracy table fresh, and more
+than one checked miner per Intent so a pick never rests on a single source.
+
+## Who has used it
+
+Honest status on 30 Nov: **no one outside the project has made a paid call yet.** Every paid request so far,
+including the one request the miner has served, came from our own escrow. Invitations are open on
+[#198](https://github.com/telegraphprotocol/bounties/issues/198) and
+[#189](https://github.com/telegraphprotocol/bounties/issues/189).
+
+If you try it, the fastest ways are the [try box](https://touchstone-main.vercel.app/#try) (no key),
+`curl https://touchstone-main.vercel.app/api/pick?intent=SANCTIONS_SCREENING_MATCH_GENERAL` (no key), or one
+`POST /engine/ask/touchstone-checked` from your own Anjoman key. Tell me what happened in an
+[issue](https://github.com/miracle352/touchstone/issues) and I'll list it here, with your permission.
+
 ## The parts
 
 | Part | What it is | Where |
@@ -223,104 +263,6 @@ Tests with real upstream buys (30 Nov):
 | `{"cve_id":"cve-2023-4966"}` | zk-cve-triage | NVD CVSS v3 7.5 / 9.4 | 7.5 |
 | no `X-Touchstone-Key` header | none | none | 401 |
 
-### Run the testbench on your own adapter
-
-```bash
-# the foundation model Telegraph's adapters run on (~1.7 GB):
-# https://github.com/telegraphprotocol/telegraph-foundation/releases/tag/minicheck-deberta-v3-large-512-v1
-export TG_FOUNDATION=/path/to/foundation
-python3 bench/testbench.py run --adapter my-adapter.safetensors
-```
-
-For each Intent it prints the AUC (chance a right answer outscores a not-right one; 0.5 is a coin flip) and the
-pair win rate (on the same question, how often the right answer scores higher), next to the same numbers for
-GENERIC, the adapter the network uses today. Pair wins are also split by the kind of not-right answer: wrong,
-empty or abstain. Run against GENERIC itself, it reproduces the cached baseline exactly.
-
-## How it works
-
-1. **Buy.** `bench/reality.py buy` asks the top miners (and the rank-1 miner) on each Intent the same fresh
-   questions through `POST /engine/ask/{miner}` with the Intent's params, via the capped client in `bench/ask.py`.
-2. **Check.** Each answer is labelled against a public source, cached in `results/truth/` so labels can be
-   rechecked: NVD for CVSS, the OFAC SDN, alias and consolidated CSVs, DNS over HTTPS, World Bank data,
-   Ethereum RPC, the Open-Meteo archive, and OpenAlex and Crossref for papers. Every label keeps its reason.
-3. **Compare.** `bench/reality.py report` puts accuracy next to leaderboard rank. `bench/history.py` pulls the
-   network's per-epoch scores from the Anjoman explorer API, and `judge/judge.py` runs the network's adapter
-   offline on the released foundation, so our grading can be lined up with the network's.
-4. **Route.** Touchstone Ask ranks miners by the Wilson lower bound of their checked accuracy, so 8/8 beats 2/2
-   and a miner with no evidence never beats one with good evidence. If the pick fails, it tries the next one.
-   For an Intent with no evidence, it falls back to rank 1 and says so.
-
-## Reproduce every number
-
-```bash
-./reproduce.sh
-```
-
-Uses the committed answers, receipts and truth snapshots, and spends nothing. It reruns the tests, labels,
-report, Board data, site data and evaluation-material export, plus the grader steps if `TG_FOUNDATION` and the
-GENERIC adapter are present. Rebuying answers is separate (`bench/reality.py buy`) because it costs money.
-
-## Evidence
-
-| What | File |
-|---|---|
-| Every paid ask: miner, Intent, params, HTTP status, cost, escrow receipt | `results/asks.jsonl` |
-| Every Touchstone Ask decision: candidates, pick, why, answer, verification, receipt | `results/touchstone_ask.jsonl` |
-| Raw answers | `results/calib_answers.jsonl`, `results/reality_answers.jsonl` |
-| Labels with reasons | `results/reality_labels.json` |
-| Truth-source snapshots | `results/truth/` |
-| Per-Intent report | `results/reality_v1.json` |
-| Leaderboard snapshot and per-epoch score history | `results/leaderboard_snapshot.json`, `results/history/` |
-| Calibration against the network | `results/calibration_vs_history.json` |
-
-Total spent: $2.57 of test USDC across the 256 paid asks in `results/asks.jsonl` (the 250 benchmark answers,
-about $0.01 each, plus the Touchstone Ask and Guard purchases), plus a few cents of live checks from the try box
-and the miner's own upstream buys, which are logged by the miner rather than in that file.
-
-## Two buyers, worked through
-
-**A payout desk** (a payroll or B2B payments team, mission 01) screens every new payee before the first payment.
-Say 1,000 new payees a month.
-
-- *Rank-1 routing on SANCTIONS_SCREENING_MATCH:* zk-sanctions came back with no match result for 5 of our 11
-  checks, including names that are on the SDN list (Wagner Group, Viktor Bout, Bank Melli Iran). An integration
-  that reads an empty screen as "no match" clears them. One cleared sanctioned payment is a compliance incident,
-  and the screen that missed it cost one cent.
-- *Touchstone Guard:* buys from cachet-sanctions (11/11 checked), re-checks every answer against the OFAC lists,
-  and never releases on an empty or unchecked screen. Real runs on 29 Nov: Wagner Group → HOLD, a clean company →
-  RELEASE, $0.01 and 12–23 s each.
-- *Cost:* 1,000 screens ≈ $10 of asks plus the proposed $0.002 pick fee ≈ **$12 a month**, with a memo and receipt
-  for every decision. The alternative named in the mission brief is per-seat screening tools and slow manual review.
-
-**A CI pipeline** (mission 10) that gates dependency updates on their CVEs.
-
-- *Rank-1 routing on VULNERABILITY_TRIAGE:* vuln-cisa-kev returned catalogue data instead of a CVSS score on 7 of 7
-  asks. A gate built on it either never blocks (fails open) or sends everything to a human.
-- *Touchstone Guard / the GitHub Action:* buys from zk-cve-triage (8/8 checked in the benchmark, 2/2 more in the
-  Guard run), confirms the score on NVD, blocks at ≥ 7.0. Real run: CVE-2021-44228 + CVE-2024-3400 → BLOCK,
-  $0.02, 11.6 s.
-- *Cost:* about $0.01 per new CVE. A busy repo seeing 50 new CVEs a month spends about **$0.60**.
-
-What's left before production: mainnet pricing, a recheck schedule that keeps the accuracy table fresh, and more
-than one checked miner per Intent so a pick never rests on a single source.
-
-## Keeping it running
-
-Everything a buyer needs is free except the ask itself, so Touchstone has to pay for its own checking. The plan:
-
-- **Pick fee.** On mainnet, Touchstone Ask adds a small fee on top of each routed ask (about $0.002 on a $0.01
-  ask). That buys the recheck sample: roughly one ask in twenty is bought again from other miners and checked
-  against the source, so the accuracy table stays fresh without a separate budget.
-- **Evaluation rewards.** Labelled right-vs-not-right pairs are what Telegraph's evaluation pools need, and
-  evaluator contributions can earn protocol rewards. Every routed ask that gets checked adds material.
-- **Free tier stays free.** `pick` (which miner, and the evidence) and the testbench cost nothing to run.
-
-The numbers that decide whether this works: cost per *right* answer, and how often a recheck changes the pick.
-In our checks every ask cost $0.01, so a right answer cost about $0.01 from the best-checked miner, about $0.018
-from rank 1 on sanctions screening (6 of 11 right), and could not be bought at all from rank 1 on the three
-broken Intents (0 right).
-
 ## Limitations
 
 - **Small samples.** 2 to 14 answers per miner, most 5 to 8. A Broken verdict means rank 1 was wrong on our questions, not
@@ -336,16 +278,24 @@ broken Intents (0 right).
 - **Ask only covers the 8 Intents we've checked.** Elsewhere it falls back to rank 1 and says so.
 - **Testnet only.** No production traffic, no paying customers.
 
-## Troubleshooting
+## Keeping it running
 
-- `503 no_compatible_miner`: the miner can't take that input. Check the Intent's params with
-  `python3 ask/touchstone_ask.py intents`, or `GET https://devnode.telegraphprotocol.com/engine/v1/intents/<INTENT>`.
-  Not billed.
-- `BudgetExceeded`: a cap stopped the ask before it was sent. Raise `--run-cap` or `TELEGRAPH_BUDGET_USD`.
-- `HTTP 429` from NVD or Open-Meteo while labelling: the source is rate-limiting. Those answers are left unlabelled
-  and picked up on the next run.
-- `TG_FOUNDATION` errors: download the four foundation files from the release above and point the variable at
-  that folder.
+Touchstone has to pay for its own checking. How that works today, and what isn't built yet:
+
+- **Live now: the miner's margin.** `touchstone-checked` sells at $0.02 and buys the upstream answer for about
+  $0.01. The difference pays for the check (OFAC and NVD lookups are free; the cost is the upstream ask) and for
+  the cache that lets repeat questions be answered without buying again.
+- **Free tier, live now.** `/api/pick`, `pick` in the CLI and MCP, and the testbench cost nothing to use.
+- **Not built yet: rechecks.** The accuracy table is from our 29 Nov benchmark plus later runs. Keeping it fresh
+  needs a recheck budget: roughly one ask in twenty bought again from other miners and checked against the source.
+  The plan is to fund that from the miner's margin; it isn't automated today.
+- **Possible: evaluation rewards.** Labelled right-vs-not-right pairs are what Telegraph's evaluation pools need,
+  and evaluator contributions can earn protocol rewards. 46 of ours have been admitted; nothing has been earned yet.
+
+The numbers that decide whether this works: cost per *right* answer, and how often a recheck changes the pick.
+In our checks every ask cost $0.01, so a right answer cost about $0.01 from the best-checked miner, about $0.018
+from rank 1 on sanctions screening (6 of 11 right), and could not be bought at all from rank 1 on the three
+broken Intents (0 right).
 
 ## Related work and credits
 
@@ -371,6 +321,11 @@ Public DNS, the World Bank, Ethereum public RPC (publicnode), Open-Meteo, OpenAl
 - Found a wrong label? Every label has its reason in `results/reality_labels.json`. Open an issue with the key.
 
 Telegraph docs: https://anjoman.ai/docs · Bounties and missions: https://github.com/telegraphprotocol/bounties
+
+## More detail
+
+[docs/DETAILS.md](docs/DETAILS.md) has the rest: running the testbench on your own adapter, how the benchmark
+works step by step, reproducing every number offline, the evidence files, and troubleshooting.
 
 ## License
 
