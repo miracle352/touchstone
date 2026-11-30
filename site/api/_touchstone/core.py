@@ -151,7 +151,7 @@ def check(intent, params, ans):
 
 # ------------------------------------------------------------------ paying upstream
 def _req(method, path, body=None, timeout=60):
-    key = os.environ["TELEGRAPH_API_KEY"]
+    key = os.environ["TELEGRAPH_API_KEY"].strip()
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(BACKEND + path, data=data, method=method, headers={
         **UA, "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
@@ -253,7 +253,7 @@ DISCLOSURE = ("Aggregator run by the Touchstone team: buys this answer from anot
 
 # ------------------------------------------------------------------ HTTP glue (shared by the route files)
 def authorized(headers):
-    want = os.environ.get("TOUCHSTONE_MINER_KEY")
+    want = (os.environ.get("TOUCHSTONE_MINER_KEY") or "").strip()
     got = (headers.get("X-Touchstone-Key") or "").strip()
     if got.lower().startswith("bearer "):
         got = got[7:].strip()
@@ -295,7 +295,9 @@ def handle(handler, intent, required):
 
 def describe(handler, intent, example):
     body = json.dumps({"miner": OWN_SLUG, "intent": intent, "method": "POST", "example_body": example,
-                       "auth": "X-Touchstone-Key header (installed on Telegraph nodes)", "disclosure": DISCLOSURE}).encode()
+                       "auth": "X-Touchstone-Key header (installed on Telegraph nodes)", "disclosure": DISCLOSURE,
+                       "configured": {"miner_key": bool((os.environ.get("TOUCHSTONE_MINER_KEY") or "").strip()),
+                                      "upstream_key": bool((os.environ.get("TELEGRAPH_API_KEY") or "").strip())}}).encode()
     handler.send_response(200)
     handler.send_header("Content-Type", "application/json")
     handler.send_header("Cache-Control", "no-store")
