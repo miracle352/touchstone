@@ -88,3 +88,55 @@ def build_miner_data():
 
 
 build_miner_data()
+
+# ---- recorded examples for the try-it box: rank 1's real answer next to the checked answer, same question
+def _summ(intent, ans):
+    if not isinstance(ans, dict):
+        return "no answer" if ans is None else str(ans)[:160]  # rank 1 returning nothing is shown as such
+    if intent == "VULNERABILITY_TRIAGE_GENERAL":
+        if ans.get("cvss_base_score") is not None:
+            return f"CVSS {ans['cvss_base_score']}"
+        keys = [k for k in ans if ans.get(k) not in (None, "", [], {})][:4]
+        return "no CVSS score" + (f" (returned {', '.join(keys)} instead)" if keys else "")
+    m = ans.get("matched")
+    first = (ans.get("matches") or [None])[0]
+    s = {True: "match", False: "no match", None: "no verdict (matched: null)"}[m if m in (True, False) else None]
+    return s + (f": {str(first)[:140]}" if first and m else "")
+
+
+_labels = json.load(open(os.path.join(ROOT, "results", "reality_labels.json")))
+_ev = json.load(open(os.path.join(ROOT, "site", "api", "_touchstone", "evidence.json")))
+_asks = [json.loads(l) for l in open(os.path.join(ROOT, "results", "asks.jsonl")) if l.strip()]
+_r1 = {m["intent_id"]: m["miner"] for m in _ev["miners"] if m.get("leaderboard_rank") == 1}
+_best = {"SANCTIONS_SCREENING_MATCH_GENERAL": "cachet-sanctions", "VULNERABILITY_TRIAGE_GENERAL": "zk-cve-triage"}
+_kind = {"SANCTIONS_SCREENING_MATCH_GENERAL": ("sanctions", "name"), "VULNERABILITY_TRIAGE_GENERAL": ("cve", "cve_id")}
+
+
+def _rec(a, label):
+    r = (a.get("response") or {})
+    rec = r.get("receipt") or {}
+    return {"miner": a["miner"], "answer": _summ(a["intent"], (r.get("result") or {}).get("result")),
+            "label": label.get("label") if label else None, "why": label.get("why") if label else None,
+            "receipt": rec.get("receipt_hash"), "cost_usd": a.get("cost_usd"), "at": a["ts"]}
+
+
+items = {}
+for a in _asks:
+    it = a["intent"]
+    if it not in _kind or a["miner"] not in (_r1.get(it), _best[it]):
+        continue
+    kind, field = _kind[it]
+    q = str((a.get("params") or {}).get(field) or "")
+    if not q:
+        continue
+    key = f"{kind}|{' '.join(__import__('re').findall(r'[a-z0-9-]+', q.lower()))}"
+    lab = _labels.get(f"{it}|{a['miner']}|{json.dumps(a['params'])}")
+    slot = "rank1" if a["miner"] == _r1.get(it) else "checked"
+    if slot == "checked" and (not lab or lab.get("label") != "correct" or _rec(a, lab)["answer"] == "no answer"):
+        continue
+    items.setdefault(key, {"q": q})[slot] = _rec(a, lab)
+items = {k: v for k, v in items.items() if "checked" in v and "rank1" in v}
+_ex = {"built_utc": built, "note": "Recorded paid answers from results/asks.jsonl with labels from results/reality_labels.json",
+       "items": items}
+json.dump(_ex, open(os.path.join(ROOT, "site", "api", "_touchstone", "examples.json"), "w"), indent=1)
+print(f"try-it examples: {len(items)}")

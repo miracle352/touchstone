@@ -114,6 +114,33 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 @media(max-width:900px){.step{grid-template-columns:1fr;position:static}.compare{grid-template-columns:1fr}.col.q{display:none}.col div::before{content:attr(data-q);display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.col div{flex-direction:column;align-items:flex-start;justify-content:center}.ask,.faq{grid-template-columns:1fr}}
 @media(max-width:600px){.navlinks{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.drow{grid-template-columns:minmax(0,1fr) 92px;row-gap:6px}.drow .track{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.reveal span{transition:none}}
+
+.trybox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,4vw,56px);align-items:start}
+.trybox p{color:rgba(255,255,255,.72)}.trybox h2{margin-bottom:12px}
+.trybox .status{display:inline-block;background:var(--lime);color:var(--lime-ink);font-size:13px;padding:5px 14px;border-radius:8px;margin-bottom:18px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin:22px 0 12px}
+.seg button{border:0;background:none;color:rgba(255,255,255,.75);font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button.on{background:#fff;color:#000}
+#tryform{display:flex;gap:10px;flex-wrap:wrap}
+#tryform input{flex:1 1 220px;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;padding:0 20px;font:inherit;font-size:16px}
+#tryform input:focus{outline:2px solid var(--lime);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.chips button:hover{border-color:var(--lime)}
+.fine{font-size:12.5px;margin-top:16px;color:rgba(255,255,255,.5)!important}
+.try-r{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:clamp(16px,2vw,26px);min-height:300px}
+.try-r .empty{color:rgba(255,255,255,.45);display:grid;place-items:center;min-height:250px;text-align:center}
+.tr-q{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:14px}.tr-q b{color:#fff;font-weight:500}
+.tr-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.08)}
+.tr-row:first-of-type{border-top:0}
+.tr-who{font-size:12px;color:rgba(255,255,255,.55);line-height:1.4}.tr-who b{display:block;color:#fff;font-size:13.5px;font-weight:500}
+.tr-ans{font-size:15px;color:#fff;word-break:break-word}
+.tr-meta{font-size:12px;color:rgba(255,255,255,.45);margin-top:6px;word-break:break-all}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:6px;margin-right:8px;vertical-align:1px}
+.pill.ok{background:#c9f26b;color:#16200a}.pill.bad{background:#ff7a63;color:#2a0a04}.pill.na{background:rgba(255,255,255,.14);color:#fff}
+.tr-note{font-size:13px;color:rgba(255,255,255,.6);margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.trybox{grid-template-columns:1fr}.tr-row{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body>
@@ -123,17 +150,38 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
     <a class="logo" href="#top" aria-label="Touchstone home">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="24" height="20" rx="7" fill="#fff"/><path d="M8 18 L14 12 L17 15 L22 10" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="10" r="2.6" fill="#fffe54" stroke="#000" stroke-width="1.4"/></svg>
       Touchstone</a>
-    <div class="navlinks"><a href="#how">How it works</a><a href="#results">Results</a><a href="#ask">Touchstone Ask</a><a href="#faq">FAQ</a></div>
-    <a class="btn lime" href="#results">See the results <i>→</i></a>
+    <div class="navlinks"><a href="#try">Try it</a><a href="#results">Why it exists</a><a href="#how">How it works</a><a href="#ask">For agents</a><a href="#faq">FAQ</a></div>
+    <a class="btn lime" href="#try">Try it <i>→</i></a>
   </nav>
   <div class="hero-copy">
-    <div class="kicker">Telegraph Hackathon · Season II · Evaluators track</div>
-    <h1>Is the top-ranked miner <em>actually right?</em></h1>
-    <p>Telegraph ranks miners with an automatic grader. Touchstone buys real answers from those miners, checks every one against a public source, and shows where the ranking holds and where it doesn't.</p>
-    <div class="cta"><a class="btn lime" href="#results">See what we found <i>→</i></a><a class="btn ghost" href="#how">How it works</a></div>
+    <div class="kicker">Touchstone Checked · a Telegraph miner · registration 6256 · testnet</div>
+    <h1>Sanctions and CVE answers, <em>checked before you pay.</em></h1>
+    <p>On Telegraph, your ask goes to the rank-1 miner. We paid for 238 answers and found rank 1 wrong or empty where it matters. Touchstone Checked buys from the miner that has actually been right, checks the answer against OFAC or NVD, and only answers if it matches.</p>
+    <div class="cta"><a class="btn lime" href="#try">Try it <i>→</i></a><a class="btn ghost" href="#results">Why it exists</a></div>
   </div>
   <div class="stats" id="stats"></div>
 </div></div>
+
+
+<section class="band" id="try"><div class="slab trybox">
+  <div class="try-l">
+    <span class="status">Live on testnet</span>
+    <h2>Try it</h2>
+    <p>Ask what an agent would ask before moving money or shipping code. You see what the leaderboard's rank 1 said, what Touchstone Checked returns, and what the official source says.</p>
+    <div class="seg" role="tablist" aria-label="What to check">
+      <button type="button" role="tab" class="on" data-kind="sanctions" aria-selected="true">Sanctions screen</button>
+      <button type="button" role="tab" data-kind="cve" aria-selected="false">CVE score</button>
+    </div>
+    <form id="tryform" autocomplete="off">
+      <label class="sr" for="tryq">Name or CVE id</label>
+      <input id="tryq" name="q" maxlength="120" placeholder="A person, company or wallet name" required>
+      <button class="btn lime" type="submit">Check <i>→</i></button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <p class="fine">Examples replay real purchases from 29 Nov with their receipts. A new name or CVE runs one fresh paid check (test USDC), a few per day; otherwise you still get the official source.</p>
+  </div>
+  <div class="try-r" id="tryout" aria-live="polite"><div class="empty">Pick an example or type your own.</div></div>
+</div></section>
 
 <section class="band" id="problem"><div class="wrap">
   <span class="tag">The problem</span>
@@ -155,7 +203,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 </div></section>
 
 <section class="band" id="results"><div class="wrap cream">
-  <span class="tag" style="background:var(--bg)">Results</span>
+  <span class="tag" style="background:var(--bg)">Why it exists</span>
   <h2 id="res-title"></h2>
   <p class="lede" id="res-lede"></p>
   <div class="dumb" id="dumb"></div>
@@ -335,6 +383,51 @@ const tick = (ts) => {
 const rainRO = new ResizeObserver(() => { size(); paint(); }); rainRO.observe(cv);
 size(); paint(); if (!still) requestAnimationFrame(tick);
 }
+
+// ---- Try it: Touchstone Checked
+(function(){
+  const out=document.getElementById('tryout'), form=document.getElementById('tryform'), qi=document.getElementById('tryq');
+  const chips=document.getElementById('chips'); let kind='sanctions';
+  const EX={sanctions:['Wagner Group','Viktor Bout','Bank Melli Iran','Lagos Sunrise Bakery Ltd'],cve:['CVE-2024-3094','CVE-2021-44228','CVE-2023-4966','CVE-2014-0160']};
+  const PH={sanctions:'A person, company or wallet name',cve:'A CVE id, e.g. CVE-2024-3400'};
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const short=h=>h?esc(h.slice(0,10)+'…'+h.slice(-6)):'';
+  const pill=l=>l==='correct'?'<span class="pill ok">matched the source</span>':(l==='wrong'?'<span class="pill bad">wrong</span>':(l?'<span class="pill bad">no usable answer</span>':'<span class="pill na">not checked</span>'));
+  function setKind(k){kind=k;document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.kind===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});qi.placeholder=PH[k];
+    chips.innerHTML=EX[k].map(x=>`<button type="button">${esc(x)}</button>`).join('');chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{qi.value=b.textContent;go()});}
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
+  function row(who,sub,body,meta){return `<div class="tr-row"><div class="tr-who"><b>${who}</b>${sub}</div><div><div class="tr-ans">${body}</div>${meta?`<div class="tr-meta">${meta}</div>`:''}</div></div>`;}
+  function source(sv){if(!sv)return '';
+    if(sv.error)return row('Official source',esc(sv.source),'unavailable right now','');
+    if('listed' in sv)return row('Official source',esc(sv.source),sv.listed?('listed: '+sv.entries.map(e=>esc(e.name)+' (entry '+esc(e.entry)+')').join(', ')):'no entry','');
+    return row('Official source',esc(sv.source),sv.scores&&sv.scores.length?('CVSS '+sv.scores.join(' / ')):esc(sv.note||'no score'),'');}
+  function render(d){
+    let h=`<div class="tr-q">${d.kind==='cve'?'CVE score':'Sanctions screen'} for <b>${esc(d.q)}</b></div>`;
+    if(d.mode==='recorded'){
+      const r=d.rank1,c=d.checked;
+      h+=row('Leaderboard rank 1',esc(r.miner)+'<br>what buyers get by default',pill(r.label)+esc(r.answer),`paid ${esc(r.cost_usd)} USDC · ${esc(r.at.slice(0,16).replace('T',' '))} UTC · receipt ${short(r.receipt)}`);
+      h+=row('Touchstone Checked','bought from '+esc(c.miner),pill(c.label)+esc(c.answer),`${esc(c.why)} · receipt ${short(c.receipt)}`);
+      h+=source(d.source_now);
+      h+=`<div class="tr-note">Recorded purchase. Rank 1 on this Intent was right on ${esc(d.rank1_when_checked?.checked||'?')} of our checks; ${esc(c.miner)} on ${esc(d.touchstone_buys_from?.checked||'?')}.</div>`;
+    } else if(d.mode==='live'){
+      const t=d.checked.touchstone||{}; const ok=t.status==='checked';
+      const ans=d.kind==='cve'?(d.checked.cvss_base_score!=null?'CVSS '+d.checked.cvss_base_score:'no score'):(d.checked.matched===true?'match: '+esc((d.checked.matches||[])[0]||''):(d.checked.matched===false?'no match':'no verdict'));
+      h+=row('Touchstone Checked',ok?'bought from '+esc(t.bought_from):'refused to answer',ok?pill('correct')+ans:'<span class="pill na">no answer</span>'+esc(t.reason||''),ok?`${esc(t.check_detail)}${t.cached?' · cached':''} · receipt ${short(t.upstream_receipt)}`:'');
+      h+=source(d.source_now);
+      h+=`<div class="tr-note">Fresh check just now. Rank 1 on this Intent was right on ${esc(d.rank1_when_checked?.checked||'?')} of our checks${d.rank1_when_checked?' ('+esc(d.rank1_when_checked.miner)+')':''}.</div>`;
+    } else {
+      h+=source(d.source_now);
+      h+=`<div class="tr-note">${esc(d.reason||'')}. Touchstone Checked would buy from ${esc(d.touchstone_buys_from?.miner||'-')} (${esc(d.touchstone_buys_from?.checked||'-')} checked) instead of rank 1 ${esc(d.rank1_when_checked?.miner||'')} (${esc(d.rank1_when_checked?.checked||'-')}).</div>`;
+    }
+    out.innerHTML=h;}
+  async function go(){const q=qi.value.trim(); if(!q)return;
+    out.innerHTML='<div class="empty">Checking… a fresh check buys an answer and verifies it, about 15 to 25 seconds.</div>';
+    try{const r=await fetch('/api/try',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,q})});
+      const d=await r.json(); if(!r.ok){out.innerHTML=`<div class="empty">${esc(d.error||'Something went wrong')}</div>`;return;} render(d);}
+    catch(e){out.innerHTML='<div class="empty">Could not reach the checker. Try an example.</div>';}}
+  form.addEventListener('submit',e=>{e.preventDefault();go();});
+  setKind('sanctions');
+})();
 </script>
 </body>
 </html>

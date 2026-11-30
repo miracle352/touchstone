@@ -151,6 +151,32 @@ def test_http_auth_and_validation():
     assert h.code == 200 and json.loads(h.wfile.getvalue())["touchstone"]["status"] == "checked"
 
 
+def test_try_box_replays_recorded_and_never_spends_without_budget():
+    import importlib
+    sys.path.insert(0, os.path.join(ROOT, "site", "api"))
+    t = importlib.import_module("try")
+    r = t.run("sanctions", "Wagner Group")
+    assert r["mode"] == "recorded" and r["checked"]["label"] == "correct" and r["rank1"]["miner"] == "zk-sanctions"
+    old = os.environ.pop("TELEGRAPH_API_KEY", None)
+    try:
+        r = t.run("sanctions", "Some Unlisted Bakery Ltd")
+        assert r["mode"] == "source-only" and r["source_now"]["listed"] is False
+        os.environ["TELEGRAPH_API_KEY"] = "x"; os.environ["TOUCHSTONE_TRY_LIVE"] = "0"
+        assert t.live_allowed("1.2.3.4")
+        os.environ["TOUCHSTONE_TRY_LIVE"] = "1"
+        day = __import__("time").strftime("%Y-%m-%d", __import__("time").gmtime())
+        t._per_ip[(day, "1.2.3.4")] = 2
+        assert "per visitor" in t.live_allowed("1.2.3.4")
+        t._try_spend[day] = 0.10
+        assert "budget" in t.live_allowed("5.6.7.8")
+    finally:
+        os.environ.pop("TOUCHSTONE_TRY_LIVE", None)
+        if old is None:
+            os.environ.pop("TELEGRAPH_API_KEY", None)
+        else:
+            os.environ["TELEGRAPH_API_KEY"] = old
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in [(k, v) for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]:

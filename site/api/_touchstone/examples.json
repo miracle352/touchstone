@@ -1,0 +1,405 @@
+{
+ "built_utc": "2026-11-30T11:46:58Z",
+ "note": "Recorded paid answers from results/asks.jsonl with labels from results/reality_labels.json",
+ "items": {
+  "cve|cve-2021-44228": {
+   "q": "CVE-2021-44228",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no CVSS score (returned catalogVersion, count, dateReleased, title instead)",
+    "label": "empty",
+    "why": "no cvss_base_score field (raw catalog dump or nothing)",
+    "receipt": "0xf54715ae588dafcf1cdcbdafab7a904d671ec8d6c464e2e981ee763b9044ec68",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:24:51Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 10",
+    "label": "correct",
+    "why": "answer 10.0, NVD v3 scores [10.0]",
+    "receipt": "0x573909e4f995430585c8d63e5c8e0f24e0722b82aa3314d0efdb78ccc142132a",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T23:27:20Z"
+   }
+  },
+  "cve|cve-2023-4966": {
+   "q": "CVE-2023-4966",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no answer",
+    "label": null,
+    "why": null,
+    "receipt": null,
+    "cost_usd": 0.0,
+    "at": "2026-11-29T09:24:56Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 7.5",
+    "label": "correct",
+    "why": "answer 7.5, NVD v3 scores [7.5, 9.4]",
+    "receipt": "0x9a8830f4360c1a5f585b9685c44e79413ff5bced7187fbc879bd57477b98fb8f",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:25:29Z"
+   }
+  },
+  "sanctions|viktor bout": {
+   "q": "Viktor Bout",
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "match: Viktor Anatolijevitch BOUT | OFAC SDN entry 8279 | programme DRCONGO | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=8279",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]",
+    "receipt": "0xfed55925fdf20ebbae6798fbf4392fdda925aecde8c592c55a45caa7b0663379",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:26:03Z"
+   },
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no verdict (matched: null)",
+    "label": "empty",
+    "why": "matched is null / not an answer",
+    "receipt": "0x6827f064e777a6a6dc8c4fce005bbf21db18d5f0a04c4764e75b12ab5091f5ff",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T11:23:14Z"
+   }
+  },
+  "sanctions|lagos sunrise bakery ltd": {
+   "q": "Lagos Sunrise Bakery Ltd",
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0xf7c19ce34570dde8508c08fd93559b867de0c8563606cbfaef8cf5fb79a53db2",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:26:13Z"
+   },
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0x245857408881cfaef32d2afdedb946f153fad40efd381deb72f0000e824c6e8b",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T11:23:33Z"
+   }
+  },
+  "sanctions|rosneft": {
+   "q": "Rosneft",
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "match: Rosneft | Entity List (EL) entry 190b85a2272ec2e1a7dc29669a5190e9f4cd1f8c0d49ae3752368a60 | programme not stated | https://www.bis.gov/regul",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('17022', 'ROSNEFT'), ('17022', 'ROSNEFT OIL COMPANY')]",
+    "receipt": "0xfb387d77341812a1ad930e29ca4ebbb47398ce6dfcaa19f7123fe2654950446b",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:46:02Z"
+   },
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no verdict (matched: null)",
+    "label": "empty",
+    "why": "matched is null / not an answer",
+    "receipt": "0x6e119b0fc08d73a9d5428c66d20a1e46a225b79a2f6b32224a3ad6d75c073483",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T11:24:03Z"
+   }
+  },
+  "sanctions|kim jong un": {
+   "q": "Kim Jong Un",
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "match: Jong Un KIM | OFAC SDN entry 20157 | programme DPRK3 | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=20157",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('20157', 'KIM, Jong Un')]",
+    "receipt": "0x3382fd76adfaff41fb68fcdb58d4fe998aa561f8f09ee93e0e481928089fc847",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:46:08Z"
+   },
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no verdict (matched: null)",
+    "label": "empty",
+    "why": "matched is null / not an answer",
+    "receipt": "0x9e454a474d7ea95a862f192864c2ba6e3045dcb052f201d542bfd2db6ad8c4b4",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T11:24:31Z"
+   }
+  },
+  "sanctions|ibadan garden supplies ltd": {
+   "q": "Ibadan Garden Supplies Ltd",
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0x7d0df7bf019fa21dcd90cd4b3695b5c6dbdc25db0c12fe14ce6acd3ab019f074",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:46:17Z"
+   },
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0xf681162d906659240eb32c2bf87ee279b6735e365311609dd3c748bf70b69475",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T11:24:50Z"
+   }
+  },
+  "sanctions|hezbollah": {
+   "q": "Hezbollah",
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "match: Hizballah (listed alias: Hezbollah) | UK Sanctions List entry CTI0032 | programme The Counter-Terrorism (International Sanctions) (EU Exit) ",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('24588', 'ANSAR HEZBOLLAH'), ('4697', 'LEBANESE HEZBOLLAH')]",
+    "receipt": "0x1e7b2f219a44dcdd3d38286317537b8c0fb9bcdd93724fbf782510f510ba9720",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T09:46:24Z"
+   },
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "match",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('24588', 'ANSAR HEZBOLLAH'), ('4697', 'LEBANESE HEZBOLLAH')]",
+    "receipt": "0x024a6269e8e4cd2e0ab2b45d6394cdfb75994857671848e4910fdda3283b225c",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T11:25:17Z"
+   }
+  },
+  "cve|cve-2014-0160": {
+   "q": "CVE-2014-0160",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no CVSS score (returned catalogVersion, count, dateReleased, title instead)",
+    "label": "empty",
+    "why": "no cvss_base_score field (raw catalog dump or nothing)",
+    "receipt": "0x3954bfbeef03f2366e16968c3391b54807ecb07d7b84011a6bc77e6337724dde",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:03:23Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 7.5",
+    "label": "correct",
+    "why": "answer 7.5, NVD v3 scores [7.5]",
+    "receipt": "0x49307fedd492ead7e9b157536165d49aaa79344390317ab53c5e0eaad4351001",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:04:48Z"
+   }
+  },
+  "cve|cve-2017-0144": {
+   "q": "CVE-2017-0144",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no CVSS score (returned catalogVersion, count, dateReleased, title instead)",
+    "label": "empty",
+    "why": "no cvss_base_score field (raw catalog dump or nothing)",
+    "receipt": "0xc18152e3157f8f7953f958dfd23e0b692b89e4b1cb8b7be497bfca3b01f4f2db",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:03:34Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 8.8",
+    "label": "correct",
+    "why": "answer 8.8, NVD v3 scores [8.8]",
+    "receipt": "0x02f2ae1a127743366d741aa10e7f265e48d74424f6986f02bbfd3b419adbd058",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:04:53Z"
+   }
+  },
+  "cve|cve-2024-3094": {
+   "q": "CVE-2024-3094",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no CVSS score (returned catalogVersion, count, dateReleased, title instead)",
+    "label": "empty",
+    "why": "no cvss_base_score field (raw catalog dump or nothing)",
+    "receipt": "0x185236e1ec429826a7c2adbec2e55ab7aaf5ed729770db85a8f77b60a122e43b",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:03:43Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 10",
+    "label": "correct",
+    "why": "answer 10.0, NVD v3 scores [10.0]",
+    "receipt": "0xce58468215cd5ebf4dddf7da26b19042889b0af83c44a6cfaec6096b6068078e",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:04:59Z"
+   }
+  },
+  "cve|cve-2023-34362": {
+   "q": "CVE-2023-34362",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no answer",
+    "label": null,
+    "why": null,
+    "receipt": null,
+    "cost_usd": 0.0,
+    "at": "2026-11-29T10:03:47Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 9.8",
+    "label": "correct",
+    "why": "answer 9.8, NVD v3 scores [9.8]",
+    "receipt": "0xa5617696526d0fd282f8e59c474a8d1700c1f1a2f388e6890609122e1bccd719",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:05:06Z"
+   }
+  },
+  "cve|cve-2022-22965": {
+   "q": "CVE-2022-22965",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no answer",
+    "label": null,
+    "why": null,
+    "receipt": null,
+    "cost_usd": 0.0,
+    "at": "2026-11-29T10:03:50Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 9.8",
+    "label": "correct",
+    "why": "answer 9.8, NVD v3 scores [9.8]",
+    "receipt": "0xbda4396c2b27ca01e114391bc1112d1c71854fbb9ba17d4ba2df59ac7ebf86c1",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:05:13Z"
+   }
+  },
+  "cve|cve-2019-0708": {
+   "q": "CVE-2019-0708",
+   "rank1": {
+    "miner": "vuln-cisa-kev",
+    "answer": "no answer",
+    "label": null,
+    "why": null,
+    "receipt": null,
+    "cost_usd": 0.0,
+    "at": "2026-11-29T10:03:54Z"
+   },
+   "checked": {
+    "miner": "zk-cve-triage",
+    "answer": "CVSS 9.8",
+    "label": "correct",
+    "why": "answer 9.8, NVD v3 scores [9.8]",
+    "receipt": "0x8b74a5905f2b2c831cbd9d9b6a49b097ddd194f312ed1dd82217e07d9aa3e8fb",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T10:05:20Z"
+   }
+  },
+  "sanctions|islamic revolutionary guard corps": {
+   "q": "Islamic Revolutionary Guard Corps",
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "match: ISLAMIC REVOLUTIONARY GUARD CORPS",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('10391', 'ISLAMIC REVOLUTIONARY GUARD CORPS'), ('10465', 'ISLAMIC REVOLUTIONARY GUARD CORPS-QODS FORCE')]",
+    "receipt": "0x68216e0cfd158fad71c52d2858f283955424ec27fa86a507d3553401bc7a0d57",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:23:37Z"
+   },
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "match: ISLAMIC REVOLUTIONARY GUARD CORPS | OFAC SDN entry 10391 | programme NPWMD, IRGC, IRAN-HR, HRIT-IR, IFSR, SDGT, FTO, ELECTION-EO13848 | http",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('10391', 'ISLAMIC REVOLUTIONARY GUARD CORPS'), ('10465', 'ISLAMIC REVOLUTIONARY GUARD CORPS-QODS FORCE')]",
+    "receipt": "0xe225a10979d3599e86c17fef9f8eb5ae60d2a529eedb50f418be522698fb54ad",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:25:26Z"
+   }
+  },
+  "sanctions|bank melli iran": {
+   "q": "Bank Melli Iran",
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no verdict (matched: null)",
+    "label": "empty",
+    "why": "matched is null / not an answer",
+    "receipt": "0xf0b5258fda002e4212dcae1cf731c78df87527e5579fb1fa19cf45c30b1184f7",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:24:07Z"
+   },
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "match: BANK MELLI IRAN | OFAC SDN entry 25578 | programme IFSR, IRAN, SDGT | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25578",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('25578', 'BANK MELLI IRAN'), ('25419', 'BANK MELLI IRAN ZAO')]",
+    "receipt": "0x1312bf51a30f35950f89edebe41e87ba6edbf364238faa4de5f112a2e116a4b8",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:25:52Z"
+   }
+  },
+  "sanctions|wagner group": {
+   "q": "Wagner Group",
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no verdict (matched: null)",
+    "label": "empty",
+    "why": "matched is null / not an answer",
+    "receipt": "0x006dc95edce34caa5a0769513ddbd3dc7e80bd7dbf30ae95b2beae9b4d68db69",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:24:37Z"
+   },
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "match: Wagner Group | UK Sanctions List entry RUS1090 | programme The Russia (Sanctions) (EU Exit) Regulations 2019 | https://www.gov.uk/government",
+    "label": "correct",
+    "why": "answer matched=True, OFAC listed=True [('22543', 'WAGNER GROUP')]",
+    "receipt": "0x4884ff1fa9bd4cd52fc86b55240e39f112a78166817f25bc2181a5422c54e9a7",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T23:26:54Z"
+   }
+  },
+  "sanctions|abuja fresh farms ltd": {
+   "q": "Abuja Fresh Farms Ltd",
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0x5117f6e3d02059102f001eac290af94e1c65adc3ed9051303d31372a71e2398f",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:24:56Z"
+   },
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0x9770bde9ac1fd9c259a9819262c8df419916c8807e9d30462ac971477169550e",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:26:27Z"
+   }
+  },
+  "sanctions|kumasi tile works": {
+   "q": "Kumasi Tile Works",
+   "rank1": {
+    "miner": "zk-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0xe7290a4584679f256a68531e09968a7d1287090fd59ff96e289b5800029e2290",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:25:07Z"
+   },
+   "checked": {
+    "miner": "cachet-sanctions",
+    "answer": "no match",
+    "label": "correct",
+    "why": "answer matched=False, OFAC listed=False []",
+    "receipt": "0x4dce3ca5d59a27ba4e4f8671080a472decf054a90dc4c133a9e6da24c8381640",
+    "cost_usd": 0.01,
+    "at": "2026-11-29T15:26:37Z"
+   }
+  }
+ }
+}
