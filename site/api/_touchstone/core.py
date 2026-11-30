@@ -201,7 +201,7 @@ def spend_check():
     if _bal and time.time() - _bal[0] < BAL_TTL:
         eff = _bal[1] - _spend.get(day, 0.0) + _bal[2]  # cached reading minus what this instance spent since
     else:
-        status, bal = _req("GET", "/engine/escrow/balance", timeout=15)
+        status, bal = _req("GET", "/engine/escrow/balance", timeout=max(3.0, min(10.0, time_left() - 10)))
         try:
             eff = float(bal.get("effectiveBalance"))
         except (TypeError, ValueError, AttributeError):
