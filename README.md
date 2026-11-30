@@ -20,8 +20,8 @@ Any Telegraph app can buy from it like any other miner.
 > Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
 > Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
 
-Tracks: **Miners** (Touchstone Checked, reg 6256), **Apps & Agents** (Touchstone Ask and Guard) and **Evaluators**
-(46 evaluation cases admitted, testbench). Missions: Exchange (#189, counterparty sanctions screening) and Model
+Tracks: **Miners** (Touchstone Checked, reg 6256) and **Apps & Agents** (Touchstone Ask and Guard). Evaluation
+work alongside: 46 cases admitted to the evaluation pools, and the testbench. Missions: Exchange (#189, counterparty sanctions screening) and Model
 Economy (#198, CVE triage). The checked Intents also feed Stablecoin, Institutional Markets, Legal, Conflict
 Intelligence, Resources & Agriculture, Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3
 Native & DeFi.
@@ -128,7 +128,8 @@ Expected output from step 2 (trimmed):
 Spending limits: each call has its own cap (`--run-cap`, default $0.05) and the whole repo has a total budget
 (`TELEGRAPH_BUDGET_USD`). Both are checked **before** a request is sent, assuming the worst case of $0.02 per
 ask. Every ask, failed or not, is appended to `results/asks.jsonl` with its cost and receipt; every Ask decision
-also goes to `results/touchstone_ask.jsonl`. Failed asks are not billed by the network.
+also goes to `results/touchstone_ask.jsonl`. Failed asks were not billed in our runs, though other teams have
+reported timed-out asks being charged, so the cap assumes they might be.
 
 ### Use it from an agent (MCP)
 
@@ -179,7 +180,7 @@ python3 ask/guard.py verify-memos                           # check no memo was 
 - Testnet: the payout writes a payment instruction to a local queue (`results/guard/payouts.jsonl`). No funds move.
 - Both are also MCP tools (`touchstone_guard_payout`, `touchstone_guard_cve_gate`).
 
-Real runs on 30 Nov 2026 (testnet, memos in `results/guard/`, chain verified):
+Real runs on 29 Nov 2026 (UTC; testnet, memos in `results/guard/`, chain verified):
 
 | Run | Miner picked (rank 1 skipped) | Decision | Cost |
 |---|---|---|---|
@@ -273,8 +274,9 @@ GENERIC adapter are present. Rebuying answers is separate (`bench/reality.py buy
 | Leaderboard snapshot and per-epoch score history | `results/leaderboard_snapshot.json`, `results/history/` |
 | Calibration against the network | `results/calibration_vs_history.json` |
 
-Total spent: $2.50 of test USDC for 250 paid answers, about $0.01 each, including 7 purchases made through
-Touchstone Ask (3 direct, 4 by Touchstone Guard). The ledger matched the escrow balance at every check.
+Total spent so far: about $2.76 of test USDC (escrow $5.00 → $2.24 on 30 Nov). $2.57 of that is the 256 paid
+asks in `results/asks.jsonl`: the 250 benchmark answers, about $0.01 each, plus the Touchstone Ask and Guard
+purchases. The rest is the miner's upstream buys and the live checks from the try box.
 
 ## Two buyers, worked through
 
@@ -351,8 +353,9 @@ Not to be confused with [RaYYeR220/touchstone](https://github.com/RaYYeR220/touc
 project with the same name: a Rust scoring engine and benchmark for Telegraph evaluator modules. This repo is the
 `touchstone-checked` miner, Touchstone Ask/Guard and the paid reality benchmark by miracle352.
 
-Other Season II work on Telegraph evaluation: AdversarialEval (a paid benchmark for security review, which
-doesn't test judges); zkasuran, Truvian, nftking, OathCast and wwwaang3 (adapters and evaluation pairs, each
+Other Season II work: AdversarialEval / Dependency.Guard (checks paid security and market answers against free
+public sources before acting on them; Touchstone does the same for sanctions and CVE scores and sells it as a
+miner); zkasuran, Truvian, nftking, OathCast and wwwaang3 (adapters and evaluation pairs, each
 measuring their own); investor567768, LiveCert and OathCast (truth sources); Takar (second opinions). Touchstone
 is different in one way: it checks the ranking the network actually routes on, using answers bought from the
 network, against sources outside it.
