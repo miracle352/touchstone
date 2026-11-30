@@ -1,23 +1,32 @@
 # Touchstone
 
-**Telegraph's test, tested against reality.**
+**Sanctions screens and CVE scores on Telegraph, checked before you pay.**
 
-Telegraph ranks the miners that answer each Intent, and routes buyers to the miner at rank 1. The ranking
-comes from an automatic grader. Touchstone checks whether that ranking holds up: it buys real answers from
-miners, checks every one against a public source of truth, and gives agents a way to buy from the miner that
-has actually been right.
+On Telegraph, an ask goes to the miner at rank 1, and rank 1 comes from an automatic grader. We paid for 250
+answers and checked 238 of them against public sources: on several Intents rank 1 was wrong or returned nothing
+usable, while a miner a few places down was right almost every time.
 
-Live site: **https://touchstone-main.vercel.app**
+**Touchstone Checked** (Telegraph miner `touchstone-checked`, registration 6256) is the fix, sold on Telegraph
+itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERAL` it buys the answer from the miner
+that has actually been right, checks it against the OFAC lists or NVD, and only answers if it matches. $0.02 a call.
+Any Telegraph app can buy from it like any other miner.
+
+- **Try it in the browser:** https://touchstone-main.vercel.app/#try (what rank 1 said, what Touchstone Checked
+  returns, and what the official source says, with receipts)
+- **For agents:** Touchstone Ask (CLI + MCP), Touchstone Guard (payout and CVE gates that act on the checked
+  answer), a GitHub Action, and a free `/api/pick` endpoint that says which miner has been right per Intent
+- **Why it exists:** the benchmark below, every answer, label and receipt in this repo
 
 > Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
 > Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
 
-Tracks: **Evaluators** (evaluation material, testbench, baseline audit) and **Apps & Agents** (Touchstone Ask).
-Missions: Exchange (#189, counterparty sanctions screening) and Model Economy (#198, CVE triage). The checked
-Intents also feed Stablecoin, Institutional Markets, Legal, Conflict Intelligence, Resources & Agriculture,
-Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3 Native & DeFi.
+Tracks: **Miners** (Touchstone Checked, reg 6256), **Apps & Agents** (Touchstone Ask and Guard) and **Evaluators**
+(46 evaluation cases admitted, testbench). Missions: Exchange (#189, counterparty sanctions screening) and Model
+Economy (#198, CVE triage). The checked Intents also feed Stablecoin, Institutional Markets, Legal, Conflict
+Intelligence, Resources & Agriculture, Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3
+Native & DeFi.
 
-## What we found
+## Why it exists: what we found
 
 250 answers bought, 238 of them checked against a public source, across 8 Intents (leaderboard epoch 78).
 "Right" means the answer matched the source. "Unverified", null and off-question replies count as not right.

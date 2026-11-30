@@ -414,7 +414,7 @@ size(); paint(); if (!still) requestAnimationFrame(tick);
       const ans=d.kind==='cve'?(d.checked.cvss_base_score!=null?'CVSS '+d.checked.cvss_base_score:'no score'):(d.checked.matched===true?'match: '+esc((d.checked.matches||[])[0]||''):(d.checked.matched===false?'no match':'no verdict'));
       h+=row('Touchstone Checked',ok?'bought from '+esc(t.bought_from):'refused to answer',ok?pill('correct')+ans:'<span class="pill na">no answer</span>'+esc(t.reason||''),ok?`${esc(t.check_detail)}${t.cached?' · cached':''} · receipt ${short(t.upstream_receipt)}`:'');
       h+=source(d.source_now);
-      h+=`<div class="tr-note">Fresh check just now. Rank 1 on this Intent was right on ${esc(d.rank1_when_checked?.checked||'?')} of our checks${d.rank1_when_checked?' ('+esc(d.rank1_when_checked.miner)+')':''}.</div>`;
+      h+=`<div class="tr-note">${t.cached?'Checked in the last 6 hours, served from cache (no new purchase).':'Fresh check just now.'} Rank 1 on this Intent was right on ${esc(d.rank1_when_checked?.checked||'?')} of our checks${d.rank1_when_checked?' ('+esc(d.rank1_when_checked.miner)+')':''}.</div>`;
     } else {
       h+=source(d.source_now);
       h+=`<div class="tr-note">${esc(d.reason||'')}. Touchstone Checked would buy from ${esc(d.touchstone_buys_from?.miner||'-')} (${esc(d.touchstone_buys_from?.checked||'-')} checked) instead of rank 1 ${esc(d.rank1_when_checked?.miner||'')} (${esc(d.rank1_when_checked?.checked||'-')}).</div>`;
