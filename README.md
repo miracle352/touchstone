@@ -142,8 +142,16 @@ or in Claude Desktop's config:
 {"mcpServers": {"touchstone": {"command": "python3", "args": ["/path/to/touchstone/ask/mcp_server.py"]}}}
 ```
 
-Tools: `touchstone_intents`, `touchstone_pick` (free) and `touchstone_ask` (paid, capped, returns the answer,
-receipt and why that miner was picked). `python3 ask/demo_agent.py` drives the server the way an agent would.
+With a key and a spending cap (the paid tools need them):
+
+```json
+{"mcpServers": {"touchstone": {"command": "python3", "args": ["/path/to/touchstone/ask/mcp_server.py"],
+  "env": {"TELEGRAPH_API_KEY": "anjoman_...", "TELEGRAPH_BUDGET_USD": "0.50"}}}}
+```
+
+Tools: `touchstone_intents`, `touchstone_pick` (free), `touchstone_ask` (paid, capped, returns the answer,
+receipt and why that miner was picked), `touchstone_guard_payout` and `touchstone_guard_cve_gate` (paid, act on the
+checked answer). Or skip the install and buy from the miner directly through Telegraph: `POST /engine/ask/touchstone-checked`. `python3 ask/demo_agent.py` drives the server the way an agent would.
 The server has no dependencies beyond this repo.
 
 ### Touchstone Guard: buy, check, then act
@@ -338,6 +346,10 @@ broken Intents (0 right).
   that folder.
 
 ## Related work and credits
+
+Not to be confused with [RaYYeR220/touchstone](https://github.com/RaYYeR220/touchstone), a separate Season II
+project with the same name: a Rust scoring engine and benchmark for Telegraph evaluator modules. This repo is the
+`touchstone-checked` miner, Touchstone Ask/Guard and the paid reality benchmark by miracle352.
 
 Other Season II work on Telegraph evaluation: AdversarialEval (a paid benchmark for security review, which
 doesn't test judges); zkasuran, Truvian, nftking, OathCast and wwwaang3 (adapters and evaluation pairs, each
