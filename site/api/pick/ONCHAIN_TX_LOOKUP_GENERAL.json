@@ -1,0 +1,45 @@
+{
+ "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+ "covered": true,
+ "leaderboard_rank1": "praman-compliance-miner",
+ "leaderboard_rank1_checked": "5/5",
+ "candidates": [
+  {
+   "miner": "praman-compliance-miner",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 1
+  },
+  {
+   "miner": "a1-preflight",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 2
+  },
+  {
+   "miner": "zk-txcontext",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 3
+  },
+  {
+   "miner": "truvian-onchain-truth",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 5
+  },
+  {
+   "miner": "chainwire-tx-lookup",
+   "checked": "4/5",
+   "accuracy_pct": 80.0,
+   "wilson_low": 0.376,
+   "leaderboard_rank": 10
+  }
+ ],
+ "built_utc": "2026-11-30T00:16:13Z",
+ "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent ONCHAIN_TX_LOOKUP_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
+}

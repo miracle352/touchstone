@@ -1,0 +1,38 @@
+{
+ "intent": "ACADEMIC_SEARCH_GENERAL",
+ "covered": true,
+ "leaderboard_rank1": "zk-scholar",
+ "leaderboard_rank1_checked": "6/6",
+ "candidates": [
+  {
+   "miner": "zk-scholar",
+   "checked": "6/6",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.61,
+   "leaderboard_rank": 1
+  },
+  {
+   "miner": "a1-preflight",
+   "checked": "6/6",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.61,
+   "leaderboard_rank": 4
+  },
+  {
+   "miner": "sentinel-risk-oracle",
+   "checked": "2/6",
+   "accuracy_pct": 33.3,
+   "wilson_low": 0.097,
+   "leaderboard_rank": 8
+  },
+  {
+   "miner": "txlens",
+   "checked": "1/6",
+   "accuracy_pct": 16.7,
+   "wilson_low": 0.03,
+   "leaderboard_rank": 2
+  }
+ ],
+ "built_utc": "2026-11-30T00:16:13Z",
+ "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent ACADEMIC_SEARCH_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
+}

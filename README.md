@@ -59,7 +59,17 @@ published after they respond. Judges can get the full baseline comparison on req
 
 ## Try it in 5 minutes
 
-You need Python 3.10+ and two packages (`pip install -r requirements.txt`). The first three steps are free and
+No install at all: ask the site which miner has actually been right on an Intent.
+
+```bash
+curl -s "https://touchstone-main.vercel.app/api/pick?intent=SANCTIONS_SCREENING_MATCH_GENERAL"
+curl -s https://touchstone-main.vercel.app/api          # every Intent covered
+```
+
+Static, free, no key, CORS open, so an agent or a browser app can call it directly. The full walkthrough
+(check → buy → act → CI) is in [docs/TUTORIAL.md](docs/TUTORIAL.md).
+
+To run it yourself you need Python 3.10+ and two packages (`pip install -r requirements.txt`). The first three steps are free and
 need no account.
 
 ```bash
@@ -224,6 +234,33 @@ GENERIC adapter are present. Rebuying answers is separate (`bench/reality.py buy
 
 Total spent: $2.50 of test USDC for 250 paid answers, about $0.01 each, including 7 purchases made through
 Touchstone Ask (3 direct, 4 by Touchstone Guard). The ledger matched the escrow balance at every check.
+
+## Two buyers, worked through
+
+**A payout desk** (a payroll or B2B payments team, mission 01) screens every new payee before the first payment.
+Say 1,000 new payees a month.
+
+- *Rank-1 routing on SANCTIONS_SCREENING_MATCH:* zk-sanctions came back with no match result for 5 of our 11
+  checks, including names that are on the SDN list (Wagner Group, Viktor Bout, Bank Melli Iran). An integration
+  that reads an empty screen as "no match" clears them. One cleared sanctioned payment is a compliance incident,
+  and the screen that missed it cost one cent.
+- *Touchstone Guard:* buys from cachet-sanctions (11/11 checked), re-checks every answer against the OFAC lists,
+  and never releases on an empty or unchecked screen. Real runs on 29 Nov: Wagner Group → HOLD, a clean company →
+  RELEASE, $0.01 and 12–23 s each.
+- *Cost:* 1,000 screens ≈ $10 of asks plus the proposed $0.002 pick fee ≈ **$12 a month**, with a memo and receipt
+  for every decision. The alternative named in the mission brief is per-seat screening tools and slow manual review.
+
+**A CI pipeline** (mission 10) that gates dependency updates on their CVEs.
+
+- *Rank-1 routing on VULNERABILITY_TRIAGE:* vuln-cisa-kev returned catalogue data instead of a CVSS score on 7 of 7
+  asks. A gate built on it either never blocks (fails open) or sends everything to a human.
+- *Touchstone Guard / the GitHub Action:* buys from zk-cve-triage (8/8 checked in the benchmark, 2/2 more in the
+  Guard run), confirms the score on NVD, blocks at ≥ 7.0. Real run: CVE-2021-44228 + CVE-2024-3400 → BLOCK,
+  $0.02, 11.6 s.
+- *Cost:* about $0.01 per new CVE. A busy repo seeing 50 new CVEs a month spends about **$0.60**.
+
+What's left before production: mainnet pricing, a recheck schedule that keeps the accuracy table fresh, and more
+than one checked miner per Intent so a pick never rests on a single source.
 
 ## Keeping it running
 

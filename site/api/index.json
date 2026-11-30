@@ -1,0 +1,101 @@
+{
+ "about": "Touchstone pick API. For each Intent: the miners Touchstone has checked against a public source, ranked by the lower bound of their checked accuracy, next to the leaderboard's rank 1. Free, read-only, static. Testnet evidence; small samples.",
+ "built_utc": "2026-11-30T00:16:13Z",
+ "source": "https://github.com/miracle352/touchstone",
+ "usage": "GET /api/pick/<INTENT_ID>.json  (or /api/pick?intent=<INTENT_ID>)",
+ "intents": [
+  {
+   "intent": "ACADEMIC_SEARCH_GENERAL",
+   "params": {
+    "query": "topic to search papers for"
+   },
+   "miners_checked": 4,
+   "answers_checked": 24,
+   "pick": "zk-scholar",
+   "leaderboard_rank1": "zk-scholar",
+   "url": "/api/pick/ACADEMIC_SEARCH_GENERAL.json"
+  },
+  {
+   "intent": "DNS_RECORD_LOOKUP_GENERAL",
+   "params": {
+    "name": "domain",
+    "record_type": "A|AAAA|MX|TXT|NS|CNAME|CAA|SOA|SRV|PTR"
+   },
+   "miners_checked": 4,
+   "answers_checked": 24,
+   "pick": "guardwire-dns-record-lookup",
+   "leaderboard_rank1": "guardwire-dns-record-lookup",
+   "url": "/api/pick/DNS_RECORD_LOOKUP_GENERAL.json"
+  },
+  {
+   "intent": "FACT_CHECK_GENERAL",
+   "params": {
+    "claim": "one factual claim"
+   },
+   "miners_checked": 4,
+   "answers_checked": 43,
+   "pick": "livecert",
+   "leaderboard_rank1": "factwire-fact-check",
+   "url": "/api/pick/FACT_CHECK_GENERAL.json"
+  },
+  {
+   "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+   "params": {
+    "indicator": "e.g. unemployment rate",
+    "country": "country name",
+    "year": "year"
+   },
+   "miners_checked": 4,
+   "answers_checked": 23,
+   "pick": "txlens",
+   "leaderboard_rank1": "txlens",
+   "url": "/api/pick/MACRO_ECONOMIC_INDICATOR_GENERAL.json"
+  },
+  {
+   "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+   "params": {
+    "tx_hash": "0x\u2026 transaction hash",
+    "chain": "ethereum"
+   },
+   "miners_checked": 5,
+   "answers_checked": 25,
+   "pick": "praman-compliance-miner",
+   "leaderboard_rank1": "praman-compliance-miner",
+   "url": "/api/pick/ONCHAIN_TX_LOOKUP_GENERAL.json"
+  },
+  {
+   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+   "params": {
+    "name": "person or entity name"
+   },
+   "miners_checked": 5,
+   "answers_checked": 40,
+   "pick": "cachet-sanctions",
+   "leaderboard_rank1": "zk-sanctions",
+   "url": "/api/pick/SANCTIONS_SCREENING_MATCH_GENERAL.json"
+  },
+  {
+   "intent": "VULNERABILITY_TRIAGE_GENERAL",
+   "params": {
+    "cve_id": "CVE id, e.g. CVE-2024-3400"
+   },
+   "miners_checked": 4,
+   "answers_checked": 30,
+   "pick": "zk-cve-triage",
+   "leaderboard_rank1": "vuln-cisa-kev",
+   "url": "/api/pick/VULNERABILITY_TRIAGE_GENERAL.json"
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "params": {
+    "location": "city",
+    "date": "YYYY-MM-DD (past)"
+   },
+   "miners_checked": 5,
+   "answers_checked": 29,
+   "pick": "a1-preflight",
+   "leaderboard_rank1": "sentinel-risk-oracle",
+   "url": "/api/pick/WEATHER_FORECAST_VERIFY_GENERAL.json"
+  }
+ ]
+}
