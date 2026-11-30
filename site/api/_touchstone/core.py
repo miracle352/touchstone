@@ -35,6 +35,8 @@ WORST_CASE_ASK = 0.02
 UA = {"User-Agent": "touchstone-checked-miner/0.1"}
 
 _cache: dict = {}
+_bal = None  # (read_at, effective_balance, instance_spend_at_read)
+BAL_TTL = 120
 _spend: dict = {}  # utc day -> usd spent upstream by this instance
 _evidence = None
 _ofac = None
@@ -164,6 +166,9 @@ def _req(method, path, body=None, timeout=60):
             return e.code, json.loads(txt)
         except ValueError:
             return e.code, {"raw": txt[:500]}
+    except (TimeoutError, urllib.error.URLError, OSError, ValueError) as e:
+        # a slow or unreachable node is an upstream failure, not a crash: the caller moves on or refuses
+        return 599, {"error": f"{type(e).__name__}: {str(e)[:120]}"}
 
 
 def spend_check():
@@ -171,11 +176,16 @@ def spend_check():
     day = time.strftime("%Y-%m-%d", time.gmtime())
     if _spend.get(day, 0.0) + WORST_CASE_ASK > daily_cap() + 1e-9:
         return f"daily upstream spend cap ${daily_cap():.2f} reached"
-    status, bal = _req("GET", "/engine/escrow/balance", timeout=20)
-    try:
-        eff = float(bal.get("effectiveBalance"))
-    except (TypeError, ValueError, AttributeError):
-        return f"could not read escrow balance (http {status})"
+    global _bal
+    if _bal and time.time() - _bal[0] < BAL_TTL:
+        eff = _bal[1] - _spend.get(day, 0.0) + _bal[2]  # cached reading minus what this instance spent since
+    else:
+        status, bal = _req("GET", "/engine/escrow/balance", timeout=15)
+        try:
+            eff = float(bal.get("effectiveBalance"))
+        except (TypeError, ValueError, AttributeError):
+            return f"could not read escrow balance (http {status})"
+        _bal = (time.time(), eff, _spend.get(day, 0.0))
     if eff - WORST_CASE_ASK < escrow_floor():
         return f"escrow floor ${escrow_floor():.2f} reached (balance ${eff:.2f})"
     return None

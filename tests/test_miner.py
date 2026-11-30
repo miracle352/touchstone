@@ -43,6 +43,7 @@ def network(fake):
     core._req, core.nvd_scores = fake.req, fake.nvd_scores
     core._cache.clear()
     core._spend.clear()
+    core._bal = None
     try:
         yield fake
     finally:
@@ -175,6 +176,22 @@ def test_try_box_replays_recorded_and_never_spends_without_budget():
             os.environ.pop("TELEGRAPH_API_KEY", None)
         else:
             os.environ["TELEGRAPH_API_KEY"] = old
+
+
+def test_slow_node_is_an_upstream_failure_not_a_crash():
+    import urllib.request
+    real = urllib.request.urlopen
+    def boom(*a, **k):
+        raise TimeoutError("timed out")
+    urllib.request.urlopen = boom
+    os.environ.setdefault("TELEGRAPH_API_KEY", "x")
+    try:
+        status, body = core._req("POST", "/engine/ask/x", {"a": 1}, timeout=1)
+        assert status == 599 and "TimeoutError" in body["error"]
+        core._bal = None
+        assert "could not read escrow balance" in core.spend_check()
+    finally:
+        urllib.request.urlopen = real
 
 
 if __name__ == "__main__":

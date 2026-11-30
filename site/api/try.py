@@ -93,7 +93,11 @@ def run(kind, q, ip="?"):
         out.update(mode="source-only", reason=stop)
         return out
     day = time.strftime("%Y-%m-%d", time.gmtime())
-    res = core.answer(intent, {field: q})
+    try:
+        res = core.answer(intent, {field: q})
+    except Exception as e:  # the node or a source misbehaved: still show the official source, never a bare error
+        out.update(mode="source-only", reason=f"Telegraph didn't answer in time ({type(e).__name__}); try again in a minute")
+        return out
     blk = res.get("touchstone") or {}
     if not blk.get("cached"):
         _try_spend[day] = _try_spend.get(day, 0.0) + float(blk.get("upstream_cost_usd") or 0.0)

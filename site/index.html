@@ -421,7 +421,7 @@ size(); paint(); if (!still) requestAnimationFrame(tick);
     }
     out.innerHTML=h;}
   async function go(){const q=qi.value.trim(); if(!q)return;
-    out.innerHTML='<div class="empty">Checking… a fresh check buys an answer and verifies it, about 15 to 25 seconds.</div>';
+    out.innerHTML='<div class="empty">Checking… a fresh check buys an answer from another miner and verifies it. This takes 20 to 40 seconds.</div>';
     try{const r=await fetch('/api/try',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,q})});
       const d=await r.json(); if(!r.ok){out.innerHTML=`<div class="empty">${esc(d.error||'Something went wrong')}</div>`;return;} render(d);}
     catch(e){out.innerHTML='<div class="empty">Could not reach the checker. Try an example.</div>';}}
