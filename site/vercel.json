@@ -9,11 +9,23 @@
           "value": "(?<intent>[A-Z0-9_]+)"
         }
       ],
-      "destination": "/api/pick/:intent.json"
+      "destination": "/data/pick/:intent.json"
+    },
+    {
+      "source": "/api/pick/:intent.json",
+      "destination": "/data/pick/:intent.json"
+    },
+    {
+      "source": "/api/pick/:intent",
+      "destination": "/data/pick/:intent.json"
+    },
+    {
+      "source": "/api/index.json",
+      "destination": "/data/index.json"
     },
     {
       "source": "/api",
-      "destination": "/api/index.json"
+      "destination": "/data/index.json"
     }
   ],
   "headers": [
@@ -27,6 +39,23 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
         }
       ]
     }

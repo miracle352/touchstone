@@ -44,7 +44,9 @@ print(f"site/index.html: {len(out)} bytes")
 sys.path.insert(0, os.path.join(ROOT, "ask"))
 import touchstone_ask as _ts  # noqa: E402
 
-api = os.path.join(ROOT, "site", "api")
+# Static JSON lives in site/data (Vercel treats site/api as functions and does not serve plain files there);
+# vercel.json rewrites /api, /api/index.json, /api/pick?intent=X and /api/pick/X.json onto it.
+api = os.path.join(ROOT, "site", "data")
 os.makedirs(os.path.join(api, "pick"), exist_ok=True)
 built = data.get("built") or __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime())
 index = {"about": "Touchstone pick API. For each Intent: the miners Touchstone has checked against a public source, "
@@ -63,7 +65,7 @@ for it in _ts.intents():
     index["intents"].append({**it, "pick": (p.get("candidates") or [{}])[0].get("miner"),
                              "leaderboard_rank1": p.get("leaderboard_rank1"), "url": f"/api/pick/{it['intent']}.json"})
 json.dump(index, open(os.path.join(api, "index.json"), "w"), indent=1)
-print(f"site/api: {len(index['intents'])} intents")
+print(f"site/data: {len(index['intents'])} intents")
 
 # ---- Touchstone as a Provider: data the miner function bundles (site/api/_touchstone/) ----
 def build_miner_data():
