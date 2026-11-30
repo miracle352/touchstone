@@ -1,0 +1,164 @@
+"""Offline tests for Touchstone as a Telegraph Provider (site/api/_touchstone/core.py).
+No network, no key, no spending: the paid ask, the escrow balance and NVD are replaced with fakes.
+Run: python3 tests/test_miner.py  (or pytest)
+"""
+import contextlib
+import io
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "site", "api", "_touchstone"))
+import core  # noqa: E402
+
+os.environ["TELEGRAPH_API_KEY"] = "test-key-not-real"
+os.environ["TOUCHSTONE_MINER_KEY"] = "secret-for-tests"
+
+
+class Fake:
+    """Stands in for the network: escrow balance, upstream answers per miner, NVD scores."""
+    def __init__(self, answers, balance=2.50, nvd=None):
+        self.answers, self.balance, self.nvd, self.asked = answers, balance, nvd, []
+
+    def req(self, method, path, body=None, timeout=60):
+        if path == "/engine/escrow/balance":
+            return 200, {"effectiveBalance": str(self.balance)}
+        miner = path.rsplit("/", 1)[-1]
+        self.asked.append(miner)
+        a = self.answers.get(miner)
+        if a is None:
+            return 500, {"error": "down"}
+        return 200, {"result": {"result": a, "cost_usd": 0.01}, "receipt": {"receipt_hash": f"0x{miner}", "amount_uusdc": "10000"}}
+
+    def nvd_scores(self, cve):
+        if self.nvd == "down":
+            raise OSError("NVD unreachable")
+        return self.nvd
+
+
+@contextlib.contextmanager
+def network(fake):
+    real = core._req, core.nvd_scores
+    core._req, core.nvd_scores = fake.req, fake.nvd_scores
+    core._cache.clear()
+    core._spend.clear()
+    try:
+        yield fake
+    finally:
+        core._req, core.nvd_scores = real
+
+
+def test_listed_name_is_checked_and_returned():
+    with network(Fake({"cachet-sanctions": {"name": "Wagner Group", "matched": True, "matches": ["x"], "lists": ["OFAC SDN"]}})) as f:
+        out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
+    assert out["matched"] is True and out["touchstone"]["status"] == "checked"
+    assert out["touchstone"]["bought_from"] == "cachet-sanctions" and f.asked == ["cachet-sanctions"]
+    assert "22543" in out["touchstone"]["check_detail"]
+
+
+def test_wrong_answer_is_never_returned_next_miner_tried():
+    # first pick says "no match" for a listed name (wrong); the second gets it right
+    with network(Fake({"cachet-sanctions": {"matched": False}, "txlens": {"matched": True}})) as f:
+        out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})
+    assert f.asked == ["cachet-sanctions", "txlens"]
+    assert out["matched"] is True and out["touchstone"]["bought_from"] == "txlens"
+    assert out["touchstone"]["tried"][0]["result"] == "wrong"
+
+
+def test_unchecked_answer_comes_back_null_not_clean():
+    with network(Fake({"cachet-sanctions": {"matched": None}, "txlens": {"matched": False}, "a1-preflight": {"matched": False}})):
+        out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})  # listed: every "no match" is wrong
+    assert out["matched"] is None and out["touchstone"]["status"] == "unchecked"
+    assert "OFAC" in out["touchstone"]["reason"]
+
+
+def test_clean_name_released_only_when_source_agrees():
+    with network(Fake({"cachet-sanctions": {"matched": False, "lists": ["OFAC SDN"]}})):
+        out = core.answer(core.SANCTIONS, {"name": "Lagos Harbour Logistics Ltd"})
+    assert out["matched"] is False and out["touchstone"]["status"] == "checked"
+
+
+def test_cache_means_no_second_purchase():
+    with network(Fake({"cachet-sanctions": {"matched": True}})) as f:
+        core.answer(core.SANCTIONS, {"name": "Wagner Group"})
+        out = core.answer(core.SANCTIONS, {"name": "wagner group"})  # same name, different case
+    assert f.asked == ["cachet-sanctions"] and out["touchstone"]["cached"] is True
+
+
+def test_escrow_floor_stops_purchases():
+    with network(Fake({"cachet-sanctions": {"matched": True}}, balance=1.26)) as f:
+        out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
+    assert f.asked == [] and out["touchstone"]["status"] == "unchecked" and "floor" in out["touchstone"]["reason"]
+
+
+def test_daily_cap_stops_purchases():
+    with network(Fake({"cachet-sanctions": {"matched": True}})) as f:
+        core._spend[__import__("time").strftime("%Y-%m-%d", __import__("time").gmtime())] = core.daily_cap()
+        out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
+    assert f.asked == [] and "daily" in out["touchstone"]["reason"]
+
+
+def test_never_routes_to_itself():
+    ev = core.evidence()
+    ev["miners"].append({"intent_id": core.SANCTIONS, "miner": core.OWN_SLUG, "correct": 99, "answers": 99,
+                         "accuracy_pct": 100.0, "leaderboard_rank": 1})
+    try:
+        assert core.OWN_SLUG not in [c["miner"] for c in core.candidates(core.SANCTIONS)]
+    finally:
+        ev["miners"].pop()
+
+
+def test_cve_checked_against_nvd():
+    with network(Fake({"zk-cve-triage": {"cvss_base_score": 10}}, nvd=[10.0])):
+        out = core.answer(core.VULN, {"cve_id": "CVE-2024-3400"})
+    assert out["cvss_base_score"] == 10 and out["touchstone"]["status"] == "checked"
+
+
+def test_cve_nvd_down_means_unchecked_and_no_more_buying():
+    with network(Fake({"zk-cve-triage": {"cvss_base_score": 10}, "vuln-circl-cve": {"cvss_base_score": 10}}, nvd="down")) as f:
+        out = core.answer(core.VULN, {"cve_id": "CVE-2024-3400"})
+    assert out["cvss_base_score"] is None and out["touchstone"]["status"] == "unchecked"
+    assert f.asked == ["zk-cve-triage"]  # stops after the first: the source is down, a second buy can't be checked
+
+
+class FakeHandler:
+    def __init__(self, headers, body):
+        self.headers, self.rfile, self.wfile, self.code = headers, io.BytesIO(body), io.BytesIO(), None
+
+    def send_response(self, code):
+        self.code = code
+
+    def send_header(self, *a):
+        pass
+
+    def end_headers(self):
+        pass
+
+
+def test_http_auth_and_validation():
+    body = json.dumps({"name": "Wagner Group"}).encode()
+    h = FakeHandler({"Content-Length": str(len(body))}, body)
+    core.handle(h, core.SANCTIONS, ["name"])
+    assert h.code == 401
+    bad = json.dumps({"cve_id": "not-a-cve"}).encode()
+    h = FakeHandler({"Content-Length": str(len(bad)), "X-Touchstone-Key": "secret-for-tests"}, bad)
+    core.handle(h, core.VULN, ["cve_id"])
+    assert h.code == 400
+    with network(Fake({"cachet-sanctions": {"matched": True}})):
+        h = FakeHandler({"Content-Length": str(len(body)), "X-Touchstone-Key": "secret-for-tests"}, body)
+        core.handle(h, core.SANCTIONS, ["name"])
+    assert h.code == 200 and json.loads(h.wfile.getvalue())["touchstone"]["status"] == "checked"
+
+
+if __name__ == "__main__":
+    failed = 0
+    for name, fn in [(k, v) for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]:
+        try:
+            fn()
+            print(f"ok    {name}")
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            print(f"FAIL  {name}: {type(e).__name__}: {e}")
+    print(f"\n{'all passed' if not failed else f'{failed} failed'}")
+    sys.exit(1 if failed else 0)

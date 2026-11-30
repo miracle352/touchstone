@@ -64,3 +64,27 @@ for it in _ts.intents():
                              "leaderboard_rank1": p.get("leaderboard_rank1"), "url": f"/api/pick/{it['intent']}.json"})
 json.dump(index, open(os.path.join(api, "index.json"), "w"), indent=1)
 print(f"site/api: {len(index['intents'])} intents")
+
+# ---- Touchstone as a Provider: data the miner function bundles (site/api/_touchstone/) ----
+def build_miner_data():
+    import csv
+    d = os.path.join(ROOT, "site", "api", "_touchstone")
+    os.makedirs(d, exist_ok=True)
+    miners = json.load(open(os.path.join(ROOT, "results", "board", "miners.json")))["rows"]
+    keep = ("SANCTIONS_SCREENING_MATCH_GENERAL", "VULNERABILITY_TRIAGE_GENERAL")
+    ev = {"source": "results/board/miners.json (Touchstone benchmark: paid answers checked against public sources)",
+          "miners": [{k: m[k] for k in ("intent_id", "miner", "correct", "answers", "accuracy_pct", "leaderboard_rank")}
+                     for m in miners if m["intent_id"] in keep]}
+    json.dump(ev, open(os.path.join(d, "evidence.json"), "w"), indent=1)
+    t = os.path.join(ROOT, "results", "truth")
+    names = []
+    for fn, col in (("ofac_sdn.csv", 1), ("ofac_cons.csv", 1), ("ofac_alt.csv", 3)):
+        for row in csv.reader(open(os.path.join(t, fn), encoding="latin-1")):
+            if len(row) > col and row[col].strip() and row[col].strip() != "-0-":
+                names.append([row[0], row[col].strip()])
+    json.dump({"snapshot": "2026-11-29", "source": "OFAC SDN.CSV, CONS_PRIM.CSV, ALT.CSV (sanctionslistservice.ofac.treas.gov)",
+               "names": names}, open(os.path.join(d, "ofac_index.json"), "w"), separators=(",", ":"))
+    print(f"miner data: {len(ev['miners'])} evidence rows, {len(names)} OFAC names")
+
+
+build_miner_data()

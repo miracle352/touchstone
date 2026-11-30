@@ -55,6 +55,7 @@ published after they respond. Judges can get the full baseline comparison on req
 | Reality benchmark | Buys answers through Telegraph's ask API (capped, every ask logged with its receipt), labels each against a public source, and reports per Intent whether rank 1 holds | `bench/` |
 | Touchstone Ask | A command and an MCP server that buys an answer from the miner with the best *checked* accuracy for the Intent, not just rank 1, and can verify it against the source | `ask/` |
 | Touchstone Guard | An agent that buys through Ask, checks the answer, then acts: releases or holds a payment, or allows or blocks a dependency update. Hash-chained memos with receipts; also an MCP tool and a GitHub Action | `ask/guard.py`, `action.yml` |
+| Touchstone Checked (miner) | A Telegraph miner for sanctions screening and CVE scores. It buys the answer from the best-checked other miner, checks it against OFAC or NVD, and returns it only if it passes. Disclosed as an aggregator; never routes to itself | `site/api/miner/`, `site/miner.yaml` |
 | Testbench + material | Runs any Evaluator adapter over the 238 labelled real answers and reports whether it prefers the right one; exports right-vs-not-right pairs as evaluation material | `bench/testbench.py` |
 
 ## Try it in 5 minutes
@@ -180,6 +181,25 @@ As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman
     from: pip-audit.json      # or: cves: "CVE-2024-3400 CVE-2021-44228"
     threshold: "7.0"
 ```
+
+### Touchstone Checked: the same check, sold as a miner
+
+Touchstone Checked is a Telegraph miner (slug `touchstone-checked`, config in [`site/miner.yaml`](site/miner.yaml)) for two Intents: `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERAL`. It has no data of its own and says so in its description. For each request it:
+
+1. picks the other miner with the best checked accuracy for that Intent (same ranking as `/api/pick`, never itself),
+2. buys that miner's answer through the ask API,
+3. checks it: the name against the OFAC SDN + Consolidated lists, or the score against NVD's CVSS v3,
+4. returns it only if the check passes, with a `touchstone` block (`bought_from`, `checked_against`, `check_label`, `upstream_receipt`, `cached`). If the first miner is wrong it tries the next one (at most 3). If nothing passes, or the source is down, the fields come back null with a reason, and `errors.status_path` marks the call as failed so the buyer isn't charged.
+
+Spending is bounded in code: answers are cached for 6 hours, there is a daily cap on upstream buys ($0.50 by default), and it refuses to buy when the escrow would fall under a floor. Its minimum price is $0.02, so one paid call covers one upstream buy. The code is `site/api/_touchstone/core.py`; the 11 offline tests are in `tests/test_miner.py`.
+
+Local tests with real upstream buys (30 Nov):
+
+| Request | Bought from | Check | Returned |
+|---|---|---|---|
+| `{"name":"Rosneft"}` | cachet-sanctions | OFAC entry 17022 (ROSNEFT) | matched: true |
+| `{"cve_id":"cve-2023-4966"}` | zk-cve-triage | NVD CVSS v3 7.5 / 9.4 | 7.5 |
+| no `X-Touchstone-Key` header | none | none | 401 |
 
 ### Run the testbench on your own adapter
 

@@ -1,12 +1,40 @@
 {
   "rewrites": [
-    { "source": "/api/pick", "has": [{ "type": "query", "key": "intent", "value": "(?<intent>[A-Z0-9_]+)" }], "destination": "/api/pick/:intent.json" },
-    { "source": "/api", "destination": "/api/index.json" }
+    {
+      "source": "/api/pick",
+      "has": [
+        {
+          "type": "query",
+          "key": "intent",
+          "value": "(?<intent>[A-Z0-9_]+)"
+        }
+      ],
+      "destination": "/api/pick/:intent.json"
+    },
+    {
+      "source": "/api",
+      "destination": "/api/index.json"
+    }
   ],
   "headers": [
-    { "source": "/api/(.*)", "headers": [
-      { "key": "Access-Control-Allow-Origin", "value": "*" },
-      { "key": "Cache-Control", "value": "public, max-age=300" }
-    ] }
-  ]
+    {
+      "source": "/api/((?!miner/).*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/miner/*.py": {
+      "maxDuration": 120,
+      "includeFiles": "api/_touchstone/**"
+    }
+  }
 }

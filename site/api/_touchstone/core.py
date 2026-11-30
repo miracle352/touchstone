@@ -1,0 +1,303 @@
+"""Touchstone as a Telegraph Provider: a "checked answer" miner.
+
+Disclosure: this miner is an aggregator run by the Touchstone team. It does not have its own data. For each
+request it buys an answer from another Telegraph miner (the one with the best checked accuracy on that Intent in
+Touchstone's benchmark, never itself), checks that answer against a public source, and returns it only if the
+check passes. Anything it cannot check comes back marked unchecked, with null fields and the reason, never as a
+guessed clean answer. The YAML points errors.status_path at touchstone.status, so an unchecked answer counts as a
+failed call and the buyer is not charged.
+
+Intents: SANCTIONS_SCREENING_MATCH_GENERAL (checked against the OFAC SDN, alias and consolidated lists, snapshot
+in ofac_index.json) and VULNERABILITY_TRIAGE_GENERAL (checked live against the NVD CVE API).
+
+Spend controls: answers are cached for 6 hours (same params -> no new purchase); a daily cap on upstream spend;
+and a hard floor: no purchase if the account's escrow balance would drop below TOUCHSTONE_MIN_ESCROW_USD.
+The cache and the daily counter live in the function instance's memory (best effort across cold starts); the
+escrow floor is checked against the network on every purchase, so it holds regardless.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OWN_SLUG = "touchstone-checked"
+SANCTIONS = "SANCTIONS_SCREENING_MATCH_GENERAL"
+VULN = "VULNERABILITY_TRIAGE_GENERAL"
+BACKEND = os.environ.get("TELEGRAPH_BASE", "https://backend.telegraphprotocol.com")
+CACHE_TTL = 6 * 3600
+WORST_CASE_ASK = 0.02
+UA = {"User-Agent": "touchstone-checked-miner/0.1"}
+
+_cache: dict = {}
+_spend: dict = {}  # utc day -> usd spent upstream by this instance
+_evidence = None
+_ofac = None
+
+
+def cfg(name, default):
+    return os.environ.get(name, default)
+
+
+def daily_cap():
+    return float(cfg("TOUCHSTONE_DAILY_CAP_USD", "0.50"))
+
+
+def escrow_floor():
+    return float(cfg("TOUCHSTONE_MIN_ESCROW_USD", "1.25"))
+
+
+# ------------------------------------------------------------------ evidence + pick
+def evidence():
+    global _evidence
+    if _evidence is None:
+        _evidence = json.load(open(os.path.join(HERE, "evidence.json")))
+    return _evidence
+
+
+def wilson_low(k, n, z=1.96):
+    if n == 0:
+        return 0.0
+    p = k / n
+    d = 1 + z * z / n
+    return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d
+
+
+def candidates(intent):
+    """Miners ranked by the Wilson lower bound of checked accuracy. Never includes this miner."""
+    rows = [r for r in evidence()["miners"] if r["intent_id"] == intent and r["miner"] != OWN_SLUG]
+    rows.sort(key=lambda r: (-wilson_low(r["correct"], r["answers"]), -r["answers"], r["leaderboard_rank"] or 999))
+    return [{"miner": r["miner"], "checked": f"{r['correct']}/{r['answers']}",
+             "wilson_low": round(wilson_low(r["correct"], r["answers"]), 3)} for r in rows if r["correct"] > 0]
+
+
+# ------------------------------------------------------------------ truth sources
+_STOP = {"ltd", "llc", "inc", "the", "co", "company"}
+
+
+def _norm(s):
+    return re.findall(r"[a-z0-9]+", s.lower())
+
+
+def ofac():
+    global _ofac
+    if _ofac is None:
+        idx = json.load(open(os.path.join(HERE, "ofac_index.json")))
+        _ofac = {"snapshot": idx["snapshot"], "rows": [(i, n, set(_norm(n))) for i, n in idx["names"]]}
+    return _ofac
+
+
+def ofac_listed(name):
+    """Same rule as Touchstone's benchmark: every word of the name (minus Ltd/Inc/...) appears in one listed name."""
+    q = set(_norm(name)) - _STOP
+    raw = [(len(t), i, n) for i, n, t in ofac()["rows"] if q and q <= t]
+    per = {}
+    for _, i, _n in raw:
+        per[i] = per.get(i, 0) + 1
+    hits = [(i, n) for _, i, n in sorted(raw, key=lambda h: (h[0], -per[h[1]], h[1]))]
+    return bool(hits), hits[:3]
+
+
+def nvd_scores(cve_id):
+    url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+                d = json.loads(r.read())
+            vulns = d.get("vulnerabilities") or []
+            if not vulns:
+                return None
+            m = vulns[0]["cve"].get("metrics", {})
+            return sorted({x["cvssData"]["baseScore"] for k in m if k.startswith("cvssMetricV3") for x in m[k]})
+        except (OSError, ValueError, KeyError):
+            time.sleep(2 * (attempt + 1))
+    raise OSError("NVD unreachable")
+
+
+def check(intent, params, ans):
+    """-> (label, why). label is correct / wrong / empty / unchecked."""
+    if not isinstance(ans, dict):
+        return "empty", "no answer"
+    if intent == SANCTIONS:
+        if ans.get("matched") is None:
+            return "empty", "upstream gave no match verdict"
+        listed, hits = ofac_listed(params["name"])
+        ok = bool(ans["matched"]) == listed
+        return ("correct" if ok else "wrong"), (
+            f"answer matched={ans['matched']}; OFAC lists (snapshot {ofac()['snapshot']}): "
+            f"{'listed as ' + hits[0][1] + ' (entry ' + hits[0][0] + ')' if listed else 'no entry'}")
+    if intent == VULN:
+        if ans.get("cvss_base_score") is None:
+            return "empty", "upstream gave no CVSS base score"
+        try:
+            v = float(ans["cvss_base_score"])
+        except (TypeError, ValueError):
+            return "empty", f"unparseable score {ans['cvss_base_score']!r}"
+        try:
+            truth = nvd_scores(params["cve_id"])
+        except OSError as e:
+            return "unchecked", f"NVD unavailable ({e})"
+        if not truth:
+            return "unchecked", "NVD has no CVSS v3 score for this CVE"
+        ok = any(abs(v - t) < 0.05 for t in truth)
+        return ("correct" if ok else "wrong"), f"answer {v}; NVD CVSS v3 {truth}"
+    return "unchecked", "intent not served"
+
+
+# ------------------------------------------------------------------ paying upstream
+def _req(method, path, body=None, timeout=60):
+    key = os.environ["TELEGRAPH_API_KEY"]
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(BACKEND + path, data=data, method=method, headers={
+        **UA, "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read() or b"null")
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode(errors="replace")
+        try:
+            return e.code, json.loads(txt)
+        except ValueError:
+            return e.code, {"raw": txt[:500]}
+
+
+def spend_check():
+    """None if a purchase is allowed, else the reason it is not."""
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    if _spend.get(day, 0.0) + WORST_CASE_ASK > daily_cap() + 1e-9:
+        return f"daily upstream spend cap ${daily_cap():.2f} reached"
+    status, bal = _req("GET", "/engine/escrow/balance", timeout=20)
+    try:
+        eff = float(bal.get("effectiveBalance"))
+    except (TypeError, ValueError, AttributeError):
+        return f"could not read escrow balance (http {status})"
+    if eff - WORST_CASE_ASK < escrow_floor():
+        return f"escrow floor ${escrow_floor():.2f} reached (balance ${eff:.2f})"
+    return None
+
+
+def _cost(resp):
+    try:
+        return int(resp["receipt"]["amount_uusdc"]) / 1e6
+    except (KeyError, TypeError, ValueError):
+        try:
+            return float(resp["result"]["cost_usd"])
+        except (KeyError, TypeError, ValueError):
+            return WORST_CASE_ASK
+
+
+def answer(intent, params, max_tries=3):
+    """The miner's whole job: cached? -> pick -> buy -> check -> return only a checked answer."""
+    ckey = f"{intent}|{json.dumps(params, sort_keys=True).lower()}"
+    hit = _cache.get(ckey)
+    if hit and time.time() - hit["at"] < CACHE_TTL:
+        out = json.loads(json.dumps(hit["out"]))
+        out["touchstone"]["cached"] = True
+        out["touchstone"]["cached_age_s"] = int(time.time() - hit["at"])
+        return out
+
+    tried, last_reason = [], "no candidate miner"
+    for c in candidates(intent)[:max_tries]:
+        stop = spend_check()
+        if stop:
+            last_reason = stop
+            break
+        t0 = time.time()
+        status, resp = _req("POST", f"/engine/ask/{c['miner']}", {"intent": intent, "params": params}, timeout=60)
+        resp = resp if isinstance(resp, dict) else {}
+        if status >= 400:
+            tried.append({"miner": c["miner"], "result": f"http {status}, not billed"})
+            last_reason = f"upstream {c['miner']} failed (http {status})"
+            continue
+        day = time.strftime("%Y-%m-%d", time.gmtime())
+        _spend[day] = _spend.get(day, 0.0) + _cost(resp)
+        res = resp.get("result") if isinstance(resp.get("result"), dict) else {}
+        ans = res.get("result")
+        label, why = check(intent, params, ans)
+        tried.append({"miner": c["miner"], "result": label, "latency_s": round(time.time() - t0, 1)})
+        if label == "correct":
+            out = shape(intent, params, ans, status="checked", block={
+                "bought_from": c["miner"], "picked_because": f"best checked accuracy in Touchstone's benchmark: {c['checked']}",
+                "checked_against": "OFAC SDN, alias and consolidated lists" if intent == SANCTIONS else "NVD CVE API (CVSS v3)",
+                "check_label": label, "check_detail": why, "upstream_receipt": (resp.get("receipt") or {}).get("receipt_hash"),
+                "upstream_cost_usd": _cost(resp), "tried": tried, "cached": False})
+            _cache[ckey] = {"at": time.time(), "out": out}
+            return out
+        last_reason = f"{c['miner']}: {label} ({why})"
+        if label == "unchecked":
+            break  # the source is down; another purchase would not get checked either
+    return shape(intent, params, None, status="unchecked", block={
+        "reason": last_reason, "tried": tried, "cached": False,
+        "note": "No answer is returned unless it matched the public source."})
+
+
+def shape(intent, params, ans, status, block):
+    """The Intent's response format, plus the touchstone block."""
+    block = {"status": status, "miner": OWN_SLUG, "disclosure": DISCLOSURE, **block}
+    if intent == SANCTIONS:
+        a = ans or {}
+        return {"name": params.get("name"), "matched": a.get("matched") if ans else None,
+                "matches": a.get("matches") if ans else None, "lists": a.get("lists") if ans else None,
+                "match_score": a.get("match_score") if ans else None, "touchstone": block}
+    return {"cvss_base_score": (ans or {}).get("cvss_base_score") if ans else None, "touchstone": block}
+
+
+DISCLOSURE = ("Aggregator run by the Touchstone team: buys this answer from another Telegraph miner, checks it against "
+              "a public source, and returns it only if the check passes. https://touchstone-main.vercel.app")
+
+
+# ------------------------------------------------------------------ HTTP glue (shared by the route files)
+def authorized(headers):
+    want = os.environ.get("TOUCHSTONE_MINER_KEY")
+    got = (headers.get("X-Touchstone-Key") or "").strip()
+    if got.lower().startswith("bearer "):
+        got = got[7:].strip()
+    return bool(want) and got == want
+
+
+def handle(handler, intent, required):
+    """Run one POST request on a BaseHTTPRequestHandler."""
+    def send(code, obj):
+        body = json.dumps(obj).encode()
+        handler.send_response(code)
+        handler.send_header("Content-Type", "application/json")
+        handler.send_header("Cache-Control", "no-store")
+        handler.send_header("Content-Length", str(len(body)))
+        handler.end_headers()
+        handler.wfile.write(body)
+
+    if not authorized(handler.headers):
+        return send(401, {"error": "missing or wrong X-Touchstone-Key", "touchstone": {"status": "unauthorized"}})
+    try:
+        n = int(handler.headers.get("Content-Length") or 0)
+        params = json.loads(handler.rfile.read(n) or b"{}")
+    except ValueError:
+        return send(400, {"error": "body must be JSON", "touchstone": {"status": "bad_request"}})
+    if isinstance(params.get("params"), dict):  # also accept {"params": {...}}
+        params = params["params"]
+    missing = [k for k in required if not str(params.get(k) or "").strip()]
+    if missing:
+        return send(400, {"error": f"missing {', '.join(missing)}", "touchstone": {"status": "bad_request"}})
+    params = {k: str(params[k]).strip() for k in required}
+    if intent == VULN:
+        params["cve_id"] = params["cve_id"].upper()
+        if not re.fullmatch(r"CVE-\d{4}-\d{4,7}", params["cve_id"]):
+            return send(400, {"error": "cve_id must look like CVE-2024-3400", "touchstone": {"status": "bad_request"}})
+    if len(params.get("name", "")) > 200:
+        return send(400, {"error": "name too long (max 200 characters)", "touchstone": {"status": "bad_request"}})
+    return send(200, answer(intent, params))
+
+
+def describe(handler, intent, example):
+    body = json.dumps({"miner": OWN_SLUG, "intent": intent, "method": "POST", "example_body": example,
+                       "auth": "X-Touchstone-Key header (installed on Telegraph nodes)", "disclosure": DISCLOSURE}).encode()
+    handler.send_response(200)
+    handler.send_header("Content-Type", "application/json")
+    handler.send_header("Cache-Control", "no-store")
+    handler.end_headers()
+    handler.wfile.write(body)

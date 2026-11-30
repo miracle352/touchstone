@@ -1,0 +1,109 @@
+version: "1"
+kind: miner
+id: 7319053
+slug: touchstone-checked
+protocol: generic
+name: Touchstone Checked
+description: >
+  Aggregator run by the Touchstone team (https://touchstone-main.vercel.app). It does not have its
+  own data. For each request it buys the answer from another Telegraph miner, picked by Touchstone's
+  public accuracy benchmark, checks that answer against a public source (OFAC sanctions lists for
+  names, the NVD CVE API for CVSS scores) and returns it only if the check passes. If no bought
+  answer passes, it returns null fields with a reason and the call counts as failed. Every answer
+  carries a touchstone block naming the upstream miner, the upstream receipt and the check. It never
+  routes to itself. Same team as Touchstone.
+base_url: https://touchstone-main.vercel.app
+
+auth:
+  type: header
+  header_name: X-Touchstone-Key
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 60
+
+endpoints:
+  - path: /sanctions
+    external_path: /api/miner/sanctions
+    method: POST
+    description: >
+      Is this person or organisation on a sanctions list? Buys a sanctions-screening answer from
+      another miner and checks it against the OFAC SDN and Consolidated lists before returning it.
+      A "matched: true" answer is returned only when the name is on the OFAC lists; a "matched:
+      false" answer only when it is not. Send one name in 'name'. Names only, no wallet addresses,
+      dates of birth or countries.
+    intents: [SANCTIONS_SCREENING_MATCH_GENERAL]
+    params:
+      body:
+        required:
+          - name: name
+            type: string
+            intents: ["*"]
+            description: "The one person or organisation name to screen. At most 200 characters."
+  - path: /cve
+    external_path: /api/miner/cve
+    method: POST
+    description: >
+      What is the CVSS v3 base score of this CVE? Buys the score from another miner and checks it
+      against the NVD CVE API before returning it. Send one CVE id in 'cve_id', for example
+      CVE-2021-44228.
+    intents: [VULNERABILITY_TRIAGE_GENERAL]
+    params:
+      body:
+        required:
+          - name: cve_id
+            type: string
+            intents: ["*"]
+            description: "One CVE identifier, CVE-YYYY-NNNN."
+
+intent_mapping:
+  SANCTIONS_SCREENING_MATCH_GENERAL:
+    endpoint: /sanctions
+    input:
+      name:
+        from: name
+        how: Copy the person or organisation name verbatim.
+    output:
+      name:
+        path: name
+      matched:
+        path: matched
+      matches:
+        path: matches
+      lists:
+        path: lists
+      match_score:
+        path: match_score
+        unit: fraction (0-1)
+  VULNERABILITY_TRIAGE_GENERAL:
+    endpoint: /cve
+    input:
+      cve_id:
+        from: cve_id
+        how: Copy the CVE identifier verbatim.
+    output:
+      cvss_base_score:
+        path: cvss_base_score
+        unit: CVSS score (0-10)
+
+errors:
+  status_path: touchstone.status
+  success_values: ["checked"]
+  message_path: touchstone.reason
+
+semantics:
+  signal_mapping:
+    label_field: matched
+    reason_field: touchstone.check_detail
+  supported_intents:
+    - SANCTIONS_SCREENING_MATCH_GENERAL
+    - VULNERABILITY_TRIAGE_GENERAL
+
+limitations:
+  - code: MAX_PARAM_LENGTH
+    message: name must be at most 200 characters
+    param: name
+    property: length
+    value_num: 200
+    operator: lte
