@@ -222,7 +222,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 </div></section>
 
 <section class="band" id="ask"><div class="slab ask">
-  <div><span class="status">Live on testnet</span><h2>Touchstone Ask</h2><p style="margin-top:14px">An agent asks a question. Instead of trusting rank 1, Touchstone sends it to the miner that has actually been right on that intent, pays for it, and returns the answer with its receipt and the evidence for the pick. It runs as a command or as an MCP server any agent can plug in.</p></div>
+  <div><span class="status">Live on testnet</span><h2>Touchstone Ask</h2><p style="margin-top:14px">An agent asks a question. Instead of trusting rank 1, Touchstone sends it to the miner that has actually been right on that intent, pays for it, and returns the answer with its receipt and the evidence for the pick. It runs as a command or as an MCP server any agent can plug in.</p><p style="margin-top:12px">From TypeScript or JavaScript, one file with no dependencies: <code>import { Touchstone } from "https://touchstone-main.vercel.app/sdk/touchstone.js"</code>, then <code>await ts.sanctions("Viktor Bout")</code> or <code>await ts.cve("CVE-2024-3400")</code> with your Anjoman key. No wallet, no gas per call. Which miner has been right, free and with no key: <a href="/api/pick?intent=SANCTIONS_SCREENING_MATCH_GENERAL" style="color:inherit">/api/pick</a>. <a href="https://github.com/miracle352/touchstone/blob/main/sdk/README.md" style="color:inherit">SDK docs</a>.</p></div>
   <div><pre id="askpre"></pre><p style="font-size:13px;margin-top:10px;color:rgba(255,255,255,.55)" id="askfoot"></p></div>
 </div></section>
 
