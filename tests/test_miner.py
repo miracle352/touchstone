@@ -205,3 +205,13 @@ if __name__ == "__main__":
             print(f"FAIL  {name}: {type(e).__name__}: {e}")
     print(f"\n{'all passed' if not failed else f'{failed} failed'}")
     sys.exit(1 if failed else 0)
+
+
+def test_deadline_stops_buying_before_the_node_gives_up(monkeypatch):
+    # with too little time left there is no purchase at all; the answer comes back null, fast
+    monkeypatch.setenv("TOUCHSTONE_DEADLINE_S", "5")
+    with network(Fake({"cachet-sanctions": {"matched": True}})) as f:
+        out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})
+    assert f.asked == []
+    assert out["matched"] is None and "out of time" in out["touchstone"]["reason"]
+    assert core._deadline is None

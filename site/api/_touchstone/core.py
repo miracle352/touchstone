@@ -105,19 +105,40 @@ def ofac_listed(name):
     return bool(hits), hits[:3]
 
 
+# Telegraph's node waits a limited time for a miner. Every request gets one overall deadline
+# (TOUCHSTONE_DEADLINE_S, default 25 s) and each network call only gets what is left of it.
+_deadline = None
+_nvd_cache = {}
+
+
+def time_left(default=60.0):
+    return default if _deadline is None else _deadline - time.time()
+
+
 def nvd_scores(cve_id):
+    key = cve_id.upper()
+    hit = _nvd_cache.get(key)
+    if hit and time.time() - hit[0] < CACHE_TTL:
+        return hit[1]
     url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
     for attempt in range(3):
+        left = time_left()
+        if left < 2:
+            break
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=min(20, left)) as r:
                 d = json.loads(r.read())
             vulns = d.get("vulnerabilities") or []
             if not vulns:
-                return None
-            m = vulns[0]["cve"].get("metrics", {})
-            return sorted({x["cvssData"]["baseScore"] for k in m if k.startswith("cvssMetricV3") for x in m[k]})
+                out = None
+            else:
+                m = vulns[0]["cve"].get("metrics", {})
+                out = sorted({x["cvssData"]["baseScore"] for k in m if k.startswith("cvssMetricV3") for x in m[k]})
+            _nvd_cache[key] = (time.time(), out)
+            return out
         except (OSError, ValueError, KeyError):
-            time.sleep(2 * (attempt + 1))
+            if time_left() > 2 * (attempt + 1) + 2:
+                time.sleep(2 * (attempt + 1))
     raise OSError("NVD unreachable")
 
 
@@ -211,14 +232,27 @@ def answer(intent, params, max_tries=3):
         out["touchstone"]["cached_age_s"] = int(time.time() - hit["at"])
         return out
 
+    global _deadline
+    _deadline = time.time() + float(os.environ.get("TOUCHSTONE_DEADLINE_S", "25"))
+    try:
+        return _answer_fresh(intent, params, ckey, max_tries)
+    finally:
+        _deadline = None
+
+
+def _answer_fresh(intent, params, ckey, max_tries):
     tried, last_reason = [], "no candidate miner"
     for c in candidates(intent)[:max_tries]:
+        if time_left() < 8:
+            last_reason = f"out of time after {len(tried)} upstream tries"
+            break
         stop = spend_check()
         if stop:
             last_reason = stop
             break
         t0 = time.time()
-        status, resp = _req("POST", f"/engine/ask/{c['miner']}", {"intent": intent, "params": params}, timeout=60)
+        status, resp = _req("POST", f"/engine/ask/{c['miner']}", {"intent": intent, "params": params},
+                            timeout=max(3.0, min(20.0, time_left() - 4)))
         resp = resp if isinstance(resp, dict) else {}
         if status >= 400:
             tried.append({"miner": c["miner"], "result": f"http {status}, not billed"})
