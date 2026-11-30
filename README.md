@@ -13,7 +13,7 @@ Any Telegraph app can buy from it like any other miner.
 
 - **Try it in the browser:** https://touchstone-main.vercel.app/#try (what rank 1 said, what Touchstone Checked
   returns, and what the official source says, with receipts)
-- **For agents:** Touchstone Ask (CLI + MCP), Touchstone Guard (payout and CVE gates that act on the checked
+- **For agents and apps:** a TypeScript client, Touchstone Ask (CLI + MCP), Touchstone Guard (payout and CVE gates that act on the checked
   answer), a GitHub Action, and a free `/api/pick` endpoint that says which miner has been right per Intent
 - **Why it exists:** the benchmark below, every answer, label and receipt in this repo
 
@@ -88,7 +88,7 @@ than one checked miner per Intent so a pick never rests on a single source.
 ## Who has used it
 
 Honest status on 30 Nov: **no one outside the project has made a paid call yet.** Every paid request so far,
-including the one request the miner has served, came from our own escrow. Invitations are open on
+including the two requests the miner has served (self-tests), came from our own escrow. Invitations are open on
 [#198](https://github.com/telegraphprotocol/bounties/issues/198) and
 [#189](https://github.com/telegraphprotocol/bounties/issues/189).
 
@@ -118,6 +118,19 @@ curl -s https://touchstone-main.vercel.app/api          # every Intent covered
 
 Static, free, no key, CORS open, so an agent or a browser app can call it directly. The full walkthrough
 (check → buy → act → CI) is in [docs/TUTORIAL.md](docs/TUTORIAL.md).
+
+From TypeScript or JavaScript, one file with no dependencies ([sdk/README.md](sdk/README.md)):
+
+```ts
+import { Touchstone } from "https://touchstone-main.vercel.app/sdk/touchstone.js";
+
+const ts = new Touchstone({ apiKey: process.env.TELEGRAPH_API_KEY, maxSpendUsd: 0.10 });
+await ts.pick("SANCTIONS_SCREENING_MATCH_GENERAL");   // free, no key
+const s = await ts.sanctions("Viktor Bout");          // $0.02, checked against the OFAC lists
+s.answer.matched;                                      // true, OFAC SDN entry 8279
+```
+
+It needs an Anjoman API key and test USDC in escrow, and nothing else: no wallet to sign with and no gas per call.
 
 To run it yourself you need Python 3.10+ and two packages (`pip install -r requirements.txt`). The first three steps are free and
 need no account.

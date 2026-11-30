@@ -33,6 +33,6 @@
    "leaderboard_rank": 2
   }
  ],
- "built_utc": "2026-11-30T19:26:40Z",
+ "built_utc": "2026-11-30T19:28:18Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent FACT_CHECK_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

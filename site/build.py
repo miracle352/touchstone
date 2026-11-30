@@ -142,3 +142,10 @@ _ex = {"built_utc": built, "note": "Recorded paid answers from results/asks.json
        "items": items}
 json.dump(_ex, open(os.path.join(ROOT, "site", "api", "_touchstone", "examples.json"), "w"), indent=1)
 print(f"try-it examples: {len(items)}")
+
+# The TypeScript client, served from the site so it can be imported by URL (Deno, browsers, bundlers)
+import shutil as _sh
+os.makedirs(os.path.join(ROOT, "site", "sdk"), exist_ok=True)
+for _f in ("touchstone.js", "touchstone.d.ts", "touchstone.ts"):
+    _sh.copyfile(os.path.join(ROOT, "sdk", _f), os.path.join(ROOT, "site", "sdk", _f))
+print("sdk: copied to site/sdk")
