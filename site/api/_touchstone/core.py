@@ -423,11 +423,14 @@ DISCLOSURE = ("Aggregator run by the Touchstone team: buys this answer from anot
 
 # ------------------------------------------------------------------ HTTP glue (shared by the route files)
 def authorized(headers):
-    want = (os.environ.get("TOUCHSTONE_MINER_KEY") or "").strip()
+    """The network's key. TOUCHSTONE_MINER_KEY_2 is an optional second key, so a newly registered miner (e.g. the
+    validator one) can get its own key without changing the one an existing registration already uses."""
+    import hmac
+    wants = [(os.environ.get(k) or "").strip() for k in ("TOUCHSTONE_MINER_KEY", "TOUCHSTONE_MINER_KEY_2")]
     got = (headers.get("X-Touchstone-Key") or "").strip()
     if got.lower().startswith("bearer "):
         got = got[7:].strip()
-    return bool(want) and got == want
+    return bool(got) and any(w and hmac.compare_digest(got, w) for w in wants)
 
 
 def handle(handler, intent, required):

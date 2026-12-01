@@ -72,6 +72,18 @@ def test_validator_answer_is_checked_on_the_beacon_chain_and_skips_wrong_miners(
         core.beacon_effective_balance = real
 
 
+def test_second_key_works_and_empty_keys_never_match():
+    os.environ["TOUCHSTONE_MINER_KEY_2"] = "second-key"
+    try:
+        assert core.authorized({"X-Touchstone-Key": "second-key"})
+        assert core.authorized({"X-Touchstone-Key": "secret-for-tests"})
+        assert not core.authorized({"X-Touchstone-Key": "wrong"})
+        assert not core.authorized({})
+    finally:
+        del os.environ["TOUCHSTONE_MINER_KEY_2"]
+    assert not core.authorized({"X-Touchstone-Key": ""})
+
+
 def test_listed_name_is_checked_and_returned():
     with network(Fake({"cachet-sanctions": {"name": "Wagner Group", "matched": True, "matches": ["x"], "lists": ["OFAC SDN"]}})) as f:
         out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
