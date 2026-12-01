@@ -32,8 +32,9 @@ dependency update) and writes the record.
 > Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
 > Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
 
-Tracks: **Miners** (Touchstone Checked, reg 6256) and **Apps & Agents** (Touchstone Ask and Guard). Evaluation
-work alongside: 46 cases admitted to the evaluation pools, and the testbench. Missions: Exchange (#189, counterparty sanctions screening) and Model
+Tracks: **Miners** (Touchstone Checked, reg 6256; Touchstone Validators, reg 6307) and **Apps & Agents** (Touchstone
+Ask and Guard). Evaluation work alongside: 54 cases admitted to the evaluation pools (8 of them on 1 Dec, for
+validator balances and Solana wallet balances), and the testbench. Missions: Exchange (#189, counterparty sanctions screening) and Model
 Economy (#198, CVE triage). The checked Intents also feed Stablecoin, Institutional Markets, Legal, Conflict
 Intelligence, Resources & Agriculture, Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3
 Native & DeFi.
@@ -393,8 +394,8 @@ referenceforge-numeric and each confirmed on the beacon chain; $0.03, 18 s. Memo
 **Touchstone Validators**, a second miner (`site/miner-validators.yaml`, `/api/miner/validator`): sells
 VALIDATOR_PERFORMANCE_VERIFY the same way Touchstone Checked sells sanctions screens. It buys from the most
 accurate miner, confirms the effective balance on the beacon chain's finalized state, and only answers if they
-match; otherwise the call fails and isn't billed. It's a separate registration, so Touchstone Checked and its
-network approval are untouched.
+match; otherwise the call fails and isn't billed. It's a separate registration (**reg 6307**, registered 1 Dec, queued
+first for network validation), so Touchstone Checked and its network approval are untouched.
 
 As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
 
@@ -473,7 +474,7 @@ Touchstone has to pay for its own checking. How that works today, and what isn't
   needs a recheck budget: roughly one ask in twenty bought again from other miners and checked against the source.
   The plan is to fund that from the miner's margin; it isn't automated today.
 - **Possible: evaluation rewards.** Labelled right-vs-not-right pairs are what Telegraph's evaluation pools need,
-  and evaluator contributions can earn protocol rewards. 46 of ours have been admitted; nothing has been earned yet.
+  and evaluator contributions can earn protocol rewards. 54 of ours have been admitted; nothing has been earned yet.
 
 The numbers that decide whether this works: cost per *right* answer, and how often a recheck changes the pick.
 In our checks every ask cost $0.01, so a right answer cost about $0.01 from the best-checked miner, about $0.018
