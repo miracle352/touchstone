@@ -1,18 +1,26 @@
 # Touchstone
 
-**Sanctions screens and CVE scores on Telegraph, checked before you pay.**
+**Sanctions screens and CVE scores on Telegraph, checked before you act on them, with a record you can show an
+auditor.**
 
-On Telegraph, an ask goes to the miner at rank 1, and rank 1 comes from an automatic grader. We paid for 250
-answers on 29 Nov and checked 238 of them against public sources: on several Intents rank 1 was wrong or returned
-nothing usable, while a miner a few places down was right almost every time. On 1 Dec we bought 73 more against the
-new leaderboard: sanctions and CVE triage now put a right miner at rank 1, while fact checking still routes to a
-miner that hasn't been right once in 18 tries. Rankings move every epoch, and the only way to know whether today's
-rank 1 is right is to check.
+A payout desk that screens a payee doesn't just need an answer. It needs to show later what was checked, against
+which list, when, and what it cost, and it can't accept a guess. Touchstone gives every screen that record: the
+miner that answered, the OFAC entry or NVD score it was checked against, the list snapshot, the escrow receipt, and
+a hash-chained memo nobody can quietly edit. If an answer can't be confirmed against the source, it says so instead
+of returning a clean result.
 
-**Touchstone Checked** (Telegraph miner `touchstone-checked`, registration 6256) is the fix, sold on Telegraph
+Why checking matters: on Telegraph an ask goes to the miner at rank 1, and rank 1 comes from an automatic grader.
+On 29 Nov we paid for 250 answers and checked 238 against public sources. On several Intents rank 1 was wrong or
+empty, while a miner a few places down was right almost every time. By 1 Dec (73 more answers) the leaderboard had
+moved: sanctions and CVE triage put a right miner at rank 1, while fact checking still routed to a miner that hasn't
+been right once in 18 tries. Rankings move every epoch. The record above is what stays true.
+
+**Touchstone Checked** (Telegraph miner `touchstone-checked`, registration 6256) sells that check on Telegraph
 itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERAL` it buys the answer from the miner
 that has actually been right, checks it against the OFAC lists or NVD, and only answers if it matches. $0.02 a call.
-Any Telegraph app can buy from it like any other miner.
+**Approved by the network's own validation for sanctions screening** (3 of 4 passed, 30 Nov). Any Telegraph app can
+buy from it like any other miner. **Touchstone Guard** turns the checked answer into a decision (RELEASE / HOLD /
+REVIEW a payout, ALLOW / BLOCK a dependency update) and writes the record.
 
 - **Try it in the browser:** https://touchstone-main.vercel.app/#try (what rank 1 said, what Touchstone Checked
   returns, and what the official source says, with receipts)
