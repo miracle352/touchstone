@@ -70,6 +70,24 @@ What else we learned about the leaderboard:
 Findings about the grader itself were reported privately to the Telegraph team on 30 Nov 2026 and will be
 published after they respond. Judges can get the full baseline comparison on request.
 
+## Why pay for this instead of calling rank 1?
+
+Touchstone doesn't sell data. Other miners do that, and it routes to whichever of them is right. What it sells is
+not being wrong when money moves: a decision (pay or hold, route stake or don't, ship or block) that comes with
+the official source it was checked against, the escrow receipt, and a memo nobody can quietly edit afterwards.
+The miners underneath are suppliers, and they get swapped when they stop being right.
+
+What a desk would have got by trusting the leaderboard instead, all from paid asks on 1 Dec:
+
+| If you trusted… | You'd have been told… | Reality | Touchstone |
+|---|---|---|---|
+| rank 4 for Solana balances | 0 SOL in a wallet | 9.3 million SOL in it | routes only to miners that matched the chain |
+| ranks 3 and 6 for validator data | a withdrawn validator still holds 32 ETH | 0 ETH | HOLD, confirmed on the beacon chain |
+| a name-only sanctions screen | "Brightline Data Services" is clean, pay it | the wallet on the invoice is on OFAC's list | HOLD on the wallet; nothing sent |
+
+Same price per ask as going direct ($0.01–0.02 on testnet). The difference is what you can show when someone asks
+why the money moved.
+
 ## 1 Dec recheck: the leaderboard moved
 
 73 fresh questions on 1 Dec (leaderboard epoch 93), bought from the current top 3 on the Intents that were broken
