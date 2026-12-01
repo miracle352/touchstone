@@ -1,11 +1,11 @@
 {
  "rows": [
   {
-   "paid_answers": 250,
+   "paid_answers": 330,
    "free_failures": 28,
-   "spent_usd": 2.5,
+   "spent_usd": 3.32,
    "budget_usd": 5.0,
-   "labelled_answers": 238,
+   "labelled_answers": 311,
    "intents": 8,
    "leaderboard_epoch": 78,
    "leaderboard_fetched_at": "2026-11-29T09:24:38Z",
@@ -13,7 +13,7 @@
    "calibration_within_005": 10,
    "calibration_miners": 18,
    "calibration_spearman": 0.416,
-   "built_at": "2026-11-29T23:28:00Z"
+   "built_at": "2026-12-01T09:13:59Z"
   }
  ],
  "meta": [

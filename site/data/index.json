@@ -1,6 +1,6 @@
 {
  "about": "Touchstone pick API. For each Intent: the miners Touchstone has checked against a public source, ranked by the lower bound of their checked accuracy, next to the leaderboard's rank 1. Free, read-only, static. Testnet evidence; small samples.",
- "built_utc": "2026-11-30T19:29:47Z",
+ "built_utc": "2026-12-01T09:15:24Z",
  "source": "https://github.com/miracle352/touchstone",
  "usage": "GET /api/pick/<INTENT_ID>.json  (or /api/pick?intent=<INTENT_ID>)",
  "intents": [
@@ -22,7 +22,7 @@
     "record_type": "A|AAAA|MX|TXT|NS|CNAME|CAA|SOA|SRV|PTR"
    },
    "miners_checked": 4,
-   "answers_checked": 24,
+   "answers_checked": 28,
    "pick": "guardwire-dns-record-lookup",
    "leaderboard_rank1": "guardwire-dns-record-lookup",
    "url": "/api/pick/DNS_RECORD_LOOKUP_GENERAL.json"
@@ -32,8 +32,8 @@
    "params": {
     "claim": "one factual claim"
    },
-   "miners_checked": 4,
-   "answers_checked": 43,
+   "miners_checked": 6,
+   "answers_checked": 63,
    "pick": "livecert",
    "leaderboard_rank1": "factwire-fact-check",
    "url": "/api/pick/FACT_CHECK_GENERAL.json"
@@ -46,7 +46,7 @@
     "year": "year"
    },
    "miners_checked": 4,
-   "answers_checked": 23,
+   "answers_checked": 27,
    "pick": "txlens",
    "leaderboard_rank1": "txlens",
    "url": "/api/pick/MACRO_ECONOMIC_INDICATOR_GENERAL.json"
@@ -58,8 +58,8 @@
     "chain": "ethereum"
    },
    "miners_checked": 5,
-   "answers_checked": 25,
-   "pick": "praman-compliance-miner",
+   "answers_checked": 30,
+   "pick": "a1-preflight",
    "leaderboard_rank1": "praman-compliance-miner",
    "url": "/api/pick/ONCHAIN_TX_LOOKUP_GENERAL.json"
   },
@@ -68,10 +68,10 @@
    "params": {
     "name": "person or entity name"
    },
-   "miners_checked": 5,
-   "answers_checked": 40,
+   "miners_checked": 7,
+   "answers_checked": 55,
    "pick": "cachet-sanctions",
-   "leaderboard_rank1": "zk-sanctions",
+   "leaderboard_rank1": "chainsight-oracle",
    "url": "/api/pick/SANCTIONS_SCREENING_MATCH_GENERAL.json"
   },
   {
@@ -79,10 +79,10 @@
    "params": {
     "cve_id": "CVE id, e.g. CVE-2024-3400"
    },
-   "miners_checked": 4,
-   "answers_checked": 30,
-   "pick": "zk-cve-triage",
-   "leaderboard_rank1": "vuln-cisa-kev",
+   "miners_checked": 6,
+   "answers_checked": 50,
+   "pick": "vuln-circl-cve",
+   "leaderboard_rank1": "vuln-circl-cve",
    "url": "/api/pick/VULNERABILITY_TRIAGE_GENERAL.json"
   },
   {
@@ -92,7 +92,7 @@
     "date": "YYYY-MM-DD (past)"
    },
    "miners_checked": 5,
-   "answers_checked": 29,
+   "answers_checked": 34,
    "pick": "a1-preflight",
    "leaderboard_rank1": "sentinel-risk-oracle",
    "url": "/api/pick/WEATHER_FORECAST_VERIFY_GENERAL.json"

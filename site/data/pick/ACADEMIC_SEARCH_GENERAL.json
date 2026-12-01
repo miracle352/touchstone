@@ -1,6 +1,7 @@
 {
  "intent": "ACADEMIC_SEARCH_GENERAL",
  "covered": true,
+ "leaderboard_epoch": 78,
  "leaderboard_rank1": "zk-scholar",
  "leaderboard_rank1_checked": "6/6",
  "candidates": [
@@ -33,6 +34,6 @@
    "leaderboard_rank": 2
   }
  ],
- "built_utc": "2026-11-30T19:29:47Z",
+ "built_utc": "2026-12-01T09:15:24Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent ACADEMIC_SEARCH_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

@@ -1,0 +1,1 @@
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":true,"CD":false,"Question":[{"name":"cloudflare.com.","type":28}],"Answer":[{"name":"cloudflare.com.","type":28,"TTL":300,"data":"2606:4700::6810:85e5"},{"name":"cloudflare.com.","type":28,"TTL":300,"data":"2606:4700::6810:84e5"}],"Comment":"Response from 162.159.0.33."}

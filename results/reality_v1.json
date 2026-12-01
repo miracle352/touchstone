@@ -68,15 +68,15 @@
    ]
   },
   "DNS_RECORD_LOOKUP_GENERAL": {
-   "n_answers": 24,
-   "n_correct": 24,
+   "n_answers": 28,
+   "n_correct": 28,
    "n_not_correct": 0,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "guardwire-dns-record-lookup",
    "leaderboard_top_accuracy": 1.0,
    "rank1_miner": "guardwire-dns-record-lookup",
    "rank1_accuracy": 1.0,
-   "rank1_n": 6,
+   "rank1_n": 10,
    "best_accuracy": 1.0,
    "most_accurate": [
     "guardwire-dns-record-lookup",
@@ -88,8 +88,8 @@
     {
      "miner": "guardwire-dns-record-lookup",
      "accuracy": 1.0,
-     "n": 6,
-     "correct": 6,
+     "n": 10,
+     "correct": 10,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,
@@ -136,27 +136,27 @@
    ]
   },
   "FACT_CHECK_GENERAL": {
-   "n_answers": 43,
-   "n_correct": 15,
-   "n_not_correct": 28,
+   "n_answers": 63,
+   "n_correct": 29,
+   "n_not_correct": 34,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "factwire-fact-check",
    "leaderboard_top_accuracy": 0.0,
    "rank1_miner": "factwire-fact-check",
    "rank1_accuracy": 0.0,
-   "rank1_n": 13,
-   "best_accuracy": 0.929,
+   "rank1_n": 18,
+   "best_accuracy": 1.0,
    "most_accurate": [
-    "livecert"
+    "sentinel-risk-oracle"
    ],
    "miners": [
     {
      "miner": "factwire-fact-check",
      "accuracy": 0.0,
-     "n": 13,
+     "n": 18,
      "correct": 0,
      "wrong": 0,
-     "abstain": 13,
+     "abstain": 18,
      "empty": 0,
      "generic_mean": null,
      "leaderboard_score": 0.171656,
@@ -176,9 +176,9 @@
     },
     {
      "miner": "livecert",
-     "accuracy": 0.929,
-     "n": 14,
-     "correct": 13,
+     "accuracy": 0.947,
+     "n": 19,
+     "correct": 18,
      "wrong": 0,
      "abstain": 1,
      "empty": 0,
@@ -197,19 +197,43 @@
      "generic_mean": null,
      "leaderboard_score": 0.140111,
      "leaderboard_rank": 2
+    },
+    {
+     "miner": "telegraph-intent-miner",
+     "accuracy": 0.8,
+     "n": 5,
+     "correct": 4,
+     "wrong": 0,
+     "abstain": 1,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.119806,
+     "leaderboard_rank": 14
+    },
+    {
+     "miner": "sentinel-risk-oracle",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.110568,
+     "leaderboard_rank": 11
     }
    ]
   },
   "MACRO_ECONOMIC_INDICATOR_GENERAL": {
-   "n_answers": 23,
-   "n_correct": 22,
+   "n_answers": 27,
+   "n_correct": 26,
    "n_not_correct": 1,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "txlens",
    "leaderboard_top_accuracy": 1.0,
    "rank1_miner": "txlens",
    "rank1_accuracy": 1.0,
-   "rank1_n": 6,
+   "rank1_n": 10,
    "best_accuracy": 1.0,
    "most_accurate": [
     "txlens",
@@ -220,8 +244,8 @@
     {
      "miner": "txlens",
      "accuracy": 1.0,
-     "n": 6,
-     "correct": 6,
+     "n": 10,
+     "correct": 10,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,
@@ -268,8 +292,8 @@
    ]
   },
   "ONCHAIN_TX_LOOKUP_GENERAL": {
-   "n_answers": 25,
-   "n_correct": 24,
+   "n_answers": 30,
+   "n_correct": 29,
    "n_not_correct": 1,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "a1-preflight",
@@ -288,8 +312,8 @@
     {
      "miner": "a1-preflight",
      "accuracy": 1.0,
-     "n": 5,
-     "correct": 5,
+     "n": 10,
+     "correct": 10,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,
@@ -348,8 +372,8 @@
    ]
   },
   "SANCTIONS_SCREENING_MATCH_GENERAL": {
-   "n_answers": 40,
-   "n_correct": 28,
+   "n_answers": 55,
+   "n_correct": 43,
    "n_not_correct": 12,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "san-os-eu",
@@ -360,7 +384,9 @@
    "best_accuracy": 1.0,
    "most_accurate": [
     "cachet-sanctions",
-    "txlens"
+    "txlens",
+    "counterproof-sanctions-screener",
+    "chainsight-oracle"
    ],
    "miners": [
     {
@@ -378,8 +404,8 @@
     {
      "miner": "cachet-sanctions",
      "accuracy": 1.0,
-     "n": 11,
-     "correct": 11,
+     "n": 16,
+     "correct": 16,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,
@@ -412,6 +438,18 @@
      "leaderboard_rank": 7
     },
     {
+     "miner": "counterproof-sanctions-screener",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.186424,
+     "leaderboard_rank": 6
+    },
+    {
      "miner": "zk-sanctions",
      "accuracy": 0.545,
      "n": 11,
@@ -422,12 +460,24 @@
      "generic_mean": null,
      "leaderboard_score": 0.178532,
      "leaderboard_rank": 1
+    },
+    {
+     "miner": "chainsight-oracle",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.11453,
+     "leaderboard_rank": 14
     }
    ]
   },
   "VULNERABILITY_TRIAGE_GENERAL": {
-   "n_answers": 30,
-   "n_correct": 16,
+   "n_answers": 50,
+   "n_correct": 36,
    "n_not_correct": 14,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "vuln-cisa-kev",
@@ -438,7 +488,9 @@
    "best_accuracy": 1.0,
    "most_accurate": [
     "zk-cve-triage",
-    "vuln-circl-cve"
+    "vuln-circl-cve",
+    "a1-preflight",
+    "codewire-vulnerability-triage"
    ],
    "miners": [
     {
@@ -468,8 +520,8 @@
     {
      "miner": "zk-cve-triage",
      "accuracy": 1.0,
-     "n": 8,
-     "correct": 8,
+     "n": 13,
+     "correct": 13,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,
@@ -480,20 +532,44 @@
     {
      "miner": "vuln-circl-cve",
      "accuracy": 1.0,
-     "n": 8,
-     "correct": 8,
+     "n": 13,
+     "correct": 13,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,
      "generic_mean": null,
      "leaderboard_score": 0.11835,
      "leaderboard_rank": 6
+    },
+    {
+     "miner": "a1-preflight",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.09825,
+     "leaderboard_rank": 7
+    },
+    {
+     "miner": "codewire-vulnerability-triage",
+     "accuracy": 1.0,
+     "n": 5,
+     "correct": 5,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": null,
+     "leaderboard_rank": null
     }
    ]
   },
   "WEATHER_FORECAST_VERIFY_GENERAL": {
-   "n_answers": 29,
-   "n_correct": 19,
+   "n_answers": 34,
+   "n_correct": 24,
    "n_not_correct": 10,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "txlens",
@@ -524,8 +600,8 @@
     {
      "miner": "a1-preflight",
      "accuracy": 1.0,
-     "n": 10,
-     "correct": 10,
+     "n": 15,
+     "correct": 15,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,

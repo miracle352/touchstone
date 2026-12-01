@@ -3,8 +3,11 @@
 **Sanctions screens and CVE scores on Telegraph, checked before you pay.**
 
 On Telegraph, an ask goes to the miner at rank 1, and rank 1 comes from an automatic grader. We paid for 250
-answers and checked 238 of them against public sources: on several Intents rank 1 was wrong or returned nothing
-usable, while a miner a few places down was right almost every time.
+answers on 29 Nov and checked 238 of them against public sources: on several Intents rank 1 was wrong or returned
+nothing usable, while a miner a few places down was right almost every time. On 1 Dec we bought 73 more against the
+new leaderboard: sanctions and CVE triage now put a right miner at rank 1, while fact checking still routes to a
+miner that hasn't been right once in 18 tries. Rankings move every epoch, and the only way to know whether today's
+rank 1 is right is to check.
 
 **Touchstone Checked** (Telegraph miner `touchstone-checked`, registration 6256) is the fix, sold on Telegraph
 itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERAL` it buys the answer from the miner
@@ -57,12 +60,41 @@ What else we learned about the leaderboard:
 Findings about the grader itself were reported privately to the Telegraph team on 30 Nov 2026 and will be
 published after they respond. Judges can get the full baseline comparison on request.
 
+## 1 Dec recheck: the leaderboard moved
+
+73 fresh questions on 1 Dec (leaderboard epoch 93), bought from the current top 3 on the Intents that were broken
+or shaky on 29 Nov plus the best-checked miner, and from the current rank 1 elsewhere. $0.73, every answer labelled
+against the same sources. 67 of 73 were right.
+
+| Intent | Rank 1 on 29 Nov (epoch 78) | Rank 1 on 1 Dec (epoch 93) | 1 Dec, right / asked |
+|---|---|---|---|
+| Sanctions Screening Match | zk-sanctions, 6/11 | chainsight-oracle | rank 1: 5/5 · rank 2 counterproof: 5/5 · cachet-sanctions: 5/5 (16/16 overall) |
+| Vulnerability Triage | vuln-cisa-kev, 0/7 | vuln-circl-cve | rank 1: 5/5 · ranks 2 and 3: 5/5 each · zk-cve-triage: 5/5 (13/13 overall) |
+| Fact Check | factwire-fact-check, 0/13 | factwire-fact-check | **rank 1: 0/5**, "Unverified" every time (0/18 overall) · rank 2 sentinel-risk-oracle: 5/5 · livecert (rank 11): 5/5 |
+| DNS Record Lookup | guardwire-dns-record-lookup | same | rank 1: 4/4 |
+| Macro Economic Indicator | txlens | same | rank 1: 4/4 |
+| Weather Forecast Verify, On-chain TX Lookup | sentinel-risk-oracle / praman | no scored miners at epoch 93 | a1-preflight: 5/5 on each |
+
+What this means:
+
+- **Sanctions and CVE are fixed at the top, for now.** The two rank 1 miners that failed our checks on 29 Nov
+  (zk-sanctions and vuln-cisa-kev) are no longer rank 1; vuln-cisa-kev is now rank 6. The new rank 1 miners were
+  right on every question.
+- **Fact checking is still broken.** Rank 1 answered "Unverified" to "Lagos is the capital of Ghana" and four other
+  settled claims. An agent that routes by rank pays for nothing on this Intent.
+- **That's the case for checking, not for any one ranking.** The pick API and Touchstone Checked now rank by 1 Dec
+  evidence (`/api/pick` shows `leaderboard_epoch: 93`), and Guard checks every answer against the source, so if
+  rank 1 slips again it's caught at the time of the payout, not afterwards.
+
+Answers, labels and receipts: `results/reality_answers.jsonl`, `results/reality_labels.json` and
+`results/asks.jsonl` (tag `reality-dec1`); the leaderboard as fetched: `results/leaderboard_snapshot_dec1.json`.
+
 ## Two buyers, worked through
 
 **A payout desk** (a payroll or B2B payments team, mission 01) screens every new payee before the first payment.
 Say 1,000 new payees a month.
 
-- *Rank-1 routing on SANCTIONS_SCREENING_MATCH:* zk-sanctions came back with no match result for 5 of our 11
+- *Rank-1 routing on SANCTIONS_SCREENING_MATCH (epoch 78, 29 Nov):* zk-sanctions came back with no match result for 5 of our 11
   checks, including names that are on the SDN list (Wagner Group, Viktor Bout, Bank Melli Iran). An integration
   that reads an empty screen as "no match" clears them. One cleared sanctioned payment is a compliance incident,
   and the screen that missed it cost one cent.
@@ -74,7 +106,7 @@ Say 1,000 new payees a month.
 
 **A CI pipeline** (mission 10) that gates dependency updates on their CVEs.
 
-- *Rank-1 routing on VULNERABILITY_TRIAGE:* vuln-cisa-kev returned catalogue data instead of a CVSS score on 7 of 7
+- *Rank-1 routing on VULNERABILITY_TRIAGE (epoch 78, 29 Nov):* vuln-cisa-kev returned catalogue data instead of a CVSS score on 7 of 7
   asks. A gate built on it either never blocks (fails open) or sends everything to a human.
 - *Touchstone Guard / the GitHub Action:* buys from zk-cve-triage (8/8 checked in the benchmark, 2/2 more in the
   Guard run), confirms the score on NVD, blocks at ≥ 7.0. Real run: CVE-2021-44228 + CVE-2024-3400 → BLOCK,
@@ -87,8 +119,9 @@ than one checked miner per Intent so a pick never rests on a single source.
 
 ## Who has used it
 
-Honest status on 30 Nov: **no one outside the project has made a paid call yet.** Every paid request so far,
-including the two requests the miner has served (self-tests), came from our own escrow. Invitations are open on
+Honest status on 1 Dec: **no one outside the project has made a paid call yet.** Every paid request so far,
+including our own tests of the miner, came from our own escrow. The only other calls to the miner were the network's
+validation questions. Invitations are open on
 [#198](https://github.com/telegraphprotocol/bounties/issues/198) and
 [#189](https://github.com/telegraphprotocol/bounties/issues/189).
 
@@ -263,6 +296,12 @@ Touchstone Checked is a Telegraph miner (slug `touchstone-checked`, config in [`
 4. returns it only if the check passes, with a `touchstone` block (`bought_from`, `checked_against`, `check_label`, `upstream_receipt`, `cached`). If the first miner is wrong it tries the next one (at most 3). If nothing passes, or the source is down, the fields come back null with a reason, and `errors.status_path` marks the call as failed so the buyer isn't charged.
 
 Spending is bounded in code: answers are cached for 6 hours, there is a daily cap on upstream buys ($0.50 by default), and it refuses to buy when the escrow would fall under a floor. Its minimum price is $0.02, so one paid call covers one upstream buy. The code is `site/api/_touchstone/core.py`; the 11 offline tests are in `tests/test_miner.py`.
+
+Network validation (devnode, decided 30 Nov): **approved for SANCTIONS_SCREENING_MATCH_GENERAL** (4 asked, 4
+answered, 3 of 4 passed the network's grader). **Rejected for VULNERABILITY_TRIAGE_GENERAL** (3 asked, 1 answered,
+0 passed). The miner refuses to answer when it can't confirm a score against NVD, so validation questions it
+couldn't check came back unanswered. That's the design trade-off: no guessed scores, but missed questions count
+against it. It stays routable for both Intents.
 
 Registered on the Telegraph testnet on 30 Nov as **registration 6256** (miner id 7319053), active for both Intents, floor price $0.02, bond posted in [tx 0x17930068…5497361](https://sepolia.etherscan.io/tx/0x17930068b96e977bc623697ee3e85e2ea8a762e6afaf8934729c8bd0f5497361).
 

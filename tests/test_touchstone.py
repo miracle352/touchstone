@@ -65,10 +65,10 @@ def test_wilson_prefers_more_evidence():
 
 
 def test_pick_skips_rank1_that_was_never_right():
-    p = ts.pick("VULNERABILITY_TRIAGE_GENERAL")
-    assert p["covered"] and p["leaderboard_rank1"] == "vuln-cisa-kev"
-    assert p["candidates"][0]["miner"] != "vuln-cisa-kev"
-    assert p["candidates"][0]["accuracy_pct"] == 100.0
+    p = ts.pick("FACT_CHECK_GENERAL")  # rank 1 (factwire-fact-check) abstained on every question we checked
+    assert p["covered"] and p["leaderboard_rank1"] == "factwire-fact-check"
+    assert p["candidates"][0]["miner"] != "factwire-fact-check"
+    assert p["candidates"][0]["accuracy_pct"] >= 90.0
 
 
 def test_uncovered_intent_falls_back_to_rank1_and_says_so():

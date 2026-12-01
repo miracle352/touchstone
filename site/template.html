@@ -156,7 +156,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
   <div class="hero-copy">
     <div class="kicker">Touchstone Checked · a Telegraph miner · registration 6256 · testnet</div>
     <h1>Sanctions and CVE answers, <em>checked before you pay.</em></h1>
-    <p>On Telegraph, your ask goes to the rank-1 miner. We paid for 238 answers and found rank 1 wrong or empty where it matters. Touchstone Checked buys from the miner that has actually been right, checks the answer against OFAC or NVD, and only answers if it matches.</p>
+    <p>On Telegraph, your ask goes to the rank-1 miner. On 29 Nov we paid for 238 answers and found rank 1 wrong or empty where it matters. By 1 Dec the leaderboard had moved on sanctions and CVEs, while fact checking still routed to a miner that has never been right. Rankings move every epoch. Touchstone Checked buys from the miner that has actually been right, checks the answer against OFAC or NVD, and only answers if it matches.</p>
     <div class="cta"><a class="btn lime" href="#try">Try it <i>→</i></a><a class="btn ghost" href="#results">Why it exists</a></div>
   </div>
   <div class="stats" id="stats"></div>
@@ -210,6 +210,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
   <div class="legend"><span><i style="background:var(--good)"></i>rank 1 holds</span><span><i style="background:var(--warn)"></i>shaky</span><span><i style="background:var(--bad)"></i>broken</span><span><i style="border:2px solid var(--ink)"></i>best miner we checked</span></div>
   <div class="cards" id="cards"></div>
   <p class="note">Rank 1 is the miner the network routes buyers to. "Right" means the answer matched the public source; "Unverified", null or off-topic replies count as not right. Samples are small, 2 to 14 answers per miner (most have 5 to 8), so a broken verdict means rank 1 was wrong on our questions, not that it is always wrong.</p>
+  <p class="note"><b>1 Dec recheck (epoch 93):</b> 73 more answers, 67 right. The verdicts above use the 29 Nov leaderboard (epoch 78). Since then, sanctions and CVE triage have new rank-1 miners (chainsight-oracle, vuln-circl-cve), and both were right 5/5. Fact checking has the same rank 1 as before, and it answered "Unverified" 5/5 again (0/18 overall), while rank 2 was right 5/5. The <a href="/api/pick?intent=FACT_CHECK_GENERAL" style="color:inherit">pick API</a> now uses the 1 Dec leaderboard.</p>
 </div></section>
 
 <section class="band" id="compare"><div class="wrap">

@@ -1,14 +1,15 @@
 {
  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
  "covered": true,
+ "leaderboard_epoch": 93,
  "leaderboard_rank1": "txlens",
- "leaderboard_rank1_checked": "6/6",
+ "leaderboard_rank1_checked": "10/10",
  "candidates": [
   {
    "miner": "txlens",
-   "checked": "6/6",
+   "checked": "10/10",
    "accuracy_pct": 100.0,
-   "wilson_low": 0.61,
+   "wilson_low": 0.722,
    "leaderboard_rank": 1
   },
   {
@@ -16,23 +17,23 @@
    "checked": "6/6",
    "accuracy_pct": 100.0,
    "wilson_low": 0.61,
-   "leaderboard_rank": 9
+   "leaderboard_rank": 3
   },
   {
    "miner": "datawire-macro-economic-indicator",
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
-   "leaderboard_rank": 7
+   "leaderboard_rank": 2
   },
   {
    "miner": "a1-preflight",
    "checked": "5/6",
    "accuracy_pct": 83.3,
    "wilson_low": 0.436,
-   "leaderboard_rank": 2
+   "leaderboard_rank": 7
   }
  ],
- "built_utc": "2026-11-30T19:29:47Z",
+ "built_utc": "2026-12-01T09:15:24Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent MACRO_ECONOMIC_INDICATOR_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

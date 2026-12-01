@@ -12,8 +12,8 @@
   {
    "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
    "miner": "cachet-sanctions",
-   "correct": 11,
-   "answers": 11,
+   "correct": 16,
+   "answers": 16,
    "accuracy_pct": 100.0,
    "leaderboard_rank": 3
   },
@@ -35,11 +35,27 @@
   },
   {
    "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+   "miner": "counterproof-sanctions-screener",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 6
+  },
+  {
+   "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
    "miner": "zk-sanctions",
    "correct": 6,
    "answers": 11,
    "accuracy_pct": 54.5,
    "leaderboard_rank": 1
+  },
+  {
+   "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+   "miner": "chainsight-oracle",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 14
   },
   {
    "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
@@ -60,18 +76,34 @@
   {
    "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
    "miner": "zk-cve-triage",
-   "correct": 8,
-   "answers": 8,
+   "correct": 13,
+   "answers": 13,
    "accuracy_pct": 100.0,
    "leaderboard_rank": 3
   },
   {
    "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
    "miner": "vuln-circl-cve",
-   "correct": 8,
-   "answers": 8,
+   "correct": 13,
+   "answers": 13,
    "accuracy_pct": 100.0,
    "leaderboard_rank": 6
+  },
+  {
+   "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
+   "miner": "a1-preflight",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 7
+  },
+  {
+   "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
+   "miner": "codewire-vulnerability-triage",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": null
   }
  ]
 }

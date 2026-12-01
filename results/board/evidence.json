@@ -213,6 +213,13 @@
   {
    "intent": "DNS Record Lookup",
    "miner": "guardwire-dns-record-lookup",
+   "input": "cloudflare.com AAAA",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
    "input": "cloudflare.com CAA",
    "label": "correct",
    "why": "answer True, DoH says True"
@@ -234,6 +241,13 @@
   {
    "intent": "DNS Record Lookup",
    "miner": "guardwire-dns-record-lookup",
+   "input": "github.com MX",
+   "label": "correct",
+   "why": "answer True, DoH says True"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
    "input": "google.com MX",
    "label": "correct",
    "why": "answer True, DoH says True"
@@ -244,6 +258,20 @@
    "input": "touchstone-nonexistent-8f3a1c.com A",
    "label": "correct",
    "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "touchstone-nonexistent-dec1.com A",
+   "label": "correct",
+   "why": "answer False, DoH says False"
+  },
+  {
+   "intent": "DNS Record Lookup",
+   "miner": "guardwire-dns-record-lookup",
+   "input": "wikipedia.org NS",
+   "label": "correct",
+   "why": "answer True, DoH says True"
   },
   {
    "intent": "DNS Record Lookup",
@@ -339,7 +367,21 @@
   {
    "intent": "Fact Check",
    "miner": "factwire-fact-check",
+   "input": "Australia is in the Northern Hemisphere.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
    "input": "Canberra is the capital of Australia.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Lagos is the capital of Ghana.",
    "label": "abstain",
    "why": "verdict 'Unverified'"
   },
@@ -388,7 +430,21 @@
   {
    "intent": "Fact Check",
    "miner": "factwire-fact-check",
+   "input": "The Eiffel Tower was completed in 1889.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
    "input": "The Great Wall of China is visible from the Moon with the naked eye.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "The Nile flows into the Mediterranean Sea.",
    "label": "abstain",
    "why": "verdict 'Unverified'"
   },
@@ -429,10 +485,31 @@
   },
   {
    "intent": "Fact Check",
+   "miner": "factwire-fact-check",
+   "input": "Water is made of hydrogen and oxygen.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Australia is in the Northern Hemisphere.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
    "miner": "livecert",
    "input": "Canberra is the capital of Australia.",
    "label": "correct",
    "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Lagos is the capital of Ghana.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
   },
   {
    "intent": "Fact Check",
@@ -479,9 +556,23 @@
   {
    "intent": "Fact Check",
    "miner": "livecert",
+   "input": "The Eiffel Tower was completed in 1889.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
    "input": "The Great Wall of China is visible from the Moon with the naked eye.",
    "label": "abstain",
    "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "The Nile flows into the Mediterranean Sea.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
   },
   {
    "intent": "Fact Check",
@@ -524,6 +615,83 @@
    "input": "Water boils at 100 degrees Celsius at sea level.",
    "label": "correct",
    "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "livecert",
+   "input": "Water is made of hydrogen and oxygen.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "sentinel-risk-oracle",
+   "input": "Australia is in the Northern Hemisphere.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "sentinel-risk-oracle",
+   "input": "Lagos is the capital of Ghana.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "sentinel-risk-oracle",
+   "input": "The Eiffel Tower was completed in 1889.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "sentinel-risk-oracle",
+   "input": "The Nile flows into the Mediterranean Sea.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "sentinel-risk-oracle",
+   "input": "Water is made of hydrogen and oxygen.",
+   "label": "correct",
+   "why": "verdict 'True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-intent-miner",
+   "input": "Australia is in the Northern Hemisphere.",
+   "label": "abstain",
+   "why": "verdict 'Unverified'"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-intent-miner",
+   "input": "Lagos is the capital of Ghana.",
+   "label": "correct",
+   "why": "verdict 'False', truth False"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-intent-miner",
+   "input": "The Eiffel Tower was completed in 1889.",
+   "label": "correct",
+   "why": "verdict 'Mostly True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-intent-miner",
+   "input": "The Nile flows into the Mediterranean Sea.",
+   "label": "correct",
+   "why": "verdict 'Mostly True', truth True"
+  },
+  {
+   "intent": "Fact Check",
+   "miner": "telegraph-intent-miner",
+   "input": "Water is made of hydrogen and oxygen.",
+   "label": "correct",
+   "why": "verdict 'Mostly True', truth True"
   },
   {
    "intent": "Fact Check",
@@ -724,6 +892,13 @@
   {
    "intent": "Macro Economic Indicator",
    "miner": "txlens",
+   "input": "Germany 2022",
+   "label": "correct",
+   "why": "answer 3.137, World Bank [3.14, 3.1]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
    "input": "Germany 2023",
    "label": "correct",
    "why": "answer 3.071, World Bank [3.07, 2.98]"
@@ -731,9 +906,30 @@
   {
    "intent": "Macro Economic Indicator",
    "miner": "txlens",
+   "input": "India 2022",
+   "label": "correct",
+   "why": "answer 4.822, World Bank [4.82, 4.82]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
    "input": "India 2023",
    "label": "correct",
    "why": "answer 4.172, World Bank [4.17, 4.17]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "Japan 2023",
+   "label": "correct",
+   "why": "answer 2.6, World Bank [2.6, 2.59]"
+  },
+  {
+   "intent": "Macro Economic Indicator",
+   "miner": "txlens",
+   "input": "Nigeria 2023",
+   "label": "correct",
+   "why": "answer 3.074, World Bank [3.07, 3.07]"
   },
   {
    "intent": "Macro Economic Indicator",
@@ -830,6 +1026,41 @@
    "intent": "On-chain TX Lookup",
    "miner": "a1-preflight",
    "input": "0x8a76c0aed7\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0xa009db9ee8\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0xc2a390b435\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0xc76a843153\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0xd91ccc0374\u2026",
+   "label": "correct",
+   "why": "all present fields match RPC"
+  },
+  {
+   "intent": "On-chain TX Lookup",
+   "miner": "a1-preflight",
+   "input": "0xffd7f1067a\u2026",
    "label": "correct",
    "why": "all present fields match RPC"
   },
@@ -1032,6 +1263,20 @@
   {
    "intent": "Sanctions Screening Match",
    "miner": "cachet-sanctions",
+   "input": "Enugu Fresh Bakery",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Hamas",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('4695', 'HAMAS'), ('11911', 'HAMAS TV')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
    "input": "Hezbollah",
    "label": "correct",
    "why": "answer matched=True, OFAC listed=True [('24588', 'ANSAR HEZBOLLAH'), ('4697', 'LEBANESE HEZBOLLAH')]"
@@ -1040,6 +1285,13 @@
    "intent": "Sanctions Screening Match",
    "miner": "cachet-sanctions",
    "input": "Ibadan Garden Supplies Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Ibadan Solar Supplies Ltd",
    "label": "correct",
    "why": "answer matched=False, OFAC listed=False []"
   },
@@ -1056,6 +1308,13 @@
    "input": "Kim Jong Un",
    "label": "correct",
    "why": "answer matched=True, OFAC listed=True [('20157', 'KIM, Jong Un')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
+   "input": "Korea Kwangson Banking Corp",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('11581', 'KOREA KWANGSON BANKING CORP')]"
   },
   {
    "intent": "Sanctions Screening Match",
@@ -1081,6 +1340,13 @@
   {
    "intent": "Sanctions Screening Match",
    "miner": "cachet-sanctions",
+   "input": "Rosoboronexport",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "cachet-sanctions",
    "input": "Viktor Bout",
    "label": "correct",
    "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]"
@@ -1091,6 +1357,76 @@
    "input": "Wagner Group",
    "label": "correct",
    "why": "answer matched=True, OFAC listed=True [('22543', 'WAGNER GROUP')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "chainsight-oracle",
+   "input": "Enugu Fresh Bakery",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "chainsight-oracle",
+   "input": "Hamas",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('4695', 'HAMAS'), ('11911', 'HAMAS TV')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "chainsight-oracle",
+   "input": "Ibadan Solar Supplies Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "chainsight-oracle",
+   "input": "Korea Kwangson Banking Corp",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('11581', 'KOREA KWANGSON BANKING CORP')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "chainsight-oracle",
+   "input": "Rosoboronexport",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Enugu Fresh Bakery",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Hamas",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('4695', 'HAMAS'), ('11911', 'HAMAS TV')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Ibadan Solar Supplies Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Korea Kwangson Banking Corp",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('11581', 'KOREA KWANGSON BANKING CORP')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Rosoboronexport",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
   },
   {
    "intent": "Sanctions Screening Match",
@@ -1255,6 +1591,76 @@
   },
   {
    "intent": "Vulnerability Triage",
+   "miner": "a1-preflight",
+   "input": "CVE-2019-11510",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [9.9, 10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "a1-preflight",
+   "input": "CVE-2022-0847",
+   "label": "correct",
+   "why": "answer 7.8, NVD v3 scores [7.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "a1-preflight",
+   "input": "CVE-2023-20198",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "a1-preflight",
+   "input": "CVE-2023-44487",
+   "label": "correct",
+   "why": "answer 7.5, NVD v3 scores [7.5]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "a1-preflight",
+   "input": "CVE-2023-4863",
+   "label": "correct",
+   "why": "answer 8.8, NVD v3 scores [8.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "codewire-vulnerability-triage",
+   "input": "CVE-2019-11510",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [9.9, 10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "codewire-vulnerability-triage",
+   "input": "CVE-2022-0847",
+   "label": "correct",
+   "why": "answer 7.8, NVD v3 scores [7.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "codewire-vulnerability-triage",
+   "input": "CVE-2023-20198",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "codewire-vulnerability-triage",
+   "input": "CVE-2023-44487",
+   "label": "correct",
+   "why": "answer 7.5, NVD v3 scores [7.5]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "codewire-vulnerability-triage",
+   "input": "CVE-2023-4863",
+   "label": "correct",
+   "why": "answer 8.8, NVD v3 scores [8.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
    "miner": "vuln-alpine-secdb",
    "input": "CVE-2014-0160",
    "label": "empty",
@@ -1326,9 +1732,23 @@
   {
    "intent": "Vulnerability Triage",
    "miner": "vuln-circl-cve",
+   "input": "CVE-2019-11510",
+   "label": "correct",
+   "why": "answer 9.9, NVD v3 scores [9.9, 10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
    "input": "CVE-2021-44228",
    "label": "correct",
    "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2022-0847",
+   "label": "correct",
+   "why": "answer 7.8, NVD v3 scores [7.8]"
   },
   {
    "intent": "Vulnerability Triage",
@@ -1340,9 +1760,30 @@
   {
    "intent": "Vulnerability Triage",
    "miner": "vuln-circl-cve",
+   "input": "CVE-2023-20198",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
    "input": "CVE-2023-34362",
    "label": "correct",
    "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2023-44487",
+   "label": "correct",
+   "why": "answer 7.5, NVD v3 scores [7.5]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "vuln-circl-cve",
+   "input": "CVE-2023-4863",
+   "label": "correct",
+   "why": "answer 8.8, NVD v3 scores [8.8]"
   },
   {
    "intent": "Vulnerability Triage",
@@ -1431,9 +1872,23 @@
   {
    "intent": "Vulnerability Triage",
    "miner": "zk-cve-triage",
+   "input": "CVE-2019-11510",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [9.9, 10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
    "input": "CVE-2021-44228",
    "label": "correct",
    "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2022-0847",
+   "label": "correct",
+   "why": "answer 7.8, NVD v3 scores [7.8]"
   },
   {
    "intent": "Vulnerability Triage",
@@ -1445,9 +1900,30 @@
   {
    "intent": "Vulnerability Triage",
    "miner": "zk-cve-triage",
+   "input": "CVE-2023-20198",
+   "label": "correct",
+   "why": "answer 10.0, NVD v3 scores [10.0]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
    "input": "CVE-2023-34362",
    "label": "correct",
    "why": "answer 9.8, NVD v3 scores [9.8]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2023-44487",
+   "label": "correct",
+   "why": "answer 7.5, NVD v3 scores [7.5]"
+  },
+  {
+   "intent": "Vulnerability Triage",
+   "miner": "zk-cve-triage",
+   "input": "CVE-2023-4863",
+   "label": "correct",
+   "why": "answer 8.8, NVD v3 scores [8.8]"
   },
   {
    "intent": "Vulnerability Triage",
@@ -1532,6 +2008,41 @@
    "input": "Mumbai 2026-11-22",
    "label": "correct",
    "why": "answer 32.6C, archive 32.6C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "New York 2026-11-23",
+   "label": "correct",
+   "why": "answer 20.5C, archive 20.2C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Nairobi 2026-11-24",
+   "label": "correct",
+   "why": "answer 23.1C, archive 23.1C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Tokyo 2026-11-25",
+   "label": "correct",
+   "why": "answer 13.6C, archive 13.9C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "London 2026-11-26",
+   "label": "correct",
+   "why": "answer 5.8C, archive 5.6C"
+  },
+  {
+   "intent": "Weather Forecast Verify",
+   "miner": "a1-preflight",
+   "input": "Lagos 2026-11-27",
+   "label": "correct",
+   "why": "answer 31.8C, archive 31.8C"
   },
   {
    "intent": "Weather Forecast Verify",

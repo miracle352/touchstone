@@ -1,14 +1,15 @@
 {
  "intent": "DNS_RECORD_LOOKUP_GENERAL",
  "covered": true,
+ "leaderboard_epoch": 93,
  "leaderboard_rank1": "guardwire-dns-record-lookup",
- "leaderboard_rank1_checked": "6/6",
+ "leaderboard_rank1_checked": "10/10",
  "candidates": [
   {
    "miner": "guardwire-dns-record-lookup",
-   "checked": "6/6",
+   "checked": "10/10",
    "accuracy_pct": 100.0,
-   "wilson_low": 0.61,
+   "wilson_low": 0.722,
    "leaderboard_rank": 1
   },
   {
@@ -30,9 +31,9 @@
    "checked": "6/6",
    "accuracy_pct": 100.0,
    "wilson_low": 0.61,
-   "leaderboard_rank": 5
+   "leaderboard_rank": 4
   }
  ],
- "built_utc": "2026-11-30T19:29:47Z",
+ "built_utc": "2026-12-01T09:15:24Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent DNS_RECORD_LOOKUP_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

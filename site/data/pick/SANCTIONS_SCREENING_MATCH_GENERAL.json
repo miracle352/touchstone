@@ -1,14 +1,15 @@
 {
  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
  "covered": true,
- "leaderboard_rank1": "zk-sanctions",
- "leaderboard_rank1_checked": "6/11",
+ "leaderboard_epoch": 93,
+ "leaderboard_rank1": "chainsight-oracle",
+ "leaderboard_rank1_checked": "5/5",
  "candidates": [
   {
    "miner": "cachet-sanctions",
-   "checked": "11/11",
+   "checked": "16/16",
    "accuracy_pct": 100.0,
-   "wilson_low": 0.741,
+   "wilson_low": 0.806,
    "leaderboard_rank": 3
   },
   {
@@ -16,7 +17,21 @@
    "checked": "6/6",
    "accuracy_pct": 100.0,
    "wilson_low": 0.61,
-   "leaderboard_rank": 7
+   "leaderboard_rank": 4
+  },
+  {
+   "miner": "chainsight-oracle",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 1
+  },
+  {
+   "miner": "counterproof-sanctions-screener",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 2
   },
   {
    "miner": "a1-preflight",
@@ -30,16 +45,16 @@
    "checked": "6/11",
    "accuracy_pct": 54.5,
    "wilson_low": 0.28,
-   "leaderboard_rank": 1
+   "leaderboard_rank": 7
   },
   {
    "miner": "san-os-eu",
    "checked": "0/6",
    "accuracy_pct": 0.0,
    "wilson_low": 0.0,
-   "leaderboard_rank": 4
+   "leaderboard_rank": 14
   }
  ],
- "built_utc": "2026-11-30T19:29:47Z",
+ "built_utc": "2026-12-01T09:15:24Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent SANCTIONS_SCREENING_MATCH_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

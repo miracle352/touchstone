@@ -275,6 +275,16 @@
   },
   "why": "answer True, DoH says True"
  },
+ "DNS_RECORD_LOOKUP_GENERAL|guardwire-dns-record-lookup|{\"name\": \"cloudflare.com\", \"record_type\": \"AAAA\"}": {
+  "intent": "DNS_RECORD_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "guardwire-dns-record-lookup",
+  "params": {
+   "name": "cloudflare.com",
+   "record_type": "AAAA"
+  },
+  "why": "answer True, DoH says True"
+ },
  "DNS_RECORD_LOOKUP_GENERAL|guardwire-dns-record-lookup|{\"name\": \"cloudflare.com\", \"record_type\": \"CAA\"}": {
   "intent": "DNS_RECORD_LOOKUP_GENERAL",
   "label": "correct",
@@ -305,6 +315,16 @@
   },
   "why": "answer False, DoH says False"
  },
+ "DNS_RECORD_LOOKUP_GENERAL|guardwire-dns-record-lookup|{\"name\": \"github.com\", \"record_type\": \"MX\"}": {
+  "intent": "DNS_RECORD_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "guardwire-dns-record-lookup",
+  "params": {
+   "name": "github.com",
+   "record_type": "MX"
+  },
+  "why": "answer True, DoH says True"
+ },
  "DNS_RECORD_LOOKUP_GENERAL|guardwire-dns-record-lookup|{\"name\": \"google.com\", \"record_type\": \"MX\"}": {
   "intent": "DNS_RECORD_LOOKUP_GENERAL",
   "label": "correct",
@@ -324,6 +344,26 @@
    "record_type": "A"
   },
   "why": "answer False, DoH says False"
+ },
+ "DNS_RECORD_LOOKUP_GENERAL|guardwire-dns-record-lookup|{\"name\": \"touchstone-nonexistent-dec1.com\", \"record_type\": \"A\"}": {
+  "intent": "DNS_RECORD_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "guardwire-dns-record-lookup",
+  "params": {
+   "name": "touchstone-nonexistent-dec1.com",
+   "record_type": "A"
+  },
+  "why": "answer False, DoH says False"
+ },
+ "DNS_RECORD_LOOKUP_GENERAL|guardwire-dns-record-lookup|{\"name\": \"wikipedia.org\", \"record_type\": \"NS\"}": {
+  "intent": "DNS_RECORD_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "guardwire-dns-record-lookup",
+  "params": {
+   "name": "wikipedia.org",
+   "record_type": "NS"
+  },
+  "why": "answer True, DoH says True"
  },
  "DNS_RECORD_LOOKUP_GENERAL|guardwire-dns-record-lookup|{\"name\": \"wikipedia.org\", \"record_type\": \"TXT\"}": {
   "intent": "DNS_RECORD_LOOKUP_GENERAL",
@@ -455,12 +495,30 @@
   },
   "why": "answer True, DoH says True"
  },
+ "FACT_CHECK_GENERAL|factwire-fact-check|{\"claim\": \"Australia is in the Northern Hemisphere.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "abstain",
+  "miner": "factwire-fact-check",
+  "params": {
+   "claim": "Australia is in the Northern Hemisphere."
+  },
+  "why": "verdict 'Unverified'"
+ },
  "FACT_CHECK_GENERAL|factwire-fact-check|{\"claim\": \"Canberra is the capital of Australia.\"}": {
   "intent": "FACT_CHECK_GENERAL",
   "label": "abstain",
   "miner": "factwire-fact-check",
   "params": {
    "claim": "Canberra is the capital of Australia."
+  },
+  "why": "verdict 'Unverified'"
+ },
+ "FACT_CHECK_GENERAL|factwire-fact-check|{\"claim\": \"Lagos is the capital of Ghana.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "abstain",
+  "miner": "factwire-fact-check",
+  "params": {
+   "claim": "Lagos is the capital of Ghana."
   },
   "why": "verdict 'Unverified'"
  },
@@ -518,12 +576,30 @@
   },
   "why": "verdict 'Unverified'"
  },
+ "FACT_CHECK_GENERAL|factwire-fact-check|{\"claim\": \"The Eiffel Tower was completed in 1889.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "abstain",
+  "miner": "factwire-fact-check",
+  "params": {
+   "claim": "The Eiffel Tower was completed in 1889."
+  },
+  "why": "verdict 'Unverified'"
+ },
  "FACT_CHECK_GENERAL|factwire-fact-check|{\"claim\": \"The Great Wall of China is visible from the Moon with the naked eye.\"}": {
   "intent": "FACT_CHECK_GENERAL",
   "label": "abstain",
   "miner": "factwire-fact-check",
   "params": {
    "claim": "The Great Wall of China is visible from the Moon with the naked eye."
+  },
+  "why": "verdict 'Unverified'"
+ },
+ "FACT_CHECK_GENERAL|factwire-fact-check|{\"claim\": \"The Nile flows into the Mediterranean Sea.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "abstain",
+  "miner": "factwire-fact-check",
+  "params": {
+   "claim": "The Nile flows into the Mediterranean Sea."
   },
   "why": "verdict 'Unverified'"
  },
@@ -572,6 +648,24 @@
   },
   "why": "verdict 'Unverified'"
  },
+ "FACT_CHECK_GENERAL|factwire-fact-check|{\"claim\": \"Water is made of hydrogen and oxygen.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "abstain",
+  "miner": "factwire-fact-check",
+  "params": {
+   "claim": "Water is made of hydrogen and oxygen."
+  },
+  "why": "verdict 'Unverified'"
+ },
+ "FACT_CHECK_GENERAL|livecert|{\"claim\": \"Australia is in the Northern Hemisphere.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "livecert",
+  "params": {
+   "claim": "Australia is in the Northern Hemisphere."
+  },
+  "why": "verdict 'False', truth False"
+ },
  "FACT_CHECK_GENERAL|livecert|{\"claim\": \"Canberra is the capital of Australia.\"}": {
   "intent": "FACT_CHECK_GENERAL",
   "label": "correct",
@@ -580,6 +674,15 @@
    "claim": "Canberra is the capital of Australia."
   },
   "why": "verdict 'True', truth True"
+ },
+ "FACT_CHECK_GENERAL|livecert|{\"claim\": \"Lagos is the capital of Ghana.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "livecert",
+  "params": {
+   "claim": "Lagos is the capital of Ghana."
+  },
+  "why": "verdict 'False', truth False"
  },
  "FACT_CHECK_GENERAL|livecert|{\"claim\": \"Mount Everest is the highest mountain above sea level.\"}": {
   "intent": "FACT_CHECK_GENERAL",
@@ -635,6 +738,15 @@
   },
   "why": "verdict 'False', truth False"
  },
+ "FACT_CHECK_GENERAL|livecert|{\"claim\": \"The Eiffel Tower was completed in 1889.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "livecert",
+  "params": {
+   "claim": "The Eiffel Tower was completed in 1889."
+  },
+  "why": "verdict 'True', truth True"
+ },
  "FACT_CHECK_GENERAL|livecert|{\"claim\": \"The Great Wall of China is visible from the Moon with the naked eye.\"}": {
   "intent": "FACT_CHECK_GENERAL",
   "label": "abstain",
@@ -643,6 +755,15 @@
    "claim": "The Great Wall of China is visible from the Moon with the naked eye."
   },
   "why": "verdict 'Unverified'"
+ },
+ "FACT_CHECK_GENERAL|livecert|{\"claim\": \"The Nile flows into the Mediterranean Sea.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "livecert",
+  "params": {
+   "claim": "The Nile flows into the Mediterranean Sea."
+  },
+  "why": "verdict 'True', truth True"
  },
  "FACT_CHECK_GENERAL|livecert|{\"claim\": \"The Treaty of Versailles was signed in 1919.\"}": {
   "intent": "FACT_CHECK_GENERAL",
@@ -697,6 +818,105 @@
    "claim": "Water boils at 100 degrees Celsius at sea level."
   },
   "why": "verdict 'True', truth True"
+ },
+ "FACT_CHECK_GENERAL|livecert|{\"claim\": \"Water is made of hydrogen and oxygen.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "livecert",
+  "params": {
+   "claim": "Water is made of hydrogen and oxygen."
+  },
+  "why": "verdict 'True', truth True"
+ },
+ "FACT_CHECK_GENERAL|sentinel-risk-oracle|{\"claim\": \"Australia is in the Northern Hemisphere.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "sentinel-risk-oracle",
+  "params": {
+   "claim": "Australia is in the Northern Hemisphere."
+  },
+  "why": "verdict 'False', truth False"
+ },
+ "FACT_CHECK_GENERAL|sentinel-risk-oracle|{\"claim\": \"Lagos is the capital of Ghana.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "sentinel-risk-oracle",
+  "params": {
+   "claim": "Lagos is the capital of Ghana."
+  },
+  "why": "verdict 'False', truth False"
+ },
+ "FACT_CHECK_GENERAL|sentinel-risk-oracle|{\"claim\": \"The Eiffel Tower was completed in 1889.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "sentinel-risk-oracle",
+  "params": {
+   "claim": "The Eiffel Tower was completed in 1889."
+  },
+  "why": "verdict 'True', truth True"
+ },
+ "FACT_CHECK_GENERAL|sentinel-risk-oracle|{\"claim\": \"The Nile flows into the Mediterranean Sea.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "sentinel-risk-oracle",
+  "params": {
+   "claim": "The Nile flows into the Mediterranean Sea."
+  },
+  "why": "verdict 'True', truth True"
+ },
+ "FACT_CHECK_GENERAL|sentinel-risk-oracle|{\"claim\": \"Water is made of hydrogen and oxygen.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "sentinel-risk-oracle",
+  "params": {
+   "claim": "Water is made of hydrogen and oxygen."
+  },
+  "why": "verdict 'True', truth True"
+ },
+ "FACT_CHECK_GENERAL|telegraph-intent-miner|{\"claim\": \"Australia is in the Northern Hemisphere.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "abstain",
+  "miner": "telegraph-intent-miner",
+  "params": {
+   "claim": "Australia is in the Northern Hemisphere."
+  },
+  "why": "verdict 'Unverified'"
+ },
+ "FACT_CHECK_GENERAL|telegraph-intent-miner|{\"claim\": \"Lagos is the capital of Ghana.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "telegraph-intent-miner",
+  "params": {
+   "claim": "Lagos is the capital of Ghana."
+  },
+  "why": "verdict 'False', truth False"
+ },
+ "FACT_CHECK_GENERAL|telegraph-intent-miner|{\"claim\": \"The Eiffel Tower was completed in 1889.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "telegraph-intent-miner",
+  "params": {
+   "claim": "The Eiffel Tower was completed in 1889."
+  },
+  "why": "verdict 'Mostly True', truth True"
+ },
+ "FACT_CHECK_GENERAL|telegraph-intent-miner|{\"claim\": \"The Nile flows into the Mediterranean Sea.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "telegraph-intent-miner",
+  "params": {
+   "claim": "The Nile flows into the Mediterranean Sea."
+  },
+  "why": "verdict 'Mostly True', truth True"
+ },
+ "FACT_CHECK_GENERAL|telegraph-intent-miner|{\"claim\": \"Water is made of hydrogen and oxygen.\"}": {
+  "intent": "FACT_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "telegraph-intent-miner",
+  "params": {
+   "claim": "Water is made of hydrogen and oxygen."
+  },
+  "why": "verdict 'Mostly True', truth True"
  },
  "FACT_CHECK_GENERAL|telegraph-verity-intelligence|{\"claim\": \"Mount Everest is the highest mountain above sea level.\"}": {
   "intent": "FACT_CHECK_GENERAL",
@@ -974,6 +1194,17 @@
   },
   "why": "answer 9.231, World Bank [9.23, 9.23]"
  },
+ "MACRO_ECONOMIC_INDICATOR_GENERAL|txlens|{\"country\": \"Germany\", \"indicator\": \"unemployment rate\", \"year\": 2022}": {
+  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "country": "Germany",
+   "indicator": "unemployment rate",
+   "year": 2022
+  },
+  "why": "answer 3.137, World Bank [3.14, 3.1]"
+ },
  "MACRO_ECONOMIC_INDICATOR_GENERAL|txlens|{\"country\": \"Germany\", \"indicator\": \"unemployment rate\", \"year\": 2023}": {
   "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
   "label": "correct",
@@ -985,6 +1216,17 @@
   },
   "why": "answer 3.071, World Bank [3.07, 2.98]"
  },
+ "MACRO_ECONOMIC_INDICATOR_GENERAL|txlens|{\"country\": \"India\", \"indicator\": \"unemployment rate\", \"year\": 2022}": {
+  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "country": "India",
+   "indicator": "unemployment rate",
+   "year": 2022
+  },
+  "why": "answer 4.822, World Bank [4.82, 4.82]"
+ },
  "MACRO_ECONOMIC_INDICATOR_GENERAL|txlens|{\"country\": \"India\", \"indicator\": \"unemployment rate\", \"year\": 2023}": {
   "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
   "label": "correct",
@@ -995,6 +1237,28 @@
    "year": 2023
   },
   "why": "answer 4.172, World Bank [4.17, 4.17]"
+ },
+ "MACRO_ECONOMIC_INDICATOR_GENERAL|txlens|{\"country\": \"Japan\", \"indicator\": \"unemployment rate\", \"year\": 2023}": {
+  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "country": "Japan",
+   "indicator": "unemployment rate",
+   "year": 2023
+  },
+  "why": "answer 2.6, World Bank [2.6, 2.59]"
+ },
+ "MACRO_ECONOMIC_INDICATOR_GENERAL|txlens|{\"country\": \"Nigeria\", \"indicator\": \"unemployment rate\", \"year\": 2023}": {
+  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "country": "Nigeria",
+   "indicator": "unemployment rate",
+   "year": 2023
+  },
+  "why": "answer 3.074, World Bank [3.07, 3.07]"
  },
  "MACRO_ECONOMIC_INDICATOR_GENERAL|txlens|{\"country\": \"South Africa\", \"indicator\": \"unemployment rate\", \"year\": 2023}": {
   "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
@@ -1142,6 +1406,56 @@
   "params": {
    "chain": "ethereum",
    "tx_hash": "0x8a76c0aed781bf359de202bede58a987095a0dff4239df208267627213a87ecf"
+  },
+  "why": "all present fields match RPC"
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL|a1-preflight|{\"chain\": \"ethereum\", \"tx_hash\": \"0xa009db9ee822aa3f8abf5479c131e91efb5bc78be986c5623e283368ce7b6a01\"}": {
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "chain": "ethereum",
+   "tx_hash": "0xa009db9ee822aa3f8abf5479c131e91efb5bc78be986c5623e283368ce7b6a01"
+  },
+  "why": "all present fields match RPC"
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL|a1-preflight|{\"chain\": \"ethereum\", \"tx_hash\": \"0xc2a390b435f5310e2cd16bb218347b43a0f8227feb2536188c6e7cf38f9fd5a3\"}": {
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "chain": "ethereum",
+   "tx_hash": "0xc2a390b435f5310e2cd16bb218347b43a0f8227feb2536188c6e7cf38f9fd5a3"
+  },
+  "why": "all present fields match RPC"
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL|a1-preflight|{\"chain\": \"ethereum\", \"tx_hash\": \"0xc76a8431539cb141b00c153a5c7ced9aac8adaa89af9b33681ccc80e1309a7e4\"}": {
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "chain": "ethereum",
+   "tx_hash": "0xc76a8431539cb141b00c153a5c7ced9aac8adaa89af9b33681ccc80e1309a7e4"
+  },
+  "why": "all present fields match RPC"
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL|a1-preflight|{\"chain\": \"ethereum\", \"tx_hash\": \"0xd91ccc0374fd61ef6500e1e094e74ef17cbf78b7a8136fab953debded4c9137a\"}": {
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "chain": "ethereum",
+   "tx_hash": "0xd91ccc0374fd61ef6500e1e094e74ef17cbf78b7a8136fab953debded4c9137a"
+  },
+  "why": "all present fields match RPC"
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL|a1-preflight|{\"chain\": \"ethereum\", \"tx_hash\": \"0xffd7f1067a7002330de1f59b72e8e37e1cc4fdadf873faebf89275af42a953d2\"}": {
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "chain": "ethereum",
+   "tx_hash": "0xffd7f1067a7002330de1f59b72e8e37e1cc4fdadf873faebf89275af42a953d2"
   },
   "why": "all present fields match RPC"
  },
@@ -1417,6 +1731,24 @@
   },
   "why": "answer matched=True, OFAC listed=True [('25578', 'BANK MELLI IRAN'), ('25419', 'BANK MELLI IRAN ZAO')]"
  },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Enugu Fresh Bakery\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "cachet-sanctions",
+  "params": {
+   "name": "Enugu Fresh Bakery"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Hamas\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "cachet-sanctions",
+  "params": {
+   "name": "Hamas"
+  },
+  "why": "answer matched=True, OFAC listed=True [('4695', 'HAMAS'), ('11911', 'HAMAS TV')]"
+ },
  "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Hezbollah\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
   "label": "correct",
@@ -1432,6 +1764,15 @@
   "miner": "cachet-sanctions",
   "params": {
    "name": "Ibadan Garden Supplies Ltd"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Ibadan Solar Supplies Ltd\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "cachet-sanctions",
+  "params": {
+   "name": "Ibadan Solar Supplies Ltd"
   },
   "why": "answer matched=False, OFAC listed=False []"
  },
@@ -1452,6 +1793,15 @@
    "name": "Kim Jong Un"
   },
   "why": "answer matched=True, OFAC listed=True [('20157', 'KIM, Jong Un')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Korea Kwangson Banking Corp\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "cachet-sanctions",
+  "params": {
+   "name": "Korea Kwangson Banking Corp"
+  },
+  "why": "answer matched=True, OFAC listed=True [('11581', 'KOREA KWANGSON BANKING CORP')]"
  },
  "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Kumasi Tile Works\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
@@ -1480,6 +1830,15 @@
   },
   "why": "answer matched=True, OFAC listed=True [('17022', 'ROSNEFT'), ('17022', 'ROSNEFT OIL COMPANY')]"
  },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Rosoboronexport\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "cachet-sanctions",
+  "params": {
+   "name": "Rosoboronexport"
+  },
+  "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
+ },
  "SANCTIONS_SCREENING_MATCH_GENERAL|cachet-sanctions|{\"name\": \"Viktor Bout\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
   "label": "correct",
@@ -1497,6 +1856,96 @@
    "name": "Wagner Group"
   },
   "why": "answer matched=True, OFAC listed=True [('22543', 'WAGNER GROUP')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|chainsight-oracle|{\"name\": \"Enugu Fresh Bakery\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "name": "Enugu Fresh Bakery"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|chainsight-oracle|{\"name\": \"Hamas\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "name": "Hamas"
+  },
+  "why": "answer matched=True, OFAC listed=True [('4695', 'HAMAS'), ('11911', 'HAMAS TV')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|chainsight-oracle|{\"name\": \"Ibadan Solar Supplies Ltd\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "name": "Ibadan Solar Supplies Ltd"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|chainsight-oracle|{\"name\": \"Korea Kwangson Banking Corp\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "name": "Korea Kwangson Banking Corp"
+  },
+  "why": "answer matched=True, OFAC listed=True [('11581', 'KOREA KWANGSON BANKING CORP')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|chainsight-oracle|{\"name\": \"Rosoboronexport\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "name": "Rosoboronexport"
+  },
+  "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Enugu Fresh Bakery\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Enugu Fresh Bakery"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Hamas\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Hamas"
+  },
+  "why": "answer matched=True, OFAC listed=True [('4695', 'HAMAS'), ('11911', 'HAMAS TV')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Ibadan Solar Supplies Ltd\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Ibadan Solar Supplies Ltd"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Korea Kwangson Banking Corp\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Korea Kwangson Banking Corp"
+  },
+  "why": "answer matched=True, OFAC listed=True [('11581', 'KOREA KWANGSON BANKING CORP')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Rosoboronexport\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Rosoboronexport"
+  },
+  "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
  },
  "SANCTIONS_SCREENING_MATCH_GENERAL|san-os-eu|{\"name\": \"Hezbollah\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
@@ -1705,6 +2154,96 @@
   },
   "why": "matched is null / not an answer"
  },
+ "VULNERABILITY_TRIAGE_GENERAL|a1-preflight|{\"cve_id\": \"CVE-2019-11510\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "cve_id": "CVE-2019-11510"
+  },
+  "why": "answer 10.0, NVD v3 scores [9.9, 10.0]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|a1-preflight|{\"cve_id\": \"CVE-2022-0847\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "cve_id": "CVE-2022-0847"
+  },
+  "why": "answer 7.8, NVD v3 scores [7.8]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|a1-preflight|{\"cve_id\": \"CVE-2023-20198\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "cve_id": "CVE-2023-20198"
+  },
+  "why": "answer 10.0, NVD v3 scores [10.0]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|a1-preflight|{\"cve_id\": \"CVE-2023-44487\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "cve_id": "CVE-2023-44487"
+  },
+  "why": "answer 7.5, NVD v3 scores [7.5]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|a1-preflight|{\"cve_id\": \"CVE-2023-4863\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "cve_id": "CVE-2023-4863"
+  },
+  "why": "answer 8.8, NVD v3 scores [8.8]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|codewire-vulnerability-triage|{\"cve_id\": \"CVE-2019-11510\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "codewire-vulnerability-triage",
+  "params": {
+   "cve_id": "CVE-2019-11510"
+  },
+  "why": "answer 10.0, NVD v3 scores [9.9, 10.0]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|codewire-vulnerability-triage|{\"cve_id\": \"CVE-2022-0847\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "codewire-vulnerability-triage",
+  "params": {
+   "cve_id": "CVE-2022-0847"
+  },
+  "why": "answer 7.8, NVD v3 scores [7.8]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|codewire-vulnerability-triage|{\"cve_id\": \"CVE-2023-20198\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "codewire-vulnerability-triage",
+  "params": {
+   "cve_id": "CVE-2023-20198"
+  },
+  "why": "answer 10.0, NVD v3 scores [10.0]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|codewire-vulnerability-triage|{\"cve_id\": \"CVE-2023-44487\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "codewire-vulnerability-triage",
+  "params": {
+   "cve_id": "CVE-2023-44487"
+  },
+  "why": "answer 7.5, NVD v3 scores [7.5]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|codewire-vulnerability-triage|{\"cve_id\": \"CVE-2023-4863\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "codewire-vulnerability-triage",
+  "params": {
+   "cve_id": "CVE-2023-4863"
+  },
+  "why": "answer 8.8, NVD v3 scores [8.8]"
+ },
  "VULNERABILITY_TRIAGE_GENERAL|vuln-alpine-secdb|{\"cve_id\": \"CVE-2014-0160\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
   "label": "empty",
@@ -1795,6 +2334,15 @@
   },
   "why": "answer 9.8, NVD v3 scores [9.8]"
  },
+ "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2019-11510\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "vuln-circl-cve",
+  "params": {
+   "cve_id": "CVE-2019-11510"
+  },
+  "why": "answer 9.9, NVD v3 scores [9.9, 10.0]"
+ },
  "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2021-44228\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
   "label": "correct",
@@ -1803,6 +2351,15 @@
    "cve_id": "CVE-2021-44228"
   },
   "why": "answer 10.0, NVD v3 scores [10.0]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2022-0847\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "vuln-circl-cve",
+  "params": {
+   "cve_id": "CVE-2022-0847"
+  },
+  "why": "answer 7.8, NVD v3 scores [7.8]"
  },
  "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2022-22965\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
@@ -1813,6 +2370,15 @@
   },
   "why": "answer 9.8, NVD v3 scores [9.8]"
  },
+ "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2023-20198\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "vuln-circl-cve",
+  "params": {
+   "cve_id": "CVE-2023-20198"
+  },
+  "why": "answer 10.0, NVD v3 scores [10.0]"
+ },
  "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2023-34362\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
   "label": "correct",
@@ -1821,6 +2387,24 @@
    "cve_id": "CVE-2023-34362"
   },
   "why": "answer 9.8, NVD v3 scores [9.8]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2023-44487\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "vuln-circl-cve",
+  "params": {
+   "cve_id": "CVE-2023-44487"
+  },
+  "why": "answer 7.5, NVD v3 scores [7.5]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2023-4863\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "vuln-circl-cve",
+  "params": {
+   "cve_id": "CVE-2023-4863"
+  },
+  "why": "answer 8.8, NVD v3 scores [8.8]"
  },
  "VULNERABILITY_TRIAGE_GENERAL|vuln-circl-cve|{\"cve_id\": \"CVE-2023-4966\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
@@ -1930,6 +2514,15 @@
   },
   "why": "answer 9.8, NVD v3 scores [9.8]"
  },
+ "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2019-11510\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "zk-cve-triage",
+  "params": {
+   "cve_id": "CVE-2019-11510"
+  },
+  "why": "answer 10.0, NVD v3 scores [9.9, 10.0]"
+ },
  "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2021-44228\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
   "label": "correct",
@@ -1938,6 +2531,15 @@
    "cve_id": "CVE-2021-44228"
   },
   "why": "answer 10.0, NVD v3 scores [10.0]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2022-0847\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "zk-cve-triage",
+  "params": {
+   "cve_id": "CVE-2022-0847"
+  },
+  "why": "answer 7.8, NVD v3 scores [7.8]"
  },
  "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2022-22965\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
@@ -1948,6 +2550,15 @@
   },
   "why": "answer 9.8, NVD v3 scores [9.8]"
  },
+ "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2023-20198\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "zk-cve-triage",
+  "params": {
+   "cve_id": "CVE-2023-20198"
+  },
+  "why": "answer 10.0, NVD v3 scores [10.0]"
+ },
  "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2023-34362\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
   "label": "correct",
@@ -1956,6 +2567,24 @@
    "cve_id": "CVE-2023-34362"
   },
   "why": "answer 9.8, NVD v3 scores [9.8]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2023-44487\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "zk-cve-triage",
+  "params": {
+   "cve_id": "CVE-2023-44487"
+  },
+  "why": "answer 7.5, NVD v3 scores [7.5]"
+ },
+ "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2023-4863\"}": {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "label": "correct",
+  "miner": "zk-cve-triage",
+  "params": {
+   "cve_id": "CVE-2023-4863"
+  },
+  "why": "answer 8.8, NVD v3 scores [8.8]"
  },
  "VULNERABILITY_TRIAGE_GENERAL|zk-cve-triage|{\"cve_id\": \"CVE-2023-4966\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
@@ -2074,6 +2703,56 @@
    "location": "Mumbai"
   },
   "why": "answer 32.6C, archive 32.6C"
+ },
+ "WEATHER_FORECAST_VERIFY_GENERAL|a1-preflight|{\"date\": \"2026-11-23\", \"location\": \"New York\"}": {
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "date": "2026-11-23",
+   "location": "New York"
+  },
+  "why": "answer 20.5C, archive 20.2C"
+ },
+ "WEATHER_FORECAST_VERIFY_GENERAL|a1-preflight|{\"date\": \"2026-11-24\", \"location\": \"Nairobi\"}": {
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "date": "2026-11-24",
+   "location": "Nairobi"
+  },
+  "why": "answer 23.1C, archive 23.1C"
+ },
+ "WEATHER_FORECAST_VERIFY_GENERAL|a1-preflight|{\"date\": \"2026-11-25\", \"location\": \"Tokyo\"}": {
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "date": "2026-11-25",
+   "location": "Tokyo"
+  },
+  "why": "answer 13.6C, archive 13.9C"
+ },
+ "WEATHER_FORECAST_VERIFY_GENERAL|a1-preflight|{\"date\": \"2026-11-26\", \"location\": \"London\"}": {
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "date": "2026-11-26",
+   "location": "London"
+  },
+  "why": "answer 5.8C, archive 5.6C"
+ },
+ "WEATHER_FORECAST_VERIFY_GENERAL|a1-preflight|{\"date\": \"2026-11-27\", \"location\": \"Lagos\"}": {
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "date": "2026-11-27",
+   "location": "Lagos"
+  },
+  "why": "answer 31.8C, archive 31.8C"
  },
  "WEATHER_FORECAST_VERIFY_GENERAL|sentinel-risk-oracle|{\"date\": \"2026-10-25\", \"location\": \"Nairobi\"}": {
   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",

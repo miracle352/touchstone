@@ -68,7 +68,8 @@ def test_wrong_answer_is_never_returned_next_miner_tried():
 
 
 def test_unchecked_answer_comes_back_null_not_clean():
-    with network(Fake({"cachet-sanctions": {"matched": None}, "txlens": {"matched": False}, "a1-preflight": {"matched": False}})):
+    first, *rest = [c["miner"] for c in core.candidates(core.SANCTIONS)]
+    with network(Fake({first: {"matched": None}, **{m: {"matched": False} for m in rest}})):
         out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})  # listed: every "no match" is wrong
     assert out["matched"] is None and out["touchstone"]["status"] == "unchecked"
     assert "OFAC" in out["touchstone"]["reason"]

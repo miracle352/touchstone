@@ -26,7 +26,8 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 MINERS = os.path.join(ROOT, "results", "board", "miners.json")
-LEADERBOARD = os.path.join(ROOT, "results", "leaderboard_snapshot.json")
+LEADERBOARD = os.path.join(ROOT, "results", "leaderboard_snapshot.json")  # epoch 78, the benchmark's snapshot
+LEADERBOARD_LATEST = os.path.join(ROOT, "results", "leaderboard_snapshot_dec1.json")  # newest recheck, if present
 DECISIONS = os.path.join(ROOT, "results", "touchstone_ask.jsonl")
 
 # Params each covered intent takes (from GET devnode/engine/v1/intents/<INTENT>).
@@ -58,16 +59,33 @@ def load_evidence():
     return ev
 
 
+def _active_rows(intent):
+    """Active leaderboard rows for an intent from the newest snapshot that has any, and that snapshot's epoch."""
+    for path in (LEADERBOARD_LATEST, LEADERBOARD):
+        if not os.path.exists(path):
+            continue
+        lb = json.load(open(path))
+        rows = [r for r in lb["intents"].get(intent, []) if r.get("activation_status") == "active"]
+        if rows:
+            return rows, lb.get("epoch")
+    return [], None
+
+
 def rank1(intent):
-    lb = json.load(open(LEADERBOARD))
-    rows = [r for r in lb["intents"].get(intent, []) if r.get("activation_status") == "active"]
+    rows, _ = _active_rows(intent)
     r1 = [r["miner_slug"] for r in rows if r["rank"] == 1]
     return r1[0] if r1 else None
+
+
+def leaderboard_ranks(intent):
+    rows, epoch = _active_rows(intent)
+    return {r["miner_slug"]: r["rank"] for r in rows}, epoch
 
 
 def pick(intent):
     """Return the ranked candidate list plus what the leaderboard would have chosen."""
     r1 = rank1(intent)
+    ranks, epoch = leaderboard_ranks(intent)
     ev = load_evidence().get(intent, [])
     if not ev:
         return {"intent": intent, "covered": False, "leaderboard_rank1": r1,
@@ -76,13 +94,13 @@ def pick(intent):
     for r in ev:
         lo = wilson_low(r["correct"], r["answers"])
         cands.append({"miner": r["miner"], "checked": f"{r['correct']}/{r['answers']}", "accuracy_pct": r["accuracy_pct"],
-                      "wilson_low": round(lo, 3), "leaderboard_rank": r["leaderboard_rank"],
-                      "_key": (-lo, -r["answers"], r["leaderboard_rank"] or 999)})
+                      "wilson_low": round(lo, 3), "leaderboard_rank": ranks.get(r["miner"]),
+                      "_key": (-lo, -r["answers"], ranks.get(r["miner"]) or 999)})
     cands.sort(key=lambda c: c["_key"])
     for c in cands:
         c.pop("_key")
     r1row = next((c for c in cands if c["miner"] == r1), None)
-    return {"intent": intent, "covered": True, "leaderboard_rank1": r1,
+    return {"intent": intent, "covered": True, "leaderboard_epoch": epoch, "leaderboard_rank1": r1,
             "leaderboard_rank1_checked": r1row["checked"] if r1row else None, "candidates": cands}
 
 
