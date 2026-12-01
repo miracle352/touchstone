@@ -399,8 +399,8 @@ referenceforge-numeric and each confirmed on the beacon chain; $0.03, 18 s. Memo
 **Touchstone Validators**, a second miner (`site/miner-validators.yaml`, `/api/miner/validator`): sells
 VALIDATOR_PERFORMANCE_VERIFY the same way Touchstone Checked sells sanctions screens. It buys from the most
 accurate miner, confirms the effective balance on the beacon chain's finalized state, and only answers if they
-match; otherwise the call fails and isn't billed. It's a separate registration (**reg 6307**, registered 1 Dec, queued
-first for network validation), so Touchstone Checked and its network approval are untouched.
+match; otherwise the call fails and isn't billed. It's a separate registration (**reg 6307**, registered 1 Dec and **approved by network
+validation** the same evening: 5 asked, 5 answered, 3 passed, now routable), so Touchstone Checked and its network approval are untouched.
 
 As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
 
