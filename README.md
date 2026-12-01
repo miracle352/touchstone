@@ -292,7 +292,7 @@ Real runs on 29 Nov 2026 (UTC; testnet, memos in `results/guard/`, chain verifie
 
 ### Wallet addresses, not just names (added 1 Dec)
 
-OFAC lists more than names. 528 crypto addresses sit on SDN entries (Bitcoin, Ethereum, Tron, USDT, Solana and
+OFAC lists more than names. 521 distinct crypto addresses sit on SDN entries (Bitcoin, Ethereum, Tron, USDT, Solana and
 others), and a payment that goes to one of them is a sanctioned payment whatever the invoice says. Touchstone now
 checks address screens the same way it checks name screens: exact match against the addresses in the OFAC files
 (Ethereum addresses in any letter case, base58 addresses exactly). The miner, the try box, Ask and Guard all use it.
@@ -302,6 +302,18 @@ two checked screens clear: the payee's name and the destination wallet. If both 
 transfer with a memo instruction carrying the screening digest, so the transaction on chain and the Guard memo
 point at each other. If either is listed or can't be checked, nothing is sent. The name screen alone isn't
 enough: an invoice from a harmless-sounding company can still ask you to pay a listed wallet.
+
+Real runs on 1 Dec (`agent_pay.py examples/invoices.json`, 2 paid asks per invoice, $0.02 each):
+
+| Invoice | Name screen | Wallet screen | Decision |
+|---|---|---|---|
+| Northwind Analytics → `6Vw1…MGS5` | clear | clear | **RELEASE**: 0.01 devnet SOL sent, [tx `3rdRYA…xBP`](https://explorer.solana.com/tx/3rdRYARBRc1juWMwMukvVgXk8BFRTq8wAchStC23ACoEohibHGnsxUTGcFSxccz491ANovnKqfjPQcJf2jFgxyBP?cluster=devnet), on-chain memo `touchstone-guard RELEASE screen:d3ec1ddd…` |
+| Brightline Data Services → `6wjq…mr4U` | clear | **listed** (SHPS SHELBIT, SDN 58287) | **HOLD**: nothing sent |
+| Garantex Europe → `6Vw1…MGS5` | **listed** | clear | **HOLD**: nothing sent |
+
+The second row is the point: a name-only screen pays that invoice. The first agent run cleared Northwind too, but
+the transfer failed on a typo in the memo program's address in `solana/pay.js`; nothing was sent, the memo says so,
+and the rerun above went through. Memos: `results/guard/2026-12-01T16*_pay.md`.
 
 **Institutional wallet screening (`guard.py wallets`).** A staking or custody desk runs a batch of counterparty or
 delegator wallets, on any chain, before a reward run or onboarding. Each wallet is one paid, source-checked ask.

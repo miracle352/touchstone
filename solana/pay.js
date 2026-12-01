@@ -8,7 +8,7 @@ const {
   LAMPORTS_PER_SOL, sendAndConfirmTransaction,
 } = require("@solana/web3.js");
 
-const MEMO = new PublicKey("MemoSq4gqABAXKb96qnH8TysNYWxMyWCqXgDLGmfcHr");
+const MEMO = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
 
 async function main() {
   const [to, sol, memo] = process.argv.slice(2);
