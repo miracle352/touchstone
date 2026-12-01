@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-01T09:33:54Z",
+ "built_utc": "2026-12-01T13:55:40Z",
  "note": "Recorded paid answers from results/asks.jsonl with labels from results/reality_labels.json",
  "items": {
   "cve|cve-2021-44228": {
@@ -51,9 +51,9 @@
     "answer": "match: Viktor Anatolijevitch BOUT | OFAC SDN entry 8279 | programme DRCONGO | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=8279",
     "label": "correct",
     "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]",
-    "receipt": "0xfed55925fdf20ebbae6798fbf4392fdda925aecde8c592c55a45caa7b0663379",
+    "receipt": "0xa64a09fa29bd5bd4039c315d42032eee37882d1f49127df8b2f6c348dc658d27",
     "cost_usd": 0.01,
-    "at": "2026-11-29T09:26:03Z"
+    "at": "2026-12-01T09:35:58Z"
    },
    "rank1": {
     "miner": "zk-sanctions",

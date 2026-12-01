@@ -22,6 +22,7 @@ that has actually been right, checks it against the OFAC lists or NVD, and only 
 buy from it like any other miner. **Touchstone Guard** turns the checked answer into a decision (RELEASE / HOLD /
 REVIEW a payout, ALLOW / BLOCK a dependency update) and writes the record.
 
+- **Watch the 99-second demo:** https://youtu.be/IoXEgFKFptA
 - **Try it in the browser:** https://touchstone-main.vercel.app/#try (what rank 1 said, what Touchstone Checked
   returns, and what the official source says, with receipts)
 - **For agents and apps:** a TypeScript client, Touchstone Ask (CLI + MCP), Touchstone Guard (payout and CVE gates that act on the checked
