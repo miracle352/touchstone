@@ -308,7 +308,9 @@ only) and some newer ones (v4 only) were refused. It now falls back to NVD's v4 
 it checked against, and starts the NVD lookup while the upstream answer is being bought so slow lookups don't eat
 the deadline. If no upstream miner gives a score it can confirm in time (or NVD only has a v2 or v4 score, which
 the CVE miners we tested return nothing for), it answers with NVD's own score and marks the source `nvd-direct`
-instead of failing. Whether the network re-validates it is up to Telegraph.
+instead of failing. Live after the fix (1 Dec, through `/engine/ask/touchstone-checked`): CVE-2003-0352, v2 only →
+7.5 in 3.6 s; CVE-2023-44487 → 7.5 in 12.6 s, matching NVD v3. Before the fix the first of those failed after 28 s.
+Whether the network re-validates the miner is up to Telegraph.
 
 Registered on the Telegraph testnet on 30 Nov as **registration 6256** (miner id 7319053), active for both Intents, floor price $0.02, bond posted in [tx 0x17930068…5497361](https://sepolia.etherscan.io/tx/0x17930068b96e977bc623697ee3e85e2ea8a762e6afaf8934729c8bd0f5497361).
 
