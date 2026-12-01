@@ -85,6 +85,20 @@
    "checked_against": "OFAC SDN, alias and consolidated lists"
   },
   {
+   "intent": "Validator Performance Verify",
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "answers": 78,
+   "rank1_miner": "txlens",
+   "rank1_accuracy_pct": 100.0,
+   "rank1_answers": 5,
+   "best_accuracy_pct": 100.0,
+   "most_accurate": "referenceforge-numeric, verireceipt, truth-validator-publicnode, txlens, zk-beacon-balance, truth-validator-chainsafe, a1-preflight, paydate-solana-pool-depth",
+   "generic_auc": null,
+   "not_correct": 27,
+   "verdict": "Holds",
+   "checked_against": ""
+  },
+  {
    "intent": "Vulnerability Triage",
    "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
    "answers": 50,

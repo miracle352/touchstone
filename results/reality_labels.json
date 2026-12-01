@@ -2154,6 +2154,708 @@
   },
   "why": "matched is null / not an answer"
  },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|a1-preflight|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|a1-preflight|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1.969e+12; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|a1-preflight|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|a1-preflight|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|a1-preflight|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|chainsight-oracle|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|chainsight-oracle|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "chainsight-oracle",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|chainsight-oracle|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|chainsight-oracle|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "chainsight-oracle",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|chainsight-oracle|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|nightshift-validator|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "nightshift-validator",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|nightshift-validator|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "nightshift-validator",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1969; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|nightshift-validator|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "nightshift-validator",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 32; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|nightshift-validator|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "nightshift-validator",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|nightshift-validator|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "nightshift-validator",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 32; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|paydate-solana-pool-depth|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|paydate-solana-pool-depth|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1.969e+12; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|paydate-solana-pool-depth|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|paydate-solana-pool-depth|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|paydate-solana-pool-depth|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|referenceforge-numeric|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "referenceforge-numeric",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|referenceforge-numeric|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "referenceforge-numeric",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1.969e+12; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|referenceforge-numeric|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "referenceforge-numeric",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|referenceforge-numeric|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "referenceforge-numeric",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|referenceforge-numeric|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "referenceforge-numeric",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-chainsafe|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-chainsafe",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-chainsafe|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-chainsafe",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-chainsafe|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-chainsafe",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-chainsafe|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-chainsafe",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-publicnode|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-publicnode",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-publicnode|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-publicnode",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1.969e+12; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-publicnode|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-publicnode",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-publicnode|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-publicnode",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|truth-validator-publicnode|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "truth-validator-publicnode",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|txlens|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 32; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|txlens|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1969; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|txlens|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 32; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|txlens|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|txlens|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 32; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-beacon-publicnode|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "val-beacon-publicnode",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-beacon-publicnode|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "val-beacon-publicnode",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-beacon-publicnode|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "val-beacon-publicnode",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-beacon-publicnode|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "val-beacon-publicnode",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-beacon-publicnode|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "val-beacon-publicnode",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-last|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-last",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-last|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-last",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-last|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-last",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-last|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-last",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-last|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-last",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-sma|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-sma",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-sma|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-sma",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-sma|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-sma",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-sma|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-sma",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-lido-sma|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-lido-sma",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-rocket-apr|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-rocket-apr",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-rocket-apr|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-rocket-apr",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-rocket-apr|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-rocket-apr",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-rocket-apr|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-rocket-apr",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-rocket-apr|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "val-rocket-apr",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-ssv|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "val-ssv",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 4576; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-ssv|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "val-ssv",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 4576; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-ssv|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "val-ssv",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 4576; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-ssv|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "val-ssv",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 4576; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|val-ssv|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "wrong",
+  "miner": "val-ssv",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 4576; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verifywire-validator-performance|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "verifywire-validator-performance",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verifywire-validator-performance|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "empty",
+  "miner": "verifywire-validator-performance",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "no effective_balance"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verifywire-validator-performance|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "verifywire-validator-performance",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verifywire-validator-performance|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "verifywire-validator-performance",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verireceipt|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "verireceipt",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verireceipt|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "verireceipt",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1.969e+12; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verireceipt|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "verireceipt",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verireceipt|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "verireceipt",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|verireceipt|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "verireceipt",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|zk-beacon-balance|{\"validator_index\": 1257313}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "zk-beacon-balance",
+  "params": {
+   "validator_index": 1257313
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status withdrawal_possible"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|zk-beacon-balance|{\"validator_index\": 1988512}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "zk-beacon-balance",
+  "params": {
+   "validator_index": 1988512
+  },
+  "why": "answer 1.969e+12; beacon chain (finalized) effective_balance 1969000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|zk-beacon-balance|{\"validator_index\": 2000000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "zk-beacon-balance",
+  "params": {
+   "validator_index": 2000000
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_ongoing"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|zk-beacon-balance|{\"validator_index\": 500000}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "zk-beacon-balance",
+  "params": {
+   "validator_index": 500000
+  },
+  "why": "answer 0; beacon chain (finalized) effective_balance 0 gwei, status withdrawal_done"
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL|zk-beacon-balance|{\"validator_index\": 927284}": {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "label": "correct",
+  "miner": "zk-beacon-balance",
+  "params": {
+   "validator_index": 927284
+  },
+  "why": "answer 3.2e+10; beacon chain (finalized) effective_balance 32000000000 gwei, status active_exiting"
+ },
  "VULNERABILITY_TRIAGE_GENERAL|a1-preflight|{\"cve_id\": \"CVE-2019-11510\"}": {
   "intent": "VULNERABILITY_TRIAGE_GENERAL",
   "label": "correct",

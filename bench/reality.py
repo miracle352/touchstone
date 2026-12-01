@@ -295,6 +295,37 @@ def check_tx(params, ans):
     return ("wrong" if bad else "correct"), ("mismatch: " + ", ".join(bad) if bad else "all present fields match RPC")
 
 
+# ---------- VALIDATOR_PERFORMANCE_VERIFY: Ethereum beacon chain (public beacon API), effective balance in gwei ----------
+BEACON = "https://ethereum-beacon-api.publicnode.com"
+
+
+def beacon_validator(index):
+    """Finalized-state validator record, cached on first fetch (right after the buy) so labels don't drift."""
+    p = os.path.join(TRUTH, f"beacon_validator_{int(index)}.json")
+    if not os.path.exists(p):
+        with urllib.request.urlopen(urllib.request.Request(
+                f"{BEACON}/eth/v1/beacon/states/finalized/validators/{int(index)}", headers=UA), timeout=60) as r:
+            d = json.loads(r.read())
+        d["fetched_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        json.dump(d, open(p, "w"))
+    return json.load(open(p))["data"]
+
+
+def check_validator(params, ans):
+    if not isinstance(ans, dict) or ans.get("effective_balance") is None:
+        return "empty", "no effective_balance"
+    try:
+        v = float(ans["effective_balance"])
+    except (TypeError, ValueError):
+        return "empty", f"unparseable effective_balance {ans['effective_balance']!r}"
+    d = beacon_validator(params["validator_index"])
+    truth = int(d["validator"]["effective_balance"])
+    # the schema is gwei, with ETH as a declared alias: accept either reading, nothing looser
+    ok = abs(v - truth) < 0.5 or (truth > 0 and abs(v * 1e9 - truth) < 0.5)
+    return ("correct" if ok else "wrong"), (f"answer {v:g}; beacon chain (finalized) effective_balance {truth} gwei, "
+                                            f"status {d['status']}")
+
+
 # ---------- WEATHER_FORECAST_VERIFY (past date): Open-Meteo archive, temp_max within 2 C ----------
 COORDS = {"Lagos": (6.45, 3.39), "London": (51.51, -0.13), "Tokyo": (35.68, 139.69), "New York": (40.71, -74.01), "Nairobi": (-1.29, 36.82),
           "Accra": (5.60, -0.19), "Paris": (48.86, 2.35), "Sydney": (-33.87, 151.21), "Cairo": (30.04, 31.24), "Mumbai": (19.08, 72.88)}
@@ -372,7 +403,24 @@ CHECKERS = {
     "MACRO_ECONOMIC_INDICATOR_GENERAL": check_macro,
     "ONCHAIN_TX_LOOKUP_GENERAL": check_tx,
     "WEATHER_FORECAST_VERIFY_GENERAL": check_wx,
+    "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": check_validator,
 }
+
+# P2P.org use case (1 Dec): every active miner on VALIDATOR_PERFORMANCE_VERIFY, on validators in different states
+# (active 32 ETH, consolidated 0x02 with ~1969 ETH, exiting, exited-awaiting-withdrawal, fully withdrawn).
+P2P_VALIDATORS = [2000000, 1988512, 927284, 1257313, 500000]
+
+
+def p2p_plan():
+    with urllib.request.urlopen(urllib.request.Request("https://backend.telegraphprotocol.com/leaderboard/miners", headers=UA), timeout=60) as r:
+        lb = json.loads(r.read())
+    lb["fetched_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    json.dump(lb, open(os.path.join(ROOT, "results", "leaderboard_snapshot_p2p.json"), "w"), indent=1)
+    intent = "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"
+    miners = [r["miner_slug"] for r in sorted(lb["intents"].get(intent, []), key=lambda r: r["rank"])
+              if r.get("activation_status") == "active"]
+    print(f"[p2p] leaderboard epoch {lb['epoch']}, {len(miners)} active miners")
+    return [(intent, m, {"validator_index": i}) for m in miners for i in P2P_VALIDATORS]
 
 # Reality v2 buy plan: fresh questions, top-4 miners by leaderboard score (snapshot in results/).
 PLAN_R2 = {
@@ -595,6 +643,8 @@ def cmd_buy(a):
         planned = topup_plan()
     if a.dec1:
         planned = dec1_plan()
+    if a.p2p:
+        planned = p2p_plan()
     out_p = SOURCES[1]
     done = {key(r) for r in load_answers()}
     todo = [x for x in planned if f"{x[0]}|{x[1]}|{json.dumps(x[2], sort_keys=True)}" not in done]
@@ -606,7 +656,7 @@ def cmd_buy(a):
     with open(out_p, "a") as out:
         for intent, miner, params in todo:
             try:
-                rec = asker.ask(miner, intent=intent, params=params, tag="reality-dec1" if a.dec1 else "reality-topup" if a.topup else "reality-rank1" if a.rank1 else "reality-v2")
+                rec = asker.ask(miner, intent=intent, params=params, tag="reality-p2p" if a.p2p else "reality-dec1" if a.dec1 else "reality-topup" if a.topup else "reality-rank1" if a.rank1 else "reality-v2")
             except BudgetExceeded as e:
                 print("[reality] STOP:", e); break
             resp = rec["response"] if isinstance(rec["response"], dict) else {}
@@ -645,6 +695,7 @@ def main():
     b.add_argument("--rank1", action="store_true", help="only the rank-1 miners the earlier plans missed")
     b.add_argument("--topup", action="store_true", help="more answers from rank 1 + best miner on failing intents")
     b.add_argument("--dec1", action="store_true", help="Dec 1 rerun: live top miners, fresh questions on all 8 intents")
+    b.add_argument("--p2p", action="store_true", help="P2P.org use case: all active validator-performance miners")
     a = p.parse_args()
     {"label": cmd_label, "report": cmd_report, "buy": cmd_buy, "score": cmd_score}[a.cmd](a)
 

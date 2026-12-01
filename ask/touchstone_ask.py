@@ -40,6 +40,7 @@ PARAMS = {
     "MACRO_ECONOMIC_INDICATOR_GENERAL": {"indicator": "e.g. unemployment rate", "country": "country name", "year": "year"},
     "ONCHAIN_TX_LOOKUP_GENERAL": {"tx_hash": "0x… transaction hash", "chain": "ethereum"},
     "WEATHER_FORECAST_VERIFY_GENERAL": {"location": "city", "date": "YYYY-MM-DD (past)"},
+    "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": {"validator_index": "Ethereum beacon-chain validator index"},
 }
 
 

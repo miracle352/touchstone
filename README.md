@@ -20,7 +20,7 @@ itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERA
 that has actually been right, checks it against the OFAC lists or NVD, and only answers if it matches. $0.02 a call.
 **Approved by the network's own validation for sanctions screening** (3 of 4 passed, 30 Nov). Any Telegraph app can
 buy from it like any other miner. **Touchstone Guard** turns the checked answer into a decision (RELEASE / HOLD /
-REVIEW a payout, pay or refuse to pay on Solana devnet, clear or hold a batch of wallets, ALLOW / BLOCK a
+REVIEW a payout, pay or refuse to pay on Solana devnet, clear or hold a batch of wallets or validators, ALLOW / BLOCK a
 dependency update) and writes the record.
 
 - **Try it in the browser:** https://touchstone-main.vercel.app/#try (what rank 1 said, what Touchstone Checked
@@ -270,6 +270,9 @@ python3 ask/agent_pay.py examples/invoices.json             # an agent working t
 # Institutional wallet screening (any chain): a reward or onboarding batch -> RELEASE / HOLD / REVIEW
 python3 ask/guard.py wallets --from examples/delegators.csv
 
+# Staking desk: are these validators actually funded before we route delegations or pay the operator?
+python3 ask/guard.py validators --index 2000000 --index 500000 --min-eth 32
+
 python3 ask/guard.py verify-memos                           # check no memo was edited or removed
 ```
 
@@ -311,6 +314,11 @@ Real runs on 1 Dec (`agent_pay.py examples/invoices.json`, 2 paid asks per invoi
 | Brightline Data Services → `6wjq…mr4U` | clear | **listed** (SHPS SHELBIT, SDN 58287) | **HOLD**: nothing sent |
 | Garantex Europe → `6Vw1…MGS5` | **listed** | clear | **HOLD**: nothing sent |
 
+After sending, Guard reads the transaction back from the chain and only calls it settled if it finalized without
+error, the recipient was credited the exact amount and the memo is there. Rerun with that check:
+[tx `TEk6iy…eSn`](https://explorer.solana.com/tx/TEk6iyMAoUtxoEwQdf7xckXPY53txWckusNGkGdxyNHEa6nRXSHHcaHXHdWjVyp891FhpzLifzfPqBuvG7PdeSn?cluster=devnet),
+credited 10,000,000 lamports, memo on chain, settled.
+
 The second row is the point: a name-only screen pays that invoice. The first agent run cleared Northwind too, but
 the transfer failed on a typo in the memo program's address in `solana/pay.js`; nothing was sent, the memo says so,
 and the rerun above went through. Memos: `results/guard/2026-12-01T16*_pay.md`.
@@ -329,6 +337,37 @@ Listed wallets come out of the batch; unchecked ones go to a human. Real run on 
 
 Batch decision HOLD, 5 paid asks, $0.05, 67 s, every answer from cachet-sanctions confirmed against the OFAC
 address list. Memo: `results/guard/2026-12-01T160648Z_wallets.md`.
+
+### P2P.org: which validator data can a staking desk trust? (1 Dec)
+
+VALIDATOR_PERFORMANCE_VERIFY returns an Ethereum validator's effective balance, which is what a staking desk
+looks at before routing new delegations to a validator or paying its operator. The beacon chain itself is the
+answer key, so we bought from **all 16 active miners** on five validators in different states (active 32 ETH, a
+consolidated validator holding 1,969 ETH, one exiting, one exited, one fully withdrawn to 0) and checked every
+answer against the public beacon API. 80 asks, $0.78.
+
+| Leaderboard rank (epoch 95) | Miner | Right | What went wrong |
+|---|---|---|---|
+| 1 | referenceforge-numeric | 5/5 | |
+| 2 | a1-preflight | 5/5 | |
+| 3 | chainsight-oracle | 3/5 | said 32 ETH for the 1,969 ETH validator and for the withdrawn one (0 ETH) |
+| 4, 5, 10, 11, 12 | txlens, verireceipt, truth-validator-publicnode, paydate-solana-pool-depth, zk-beacon-balance | 5/5 each | |
+| 6 | val-beacon-publicnode | 3/5 | same 32 ETH answer for the withdrawn and consolidated validators |
+| 9 | truth-validator-chainsafe | 4/4 | one HTTP 500 (not billed) |
+| 13 | verifywire-validator-performance | 2/4 | two empty, one HTTP 422 (not billed) |
+| 15 | nightshift-validator | 4/5 | one empty |
+| 14 | val-ssv | 0/5 | returned 4576 for every validator |
+| 7, 8, 16 | val-rocket-apr, val-lido-sma, val-lido-last | 0/5 | no effective balance at all |
+
+Here rank 1 holds, and we say so: the pick API keeps routing to referenceforge-numeric. The risk is lower down.
+A desk that falls back to rank 3 or 6 when rank 1 is busy is told a validator that has been fully withdrawn still
+has 32 ETH, and routes new stake to an empty validator. Touchstone only falls back to miners that have been right.
+
+Guard turns that into a decision. Real run, `validators --index 2000000 --index 1988512 --index 500000`:
+2000000 ALLOW (32 ETH), 1988512 ALLOW (1,969 ETH), 500000 **HOLD** (0 ETH, withdrawn), all from
+referenceforge-numeric and each confirmed on the beacon chain; $0.03, 18 s. Memo:
+`results/guard/2026-12-01T163224Z_validators.md`. Answers and labels: `results/reality_answers.jsonl` (tag
+`reality-p2p`), beacon records as fetched: `results/truth/beacon_validator_*.json`.
 
 As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
 

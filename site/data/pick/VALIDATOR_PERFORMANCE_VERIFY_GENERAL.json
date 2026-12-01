@@ -1,0 +1,123 @@
+{
+ "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+ "covered": true,
+ "leaderboard_epoch": 93,
+ "leaderboard_rank1": "referenceforge-numeric",
+ "leaderboard_rank1_checked": "5/5",
+ "candidates": [
+  {
+   "miner": "referenceforge-numeric",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 1
+  },
+  {
+   "miner": "verireceipt",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 2
+  },
+  {
+   "miner": "txlens",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 3
+  },
+  {
+   "miner": "a1-preflight",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 4
+  },
+  {
+   "miner": "truth-validator-publicnode",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 10
+  },
+  {
+   "miner": "zk-beacon-balance",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": 12
+  },
+  {
+   "miner": "paydate-solana-pool-depth",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": null
+  },
+  {
+   "miner": "truth-validator-chainsafe",
+   "checked": "4/4",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.51,
+   "leaderboard_rank": 9
+  },
+  {
+   "miner": "nightshift-validator",
+   "checked": "4/5",
+   "accuracy_pct": 80.0,
+   "wilson_low": 0.376,
+   "leaderboard_rank": 14
+  },
+  {
+   "miner": "chainsight-oracle",
+   "checked": "3/5",
+   "accuracy_pct": 60.0,
+   "wilson_low": 0.231,
+   "leaderboard_rank": 5
+  },
+  {
+   "miner": "val-beacon-publicnode",
+   "checked": "3/5",
+   "accuracy_pct": 60.0,
+   "wilson_low": 0.231,
+   "leaderboard_rank": 6
+  },
+  {
+   "miner": "verifywire-validator-performance",
+   "checked": "2/4",
+   "accuracy_pct": 50.0,
+   "wilson_low": 0.15,
+   "leaderboard_rank": 11
+  },
+  {
+   "miner": "val-rocket-apr",
+   "checked": "0/5",
+   "accuracy_pct": 0.0,
+   "wilson_low": -0.0,
+   "leaderboard_rank": 7
+  },
+  {
+   "miner": "val-lido-sma",
+   "checked": "0/5",
+   "accuracy_pct": 0.0,
+   "wilson_low": -0.0,
+   "leaderboard_rank": 8
+  },
+  {
+   "miner": "val-ssv",
+   "checked": "0/5",
+   "accuracy_pct": 0.0,
+   "wilson_low": -0.0,
+   "leaderboard_rank": 13
+  },
+  {
+   "miner": "val-lido-last",
+   "checked": "0/5",
+   "accuracy_pct": 0.0,
+   "wilson_low": -0.0,
+   "leaderboard_rank": 15
+  }
+ ],
+ "built_utc": "2026-12-01T16:32:00Z",
+ "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent VALIDATOR_PERFORMANCE_VERIFY_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
+}

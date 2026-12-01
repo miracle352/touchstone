@@ -16,6 +16,11 @@ Two workflows, each one paid Telegraph ask per input, each ending in a decision,
             python ask/guard.py wallets --from delegators.csv
             -> RELEASE (all clear) | HOLD (some listed) | REVIEW (some unchecked)
 
+  validators (staking desk) before routing delegations or paying an operator, confirm each validator is funded
+            (effective balance from the most accurate miner, checked on the beacon chain).
+            python ask/guard.py validators --index 2000000 --index 500000 --min-eth 32
+            -> ALLOW | HOLD (some under-funded) | REVIEW (some unchecked)
+
   cve-gate  (Mission 10 Model Economy) gate a dependency update on the CVEs it brings in.
             python ask/guard.py cve-gate --cve CVE-2024-3400 --cve CVE-2021-44228 --threshold 7.0
             python ask/guard.py cve-gate --from audit.json        # pip-audit / npm audit / osv-scanner output
@@ -122,6 +127,9 @@ def _md(memo: dict) -> str:
                   f"  - answer: `{json.dumps(e['answer'])[:300]}`",
                   f"  - checked against source: {chk.get('label', 'not checked')}: {chk.get('why', '')}",
                   f"  - cost ${e['cost_usd']:.2f}, receipt `{e['receipt_hash']}`"]
+    if memo.get("per_validator"):
+        lines += ["", "## Validators", "", "| index | status | why |", "|---|---|---|"]
+        lines += [f"| {r['validator_index']} | {r['status']} | {r['why']} |" for r in memo["per_validator"]]
     if memo.get("per_wallet"):
         lines += ["", "## Wallets", "", "| wallet | status | why |", "|---|---|---|"]
         lines += [f"| `{r['wallet']}` | {r['status']} | {r['why']} |" for r in memo["per_wallet"]]
@@ -130,7 +138,8 @@ def _md(memo: dict) -> str:
         lines += ["", "## On chain", "",
                   f"- {oc.get('cluster', 'devnet')} transfer `{oc.get('signature')}` ({oc.get('lamports')} lamports "
                   f"{oc.get('from')} → {oc.get('to')}), slot {oc.get('slot')}",
-                  f"- on-chain memo: `{oc.get('memo')}`", f"- {oc.get('explorer')}"] if oc.get("signature") else \
+                  f"- on-chain memo: `{oc.get('memo')}`", f"- {oc.get('explorer')}",
+                  f"- read back from chain: {json.dumps(oc.get('confirmation'))}"] if oc.get("signature") else \
                  ["", "## On chain", "", f"- transfer failed: {oc.get('error')}"]
     lines += ["", f"memo_hash `{memo['memo_hash']}` · follows `{memo['prev_memo_hash']}`"]
     return "\n".join(lines) + "\n"
@@ -218,6 +227,33 @@ def send_sol(to: str, sol: float, memo_text: str) -> dict:
     return out
 
 
+def confirm_sol(signature: str, to: str, lamports: int, memo_text: str, rpc: str | None = None) -> dict:
+    """Read the transaction back from the chain: finalized, no error, recipient credited, memo present."""
+    import urllib.request
+    rpc = rpc or os.environ.get("SOLANA_RPC", "https://api.devnet.solana.com")
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getTransaction",
+                       "params": [signature, {"encoding": "json", "commitment": "confirmed",
+                                              "maxSupportedTransactionVersion": 0}]}).encode()
+    for _ in range(10):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(rpc, data=body, headers={"content-type": "application/json"}),
+                                        timeout=20) as r:
+                tx = json.loads(r.read()).get("result")
+        except (OSError, ValueError):
+            tx = None
+        if tx:
+            keys = tx["transaction"]["message"]["accountKeys"]
+            meta = tx["meta"]
+            i = keys.index(to) if to in keys else None
+            credited = (meta["postBalances"][i] - meta["preBalances"][i]) if i is not None else None
+            memo_ok = any(memo_text in l for l in meta.get("logMessages") or [])
+            ok = meta.get("err") is None and credited == lamports and memo_ok
+            return {"settled": ok, "slot": tx["slot"], "credited_lamports": credited, "memo_on_chain": memo_ok,
+                    "error": meta.get("err")}
+        time.sleep(3)
+    return {"settled": False, "error": "transaction not found on chain"}
+
+
 def run_pay(payee: str, wallet: str, sol: float, run_cap: float, asker=None, sender=None) -> dict:
     t0 = time.time()
     ask = asker or ts.ask
@@ -229,9 +265,14 @@ def run_pay(payee: str, wallet: str, sol: float, run_cap: float, asker=None, sen
     digest = screen_digest(evidence)
     onchain = None
     if decision == "RELEASE":
-        onchain = (sender or send_sol)(wallet, sol, f"touchstone-guard RELEASE screen:{digest[:32]}")
-        action = (f"paid {sol} devnet SOL to {wallet}" if onchain.get("signature")
-                  else f"cleared to pay, but the devnet transfer failed: {onchain.get('error')}")
+        memo_text = f"touchstone-guard RELEASE screen:{digest[:32]}"
+        onchain = (sender or send_sol)(wallet, sol, memo_text)
+        if onchain.get("signature") and sender is None:
+            onchain["confirmation"] = confirm_sol(onchain["signature"], wallet, onchain.get("lamports"), memo_text)
+        settled = (onchain.get("confirmation") or {}).get("settled")
+        action = (f"paid {sol} devnet SOL to {wallet}" + ("; read back from chain: settled, memo present" if settled
+                  else "; read back from chain: NOT confirmed, flagged" if sender is None else "")
+                  if onchain.get("signature") else f"cleared to pay, but the devnet transfer failed: {onchain.get('error')}")
     else:
         action = {"HOLD": "payment not sent; escalated to compliance",
                   "REVIEW": "payment not sent; held until a human reviews the screens"}[decision]
@@ -287,6 +328,50 @@ def run_wallet_batch(wallets: list[str], run_cap: float, max_wallets: int, asker
                  "per_wallet": rows, "evidence": evidence, "paid_asks": sum(1 for e in evidence if e.get("cost_usd")),
                  "total_cost_usd": round(cost, 4), "latency_s": round(time.time() - t0, 1),
                  "network": "Telegraph testnet, paid in test USDC. Screening only; no funds move."})
+    memo["memo_md"] = write_md(memo)
+    return memo
+
+
+# ---------------------------------------------------------------- validators (staking desk)
+VALIDATOR = "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"
+
+
+def decide_validator(d: dict, min_gwei: int) -> tuple[str, str]:
+    ans, chk = d.get("answer"), (d.get("verified") or {})
+    if not d.get("picked") or not isinstance(ans, dict) or ans.get("effective_balance") is None:
+        return "REVIEW", "no miner returned an effective balance; not treated as healthy"
+    if chk.get("label") != "correct":
+        return "REVIEW", f"the answer did not match the beacon chain ({chk.get('label')}: {chk.get('why', '')}); a human decides"
+    v = float(ans["effective_balance"])
+    v = v * 1e9 if v < 1e5 else v  # ETH alias
+    if v >= min_gwei:
+        return "ALLOW", f"effective balance {v / 1e9:g} ETH ≥ {min_gwei / 1e9:g} ETH, confirmed on the beacon chain ({chk['why']})"
+    return "HOLD", f"effective balance {v / 1e9:g} ETH < {min_gwei / 1e9:g} ETH, confirmed on the beacon chain ({chk['why']})"
+
+
+def run_validators(indices: list[int], min_eth: float, run_cap: float, asker=None) -> dict:
+    """Before routing delegations or paying an operator's fee: is each validator actually funded? One checked ask each."""
+    t0 = time.time()
+    ask = asker or ts.ask
+    rows, evidence, cost = [], [], 0.0
+    for i in indices:
+        d = ask(VALIDATOR, {"validator_index": int(i)}, run_cap=run_cap, do_verify=True, tag="guard-validators")
+        dec, why = decide_validator(d, int(min_eth * 1e9))
+        rows.append({"validator_index": int(i), "status": dec, "why": why, "miner": d.get("picked")})
+        evidence.append(_evidence(d))
+        cost += d.get("cost_usd") or 0.0
+    n = {k: sum(r["status"] == k for r in rows) for k in ("ALLOW", "HOLD", "REVIEW")}
+    decision = "HOLD" if n["HOLD"] else "REVIEW" if n["REVIEW"] else "ALLOW"
+    memo = seal({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "workflow": "validators",
+                 "subject": f"{len(indices)} validators, min {min_eth:g} ETH", "decision": decision,
+                 "reason": f"{n['ALLOW']} funded, {n['HOLD']} under the minimum, {n['REVIEW']} unchecked",
+                 "action": {"ALLOW": "all validators eligible for new delegations / fee payout",
+                            "HOLD": "under-funded validators taken out of the routing set and flagged",
+                            "REVIEW": "routing change held until a human reviews the unchecked validators"}[decision],
+                 "per_validator": rows, "evidence": evidence,
+                 "paid_asks": sum(1 for e in evidence if e.get("cost_usd")), "total_cost_usd": round(cost, 4),
+                 "latency_s": round(time.time() - t0, 1),
+                 "network": "Telegraph testnet, paid in test USDC. Reads Ethereum mainnet beacon data; no funds move."})
     memo["memo_md"] = write_md(memo)
     return memo
 
@@ -367,6 +452,9 @@ def main():
     w = s.add_parser("wallets", help="screen a batch of wallets (any chain) before a payout or onboarding run")
     w.add_argument("--wallet", action="append", default=[]); w.add_argument("--from", dest="src")
     w.add_argument("--max-wallets", type=int, default=20); w.add_argument("--run-cap", type=float, default=0.25)
+    v = s.add_parser("validators", help="check validators are funded before routing delegations or paying fees")
+    v.add_argument("--index", type=int, action="append", required=True); v.add_argument("--min-eth", type=float, default=32)
+    v.add_argument("--run-cap", type=float, default=0.25)
     g = s.add_parser("cve-gate", help="allow or block a dependency update on its CVEs")
     g.add_argument("--cve", action="append", default=[]); g.add_argument("--from", dest="src")
     g.add_argument("--threshold", type=float, default=7.0); g.add_argument("--max-cves", type=int, default=5)
@@ -381,6 +469,11 @@ def main():
         m = run_payout(a.payee, a.amount, a.to, a.run_cap)
         print(json.dumps({k: m[k] for k in ("decision", "reason", "action", "total_cost_usd", "latency_s", "memo_hash", "memo_md")}, indent=1))
         return
+    if a.cmd == "validators":
+        m = run_validators(a.index, a.min_eth, a.run_cap)
+        print(json.dumps({k: m.get(k) for k in ("decision", "reason", "action", "per_validator", "total_cost_usd",
+                                                "latency_s", "memo_hash", "memo_md")}, indent=1))
+        sys.exit({"ALLOW": 0, "HOLD": 1, "REVIEW": 2}[m["decision"]])
     if a.cmd == "wallets":
         ws = a.wallet + (wallets_from_file(a.src) if a.src else [])
         m = run_wallet_batch(ws, a.run_cap, a.max_wallets)

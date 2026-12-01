@@ -226,6 +226,31 @@ def test_guard_wallet_batch_holds_on_any_listed_wallet():
     assert g.run_wallet_batch(["A", "C"], 0.25, 3, asker=asker)["decision"] == "REVIEW"
 
 
+def test_guard_validators_only_allow_checked_funded():
+    g = _guard_sandbox()
+    res = {1: ({"effective_balance": 32000000000}, "correct"), 2: ({"effective_balance": 0}, "correct"),
+           3: ({"effective_balance": 32}, "correct"), 4: ({"effective_balance": 32000000000}, "wrong"), 5: (None, None)}
+
+    def asker(intent, params, **_):
+        return _fake(*res[params["validator_index"]])(intent, params)
+    m = g.run_validators([1, 2, 3, 4, 5], 32, 0.25, asker=asker)
+    assert [r["status"] for r in m["per_validator"]] == ["ALLOW", "HOLD", "ALLOW", "REVIEW", "REVIEW"]
+    assert m["decision"] == "HOLD"
+    assert g.run_validators([1, 3], 32, 0.25, asker=asker)["decision"] == "ALLOW"
+
+
+def test_validator_checker_reads_beacon_gwei_or_eth():
+    import tempfile
+    old, reality.TRUTH = reality.TRUTH, tempfile.mkdtemp()
+    json.dump({"data": {"status": "active_ongoing", "validator": {"effective_balance": "1969000000000"}}},
+              open(os.path.join(reality.TRUTH, "beacon_validator_7.json"), "w"))
+    assert reality.check_validator({"validator_index": 7}, {"effective_balance": 1969000000000})[0] == "correct"
+    assert reality.check_validator({"validator_index": 7}, {"effective_balance": 1969})[0] == "correct"
+    assert reality.check_validator({"validator_index": 7}, {"effective_balance": 32000000000})[0] == "wrong"
+    assert reality.check_validator({"validator_index": 7}, {"effective_balance": None})[0] == "empty"
+    reality.TRUTH = old
+
+
 def test_wallet_screen_matches_ofac_addresses_exactly():
     # OFAC publishes crypto addresses on SDN entries; EVM ones match in any case, base58 ones exactly
     assert reality.check_sanctions({"name": "0x098b716b8aaf21512996dc57eb0615e2383e2f96"}, {"matched": True})[0] == "correct"
