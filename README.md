@@ -306,7 +306,9 @@ against it. It stays routable for both Intents.
 Fixed on 1 Dec after the rejection: the miner only accepted CVEs that NVD scores with CVSS v3, so older CVEs (v2
 only) and some newer ones (v4 only) were refused. It now falls back to NVD's v4 and then v2 score, says which version
 it checked against, and starts the NVD lookup while the upstream answer is being bought so slow lookups don't eat
-the deadline. Whether the network re-validates it is up to Telegraph.
+the deadline. If no upstream miner gives a score it can confirm in time (or NVD only has a v2 or v4 score, which
+the CVE miners we tested return nothing for), it answers with NVD's own score and marks the source `nvd-direct`
+instead of failing. Whether the network re-validates it is up to Telegraph.
 
 Registered on the Telegraph testnet on 30 Nov as **registration 6256** (miner id 7319053), active for both Intents, floor price $0.02, bond posted in [tx 0x17930068…5497361](https://sepolia.etherscan.io/tx/0x17930068b96e977bc623697ee3e85e2ea8a762e6afaf8934729c8bd0f5497361).
 

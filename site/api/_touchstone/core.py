@@ -110,6 +110,7 @@ def ofac_listed(name):
 _deadline = None
 _nvd_cache = {}
 _nvd_version = {}  # CVE -> which CVSS version the cached scores are ("3.x", "4.0" or "2.0")
+_nvd_primary = {}  # CVE -> NVD's own ("Primary") score in that version, else the first score listed
 
 
 def time_left(default=60.0):
@@ -138,9 +139,12 @@ def nvd_scores(cve_id):
                 # v3 first (what the benchmark labels with). Many older CVEs only have v2 and many newer ones only
                 # v4, so fall back to those rather than refusing to answer; the version is reported with the check.
                 for prefix, label in (("cvssMetricV3", "3.x"), ("cvssMetricV40", "4.0"), ("cvssMetricV2", "2.0")):
-                    vals = sorted({x["cvssData"]["baseScore"] for k in m if k.startswith(prefix) for x in m[k]})
+                    rows = [x for k in m if k.startswith(prefix) for x in m[k]]
+                    vals = sorted({x["cvssData"]["baseScore"] for x in rows})
                     if vals:
                         out, ver = vals, label
+                        prim = [x["cvssData"]["baseScore"] for x in rows if x.get("type") == "Primary"]
+                        _nvd_primary[key] = (prim or [rows[0]["cvssData"]["baseScore"]])[0]
                         break
                 _nvd_version[key] = ver
             _nvd_cache[key] = (time.time(), out)
@@ -268,10 +272,33 @@ def answer(intent, params, max_tries=3):
         _deadline = None
 
 
+def _nvd_direct(params, tried, why):
+    """CVE answer straight from NVD, marked as such. Used when no upstream miner gave a checkable score in time."""
+    cve = params["cve_id"]
+    score = _nvd_primary.get(cve.upper())
+    if score is None:
+        return None
+    return shape(VULN, params, {"cvss_base_score": score}, status="checked", block={
+        "bought_from": None, "source": "nvd-direct", "picked_because": why,
+        "checked_against": f"NVD CVE API (CVSS {nvd_version(cve)})", "check_label": "source",
+        "check_detail": f"NVD CVSS {nvd_version(cve)} score {score}", "upstream_receipt": None,
+        "upstream_cost_usd": 0.0, "tried": tried, "cached": False})
+
+
 def _answer_fresh(intent, params, ckey, max_tries):
     tried, last_reason = [], "no candidate miner"
+    nvd = None
     if intent == VULN and params.get("cve_id"):
-        prefetch_nvd(params["cve_id"])
+        nvd = prefetch_nvd(params["cve_id"])
+        nvd.join(max(0.0, min(8.0, time_left() - 14)))  # NVD usually answers in 1 to 3 s
+        ver = nvd_version(params["cve_id"]) if not nvd.is_alive() else None
+        if ver in ("4.0", "2.0"):
+            # The upstream CVE miners we checked return nothing for CVEs NVD only scores in v2 or v4, so buying
+            # would only spend money and time: answer from NVD directly and say so.
+            out = _nvd_direct(params, tried, f"NVD scores this CVE in CVSS {ver} only; answered from NVD directly")
+            if out:
+                _cache[ckey] = {"at": time.time(), "out": out}
+                return out
     for c in candidates(intent)[:max_tries]:
         if time_left() < 8:
             last_reason = f"out of time after {len(tried)} upstream tries"
@@ -305,6 +332,13 @@ def _answer_fresh(intent, params, ckey, max_tries):
         last_reason = f"{c['miner']}: {label} ({why})"
         if label == "unchecked":
             break  # the source is down; another purchase would not get checked either
+    if intent == VULN and params.get("cve_id"):
+        if nvd is not None and nvd.is_alive():
+            nvd.join(max(0.0, time_left() - 1))
+        out = _nvd_direct(params, tried, f"no upstream miner gave a checkable score ({last_reason}); answered from NVD directly")
+        if out:
+            _cache[ckey] = {"at": time.time(), "out": out}
+            return out
     return shape(intent, params, None, status="unchecked", block={
         "reason": last_reason, "tried": tried, "cached": False,
         "note": "No answer is returned unless it matched the public source."})
@@ -322,7 +356,8 @@ def shape(intent, params, ans, status, block):
 
 
 DISCLOSURE = ("Aggregator run by the Touchstone team: buys this answer from another Telegraph miner, checks it against "
-              "a public source, and returns it only if the check passes. https://touchstone-main.vercel.app")
+              "a public source, and returns it only if the check passes. For CVEs, if no miner gives a checkable score "
+              "in time, it returns NVD's own score and marks the source as nvd-direct. https://touchstone-main.vercel.app")
 
 
 # ------------------------------------------------------------------ HTTP glue (shared by the route files)

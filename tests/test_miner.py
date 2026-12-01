@@ -44,6 +44,8 @@ def network(fake):
     core._cache.clear()
     core._spend.clear()
     core._bal = None
+    core._nvd_primary.clear()
+    core._nvd_version.clear()
     try:
         yield fake
     finally:
@@ -137,6 +139,18 @@ def test_nvd_falls_back_to_v4_then_v2_when_no_v3():
             assert core.nvd_scores(cve) == want and core.nvd_version(cve) == ver, cve
     finally:
         ur.urlopen = real
+
+
+def test_cve_answered_from_nvd_when_no_upstream_score_and_not_bought_for_v2_only():
+    cves = [c["miner"] for c in core.candidates(core.VULN)]
+    with network(Fake({m: {"cvss_base_score": None} for m in cves}, nvd=[9.8])) as f:
+        core._nvd_primary["CVE-2021-44228"], core._nvd_version["CVE-2021-44228"] = 10.0, None  # v3 not known yet
+        out = core.answer(core.VULN, {"cve_id": "CVE-2021-44228"})
+    assert out["cvss_base_score"] == 10.0 and out["touchstone"]["source"] == "nvd-direct" and f.asked  # tried upstream first
+    with network(Fake({m: {"cvss_base_score": 7.5} for m in cves}, nvd=[7.5])) as f:
+        core._nvd_primary["CVE-2003-0352"], core._nvd_version["CVE-2003-0352"] = 7.5, "2.0"
+        out = core.answer(core.VULN, {"cve_id": "CVE-2003-0352"})
+    assert out["cvss_base_score"] == 7.5 and out["touchstone"]["source"] == "nvd-direct" and f.asked == []  # v2 only: no purchase
 
 
 def test_cve_nvd_down_means_unchecked_and_no_more_buying():
