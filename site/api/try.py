@@ -56,8 +56,9 @@ def source_view(kind, q):
         scores = core.nvd_scores(q)
     except OSError as e:
         return {"source": "NVD CVE API", "error": str(e)}
-    return {"source": "NVD CVE API (CVSS v3 base score)", "scores": scores,
-            "note": None if scores else "NVD has no CVSS v3 score for this CVE"}
+    ver = core.nvd_version(q) or "v3"
+    return {"source": f"NVD CVE API (CVSS {ver} base score)", "scores": scores,
+            "note": None if scores else "NVD has no CVSS score for this CVE"}
 
 
 def live_allowed(ip):

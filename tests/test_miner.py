@@ -117,6 +117,28 @@ def test_cve_checked_against_nvd():
     assert out["cvss_base_score"] == 10 and out["touchstone"]["status"] == "checked"
 
 
+def test_nvd_falls_back_to_v4_then_v2_when_no_v3():
+    import io
+    import urllib.request as ur
+
+    def fake_open(metrics):
+        body = json.dumps({"vulnerabilities": [{"cve": {"metrics": metrics}}]}).encode()
+        return lambda req, timeout=None: io.BytesIO(body)
+    real = ur.urlopen
+    try:
+        for cve, metrics, want, ver in [
+            ("CVE-0000-0001", {"cvssMetricV31": [{"cvssData": {"baseScore": 9.8}}], "cvssMetricV2": [{"cvssData": {"baseScore": 7.5}}]}, [9.8], "3.x"),
+            ("CVE-0000-0002", {"cvssMetricV40": [{"cvssData": {"baseScore": 8.7}}]}, [8.7], "4.0"),
+            ("CVE-0000-0003", {"cvssMetricV2": [{"cvssData": {"baseScore": 7.5}}]}, [7.5], "2.0"),
+            ("CVE-0000-0004", {}, None, None),
+        ]:
+            ur.urlopen = fake_open(metrics)
+            core._nvd_cache.pop(cve, None)
+            assert core.nvd_scores(cve) == want and core.nvd_version(cve) == ver, cve
+    finally:
+        ur.urlopen = real
+
+
 def test_cve_nvd_down_means_unchecked_and_no_more_buying():
     with network(Fake({"zk-cve-triage": {"cvss_base_score": 10}, "vuln-circl-cve": {"cvss_base_score": 10}}, nvd="down")) as f:
         out = core.answer(core.VULN, {"cve_id": "CVE-2024-3400"})

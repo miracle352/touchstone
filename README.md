@@ -303,6 +303,11 @@ answered, 3 of 4 passed the network's grader). **Rejected for VULNERABILITY_TRIA
 couldn't check came back unanswered. That's the design trade-off: no guessed scores, but missed questions count
 against it. It stays routable for both Intents.
 
+Fixed on 1 Dec after the rejection: the miner only accepted CVEs that NVD scores with CVSS v3, so older CVEs (v2
+only) and some newer ones (v4 only) were refused. It now falls back to NVD's v4 and then v2 score, says which version
+it checked against, and starts the NVD lookup while the upstream answer is being bought so slow lookups don't eat
+the deadline. Whether the network re-validates it is up to Telegraph.
+
 Registered on the Telegraph testnet on 30 Nov as **registration 6256** (miner id 7319053), active for both Intents, floor price $0.02, bond posted in [tx 0x17930068…5497361](https://sepolia.etherscan.io/tx/0x17930068b96e977bc623697ee3e85e2ea8a762e6afaf8934729c8bd0f5497361).
 
 First paid request through Telegraph (a **self-test**: we paid our own miner from our own escrow): `POST /engine/ask/touchstone-checked` with `{"name":"Wagner Group"}` returned `matched: true` with the OFAC SDN 22543 entry, cost $0.02, receipt `0x1ea5de64e8bf86c136cdb829ba090b29419a5e1af1319f5653d766029edafb34` (epoch 86). The $0.02 went to our own fee address, and the miner spent $0.01 buying the upstream answer. Note that the engine returns only the Intent's fields, so the `touchstone` block is visible to direct callers but not through `/engine/ask`; the disclosure is in the miner's registered description.

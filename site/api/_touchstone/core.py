@@ -109,6 +109,7 @@ def ofac_listed(name):
 # (TOUCHSTONE_DEADLINE_S, default 25 s) and each network call only gets what is left of it.
 _deadline = None
 _nvd_cache = {}
+_nvd_version = {}  # CVE -> which CVSS version the cached scores are ("3.x", "4.0" or "2.0")
 
 
 def time_left(default=60.0):
@@ -133,13 +134,39 @@ def nvd_scores(cve_id):
                 out = None
             else:
                 m = vulns[0]["cve"].get("metrics", {})
-                out = sorted({x["cvssData"]["baseScore"] for k in m if k.startswith("cvssMetricV3") for x in m[k]})
+                out, ver = None, None
+                # v3 first (what the benchmark labels with). Many older CVEs only have v2 and many newer ones only
+                # v4, so fall back to those rather than refusing to answer; the version is reported with the check.
+                for prefix, label in (("cvssMetricV3", "3.x"), ("cvssMetricV40", "4.0"), ("cvssMetricV2", "2.0")):
+                    vals = sorted({x["cvssData"]["baseScore"] for k in m if k.startswith(prefix) for x in m[k]})
+                    if vals:
+                        out, ver = vals, label
+                        break
+                _nvd_version[key] = ver
             _nvd_cache[key] = (time.time(), out)
             return out
         except (OSError, ValueError, KeyError):
             if time_left() > 2 * (attempt + 1) + 2:
                 time.sleep(2 * (attempt + 1))
     raise OSError("NVD unreachable")
+
+
+def nvd_version(cve_id):
+    return _nvd_version.get(cve_id.upper())
+
+
+def prefetch_nvd(cve_id):
+    """Start the NVD lookup in the background so it overlaps the upstream purchase (both take seconds)."""
+    import threading
+
+    def run():
+        try:
+            nvd_scores(cve_id)
+        except OSError:
+            pass
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    return t
 
 
 def check(intent, params, ans):
@@ -166,9 +193,10 @@ def check(intent, params, ans):
         except OSError as e:
             return "unchecked", f"NVD unavailable ({e})"
         if not truth:
-            return "unchecked", "NVD has no CVSS v3 score for this CVE"
+            return "unchecked", "NVD has no CVSS score for this CVE"
+        ver = nvd_version(params["cve_id"])
         ok = any(abs(v - t) < 0.05 for t in truth)
-        return ("correct" if ok else "wrong"), f"answer {v}; NVD CVSS v3 {truth}"
+        return ("correct" if ok else "wrong"), f"answer {v}; NVD CVSS {ver or 'v3'} {truth}"
     return "unchecked", "intent not served"
 
 
@@ -242,6 +270,8 @@ def answer(intent, params, max_tries=3):
 
 def _answer_fresh(intent, params, ckey, max_tries):
     tried, last_reason = [], "no candidate miner"
+    if intent == VULN and params.get("cve_id"):
+        prefetch_nvd(params["cve_id"])
     for c in candidates(intent)[:max_tries]:
         if time_left() < 8:
             last_reason = f"out of time after {len(tried)} upstream tries"
@@ -267,7 +297,7 @@ def _answer_fresh(intent, params, ckey, max_tries):
         if label == "correct":
             out = shape(intent, params, ans, status="checked", block={
                 "bought_from": c["miner"], "picked_because": f"best checked accuracy in Touchstone's benchmark: {c['checked']}",
-                "checked_against": "OFAC SDN, alias and consolidated lists" if intent == SANCTIONS else "NVD CVE API (CVSS v3)",
+                "checked_against": "OFAC SDN, alias and consolidated lists" if intent == SANCTIONS else f"NVD CVE API (CVSS {nvd_version(params.get('cve_id', '')) or 'v3'})",
                 "check_label": label, "check_detail": why, "upstream_receipt": (resp.get("receipt") or {}).get("receipt_hash"),
                 "upstream_cost_usd": _cost(resp), "tried": tried, "cached": False})
             _cache[ckey] = {"at": time.time(), "out": out}
