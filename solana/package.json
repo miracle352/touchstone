@@ -1,0 +1,8 @@
+{
+  "name": "touchstone-solana-pay",
+  "private": true,
+  "description": "Sends a Solana devnet transfer with a memo that ties it to a Touchstone Guard decision.",
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0"
+  }
+}

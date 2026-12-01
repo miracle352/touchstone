@@ -6,6 +6,16 @@ Two workflows, each one paid Telegraph ask per input, each ending in a decision,
             python ask/guard.py payout --payee "Wagner Group" --amount 250 --to 0xabc...
             -> RELEASE (payment instruction issued) | HOLD (payment held, escalated) | REVIEW (held for a human)
 
+  pay       (Solana agentic payments) an agent pays an invoice on Solana devnet only after Touchstone clears
+            both the payee's name and the destination wallet against OFAC. RELEASE sends a real devnet transfer
+            whose on-chain memo carries the screening digest; HOLD and REVIEW send nothing.
+            python ask/guard.py pay --payee "Northwind Analytics" --wallet <solana address> --sol 0.01
+
+  wallets   (institutional counterparty / delegator screening) screen a batch of addresses on any chain
+            against OFAC's published crypto addresses before a reward run or onboarding.
+            python ask/guard.py wallets --from delegators.csv
+            -> RELEASE (all clear) | HOLD (some listed) | REVIEW (some unchecked)
+
   cve-gate  (Mission 10 Model Economy) gate a dependency update on the CVEs it brings in.
             python ask/guard.py cve-gate --cve CVE-2024-3400 --cve CVE-2021-44228 --threshold 7.0
             python ask/guard.py cve-gate --from audit.json        # pip-audit / npm audit / osv-scanner output
@@ -112,6 +122,16 @@ def _md(memo: dict) -> str:
                   f"  - answer: `{json.dumps(e['answer'])[:300]}`",
                   f"  - checked against source: {chk.get('label', 'not checked')}: {chk.get('why', '')}",
                   f"  - cost ${e['cost_usd']:.2f}, receipt `{e['receipt_hash']}`"]
+    if memo.get("per_wallet"):
+        lines += ["", "## Wallets", "", "| wallet | status | why |", "|---|---|---|"]
+        lines += [f"| `{r['wallet']}` | {r['status']} | {r['why']} |" for r in memo["per_wallet"]]
+    oc = memo.get("onchain")
+    if oc:
+        lines += ["", "## On chain", "",
+                  f"- {oc.get('cluster', 'devnet')} transfer `{oc.get('signature')}` ({oc.get('lamports')} lamports "
+                  f"{oc.get('from')} → {oc.get('to')}), slot {oc.get('slot')}",
+                  f"- on-chain memo: `{oc.get('memo')}`", f"- {oc.get('explorer')}"] if oc.get("signature") else \
+                 ["", "## On chain", "", f"- transfer failed: {oc.get('error')}"]
     lines += ["", f"memo_hash `{memo['memo_hash']}` · follows `{memo['prev_memo_hash']}`"]
     return "\n".join(lines) + "\n"
 
@@ -162,6 +182,111 @@ def run_payout(payee: str, amount: float, to: str | None, run_cap: float, asker=
                  "evidence": [_evidence(d)], "paid_asks": 1 if d.get("cost_usd") else 0,
                  "total_cost_usd": round(d.get("cost_usd") or 0.0, 4), "latency_s": round(time.time() - t0, 1),
                  "network": NETWORK_NOTE})
+    memo["memo_md"] = write_md(memo)
+    return memo
+
+
+# ---------------------------------------------------------------- pay (Solana devnet)
+SOL_NOTE = ("Telegraph testnet asks paid in test USDC. The transfer is a real Solana devnet transaction (devnet SOL "
+            "has no value); its memo instruction carries the screening digest so the payment and this memo point "
+            "at each other.")
+PAY_SCRIPT = os.path.join(ROOT, "solana", "pay.js")
+
+
+def combine(decisions: list[tuple[str, str, str]]) -> tuple[str, str]:
+    """[(what, decision, reason)] -> one decision. Any HOLD holds; any REVIEW reviews; only all-RELEASE pays."""
+    for want in ("HOLD", "REVIEW"):
+        bad = [f"{what}: {why}" for what, dec, why in decisions if dec == want]
+        if bad:
+            return want, "; ".join(bad)
+    return "RELEASE", "; ".join(f"{what}: {why}" for what, _, why in decisions)
+
+
+def screen_digest(evidence: list[dict]) -> str:
+    return hashlib.sha256(_canon(evidence).encode()).hexdigest()
+
+
+def send_sol(to: str, sol: float, memo_text: str) -> dict:
+    import subprocess
+    try:
+        r = subprocess.run(["node", PAY_SCRIPT, to, str(sol), memo_text], capture_output=True, text=True, timeout=90,
+                           env=dict(os.environ))
+        out = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
+    except (subprocess.TimeoutExpired, ValueError, OSError) as e:
+        out = {"error": f"{type(e).__name__}: {e}"[:300]}
+    out["memo"] = memo_text
+    return out
+
+
+def run_pay(payee: str, wallet: str, sol: float, run_cap: float, asker=None, sender=None) -> dict:
+    t0 = time.time()
+    ask = asker or ts.ask
+    d_name = ask(SANCTIONS, {"name": payee}, run_cap=run_cap, do_verify=True, tag="guard-pay")
+    d_wallet = ask(SANCTIONS, {"name": wallet}, run_cap=run_cap, do_verify=True, tag="guard-pay")
+    (n_dec, n_why), (w_dec, w_why) = decide_payout(d_name), decide_payout(d_wallet)
+    decision, reason = combine([("payee name", n_dec, n_why), ("wallet", w_dec, w_why)])
+    evidence = [_evidence(d_name), _evidence(d_wallet)]
+    digest = screen_digest(evidence)
+    onchain = None
+    if decision == "RELEASE":
+        onchain = (sender or send_sol)(wallet, sol, f"touchstone-guard RELEASE screen:{digest[:32]}")
+        action = (f"paid {sol} devnet SOL to {wallet}" if onchain.get("signature")
+                  else f"cleared to pay, but the devnet transfer failed: {onchain.get('error')}")
+    else:
+        action = {"HOLD": "payment not sent; escalated to compliance",
+                  "REVIEW": "payment not sent; held until a human reviews the screens"}[decision]
+    cost = sum((d.get("cost_usd") or 0.0) for d in (d_name, d_wallet))
+    memo = seal({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "workflow": "pay",
+                 "subject": f"{payee} / {wallet}", "decision": decision, "reason": reason, "action": action,
+                 "instruction": {"payee": payee, "to": wallet, "amount": sol, "token": "SOL (devnet)",
+                                 "network": "Solana devnet"},
+                 "screen_digest": digest, "onchain": onchain, "evidence": evidence,
+                 "paid_asks": sum(1 for d in (d_name, d_wallet) if d.get("cost_usd")),
+                 "total_cost_usd": round(cost, 4), "latency_s": round(time.time() - t0, 1), "network": SOL_NOTE})
+    memo["memo_md"] = write_md(memo)
+    return memo
+
+
+# ---------------------------------------------------------------- wallet batch (institutional counterparty screen)
+def wallets_from_file(path: str) -> list[str]:
+    """One address per line, or a CSV whose first column is the address. Lines starting with # are skipped."""
+    out = []
+    for line in open(path):
+        a = line.split(",")[0].strip()
+        if a and not a.startswith("#") and a.lower() not in ("wallet", "address") and a not in out:
+            out.append(a)
+    return out
+
+
+def run_wallet_batch(wallets: list[str], run_cap: float, max_wallets: int, asker=None) -> dict:
+    """Screen a batch of counterparty / delegator wallets (any chain) before a payout or onboarding run.
+    Each wallet gets one paid, source-checked ask. CLEAR only when the checked answer says not listed."""
+    t0 = time.time()
+    ask = asker or ts.ask
+    rows, evidence, cost = [], [], 0.0
+    for i, w in enumerate(wallets):
+        if i >= max_wallets:
+            rows.append({"wallet": w, "status": "REVIEW", "why": f"over the per-run limit of {max_wallets}; not screened"})
+            continue
+        d = ask(SANCTIONS, {"name": w}, run_cap=run_cap, do_verify=True, tag="guard-wallets")
+        dec, why = decide_payout(d)
+        rows.append({"wallet": w, "status": {"RELEASE": "CLEAR", "HOLD": "LISTED", "REVIEW": "REVIEW"}[dec], "why": why,
+                     "miner": d.get("picked"), "receipt": (d.get("receipt") or {}).get("receipt_hash")
+                     if isinstance(d.get("receipt"), dict) else d.get("receipt")})
+        evidence.append(_evidence(d))
+        cost += d.get("cost_usd") or 0.0
+    n = {k: sum(r["status"] == k for r in rows) for k in ("CLEAR", "LISTED", "REVIEW")}
+    decision = "HOLD" if n["LISTED"] else "REVIEW" if n["REVIEW"] else "RELEASE"
+    reason = (f"{n['CLEAR']} clear, {n['LISTED']} on OFAC's address list, {n['REVIEW']} need a human "
+              f"(of {len(wallets)} wallets)")
+    action = {"RELEASE": "batch cleared for payout",
+              "HOLD": "listed wallets removed from the batch and escalated; the rest wait for compliance sign-off",
+              "REVIEW": "batch held until a human reviews the unscreened or unchecked wallets"}[decision]
+    memo = seal({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "workflow": "wallets",
+                 "subject": f"{len(wallets)} wallets", "decision": decision, "reason": reason, "action": action,
+                 "per_wallet": rows, "evidence": evidence, "paid_asks": sum(1 for e in evidence if e.get("cost_usd")),
+                 "total_cost_usd": round(cost, 4), "latency_s": round(time.time() - t0, 1),
+                 "network": "Telegraph testnet, paid in test USDC. Screening only; no funds move."})
     memo["memo_md"] = write_md(memo)
     return memo
 
@@ -236,6 +361,12 @@ def main():
     p.add_argument("--payee", required=True); p.add_argument("--amount", type=float, required=True)
     p.add_argument("--to", help="destination wallet (shown in the instruction)")
     p.add_argument("--run-cap", type=float, default=0.05)
+    q = s.add_parser("pay", help="screen payee name and wallet, then pay on Solana devnet or hold")
+    q.add_argument("--payee", required=True); q.add_argument("--wallet", required=True)
+    q.add_argument("--sol", type=float, default=0.01); q.add_argument("--run-cap", type=float, default=0.10)
+    w = s.add_parser("wallets", help="screen a batch of wallets (any chain) before a payout or onboarding run")
+    w.add_argument("--wallet", action="append", default=[]); w.add_argument("--from", dest="src")
+    w.add_argument("--max-wallets", type=int, default=20); w.add_argument("--run-cap", type=float, default=0.25)
     g = s.add_parser("cve-gate", help="allow or block a dependency update on its CVEs")
     g.add_argument("--cve", action="append", default=[]); g.add_argument("--from", dest="src")
     g.add_argument("--threshold", type=float, default=7.0); g.add_argument("--max-cves", type=int, default=5)
@@ -250,6 +381,17 @@ def main():
         m = run_payout(a.payee, a.amount, a.to, a.run_cap)
         print(json.dumps({k: m[k] for k in ("decision", "reason", "action", "total_cost_usd", "latency_s", "memo_hash", "memo_md")}, indent=1))
         return
+    if a.cmd == "wallets":
+        ws = a.wallet + (wallets_from_file(a.src) if a.src else [])
+        m = run_wallet_batch(ws, a.run_cap, a.max_wallets)
+        print(json.dumps({k: m.get(k) for k in ("decision", "reason", "action", "per_wallet", "total_cost_usd",
+                                                "latency_s", "memo_hash", "memo_md")}, indent=1))
+        sys.exit({"RELEASE": 0, "HOLD": 1, "REVIEW": 2}[m["decision"]])
+    if a.cmd == "pay":
+        m = run_pay(a.payee, a.wallet, a.sol, a.run_cap)
+        print(json.dumps({k: m.get(k) for k in ("decision", "reason", "action", "onchain", "total_cost_usd", "latency_s",
+                                                "memo_hash", "memo_md")}, indent=1))
+        sys.exit({"RELEASE": 0, "HOLD": 1, "REVIEW": 2}[m["decision"]])
     cves = a.cve + (cves_from_file(a.src) if a.src else [])
     m = run_cve_gate(cves, a.threshold, a.run_cap, a.max_cves)
     print(json.dumps({k: m[k] for k in ("decision", "reason", "action", "per_cve", "total_cost_usd", "latency_s", "memo_hash", "memo_md")}, indent=1))

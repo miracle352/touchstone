@@ -97,10 +97,33 @@ def ofac_listed(name):
     return bool(hits), hits[:3]
 
 
+_core_mod = None
+
+
+def _core():
+    global _core_mod
+    if _core_mod is not None:
+        return _core_mod
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "_ts_core", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site", "api", "_touchstone", "core.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    _core_mod = m
+    return m
+
+
 def check_sanctions(params, ans):
     if not isinstance(ans, dict) or ans.get("matched") is None:
         return "empty", "matched is null / not an answer"
-    listed, hits = ofac_listed(params["name"])
+    q = params.get("wallet") or params.get("name") or ""
+    core = _core()
+    if core.is_wallet(q):  # a crypto address: exact match against the addresses OFAC lists on SDN entries
+        listed, hits = core.ofac_wallet(q)
+        ok = bool(ans["matched"]) == listed
+        return ("correct" if ok else "wrong"), (f"answer matched={ans['matched']}, OFAC wallet listed={listed} "
+                                                f"{[(i, n, c) for i, n, c in hits]}")
+    listed, hits = ofac_listed(q)
     ok = bool(ans["matched"]) == listed
     note = f"answer matched={ans['matched']}, OFAC listed={listed} {hits[:2]}"
     return ("correct" if ok else "wrong"), note

@@ -185,6 +185,56 @@ def test_guard_payout_decisions_never_release_unchecked():
     assert sum(r["status"] == "released" for r in released) == 1
 
 
+def test_guard_pay_sends_only_when_name_and_wallet_both_clear():
+    g = _guard_sandbox()
+    sent = []
+
+    def sender(to, sol, memo):
+        sent.append((to, sol, memo))
+        return {"signature": "sig" + str(len(sent)), "to": to, "memo": memo, "cluster": "devnet"}
+
+    def asker_by(results):  # name -> (answer, label)
+        def asker(intent, params, **_):
+            ans, label = results[params["name"]]
+            return _fake(ans, label)(intent, params)
+        return asker
+    clean, listed = ({"matched": False}, "correct"), ({"matched": True}, "correct")
+    m = g.run_pay("Northwind", "W1", 0.01, 0.1, asker=asker_by({"Northwind": clean, "W1": clean}), sender=sender)
+    assert m["decision"] == "RELEASE" and len(sent) == 1 and m["onchain"]["signature"] == "sig1"
+    assert m["screen_digest"][:32] in sent[0][2]  # the on-chain memo points at the screens
+    # innocent name, sanctioned wallet: a name-only screen would have paid
+    m = g.run_pay("Northwind", "W2", 0.01, 0.1, asker=asker_by({"Northwind": clean, "W2": listed}), sender=sender)
+    assert m["decision"] == "HOLD" and "wallet" in m["reason"] and len(sent) == 1 and m["onchain"] is None
+    m = g.run_pay("Bad Co", "W1", 0.01, 0.1, asker=asker_by({"Bad Co": listed, "W1": clean}), sender=sender)
+    assert m["decision"] == "HOLD" and len(sent) == 1
+    m = g.run_pay("Northwind", "W3", 0.01, 0.1, asker=asker_by({"Northwind": clean, "W3": ({"matched": False}, "unchecked")}),
+                  sender=sender)
+    assert m["decision"] == "REVIEW" and len(sent) == 1
+    assert g.verify_chain(g.MEMOS)[0]
+
+
+def test_guard_wallet_batch_holds_on_any_listed_wallet():
+    g = _guard_sandbox()
+    res = {"A": ({"matched": False}, "correct"), "B": ({"matched": True}, "correct"), "C": ({"matched": False}, "unchecked")}
+
+    def asker(intent, params, **_):
+        return _fake(*res[params["name"]])(intent, params)
+    m = g.run_wallet_batch(["A", "B", "C", "D"], 0.25, 3, asker=asker)
+    assert m["decision"] == "HOLD" and [r["status"] for r in m["per_wallet"]] == ["CLEAR", "LISTED", "REVIEW", "REVIEW"]
+    assert m["paid_asks"] == 3  # D was over the limit: not bought, not cleared
+    assert g.run_wallet_batch(["A"], 0.25, 3, asker=asker)["decision"] == "RELEASE"
+    assert g.run_wallet_batch(["A", "C"], 0.25, 3, asker=asker)["decision"] == "REVIEW"
+
+
+def test_wallet_screen_matches_ofac_addresses_exactly():
+    # OFAC publishes crypto addresses on SDN entries; EVM ones match in any case, base58 ones exactly
+    assert reality.check_sanctions({"name": "0x098b716b8aaf21512996dc57eb0615e2383e2f96"}, {"matched": True})[0] == "correct"
+    assert reality.check_sanctions({"name": "0x098B716B8Aaf21512996dC57EB0615e2383E2f96"}, {"matched": False})[0] == "wrong"
+    assert reality.check_sanctions({"name": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U"}, {"matched": True})[0] == "correct"
+    assert reality.check_sanctions({"name": "6WJQWWRA8OMBZAW6VHRG5XPQ972JCYF6BBHIFCBWMR4U"}, {"matched": False})[0] == "correct"
+    assert reality.check_sanctions({"name": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5"}, {"matched": True})[0] == "wrong"
+
+
 def test_guard_cve_gate_blocks_allows_reviews():
     g = _guard_sandbox()
     assert g.run_cve_gate(["CVE-2024-3400"], 7.0, 0.2, 5, asker=_fake({"cvss_base_score": 10}, "correct"))["decision"] == "BLOCK"

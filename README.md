@@ -20,7 +20,8 @@ itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERA
 that has actually been right, checks it against the OFAC lists or NVD, and only answers if it matches. $0.02 a call.
 **Approved by the network's own validation for sanctions screening** (3 of 4 passed, 30 Nov). Any Telegraph app can
 buy from it like any other miner. **Touchstone Guard** turns the checked answer into a decision (RELEASE / HOLD /
-REVIEW a payout, ALLOW / BLOCK a dependency update) and writes the record.
+REVIEW a payout, pay or refuse to pay on Solana devnet, clear or hold a batch of wallets, ALLOW / BLOCK a
+dependency update) and writes the record.
 
 - **Try it in the browser:** https://touchstone-main.vercel.app/#try (what rank 1 said, what Touchstone Checked
   returns, and what the official source says, with receipts)
@@ -262,6 +263,13 @@ python3 ask/guard.py payout --payee "Wagner Group" --amount 250 --to 0xabc...
 python3 ask/guard.py cve-gate --cve CVE-2024-3400 --threshold 7.0
 python3 ask/guard.py cve-gate --from pip-audit.json        # or npm audit / osv-scanner JSON
 
+# Solana agentic payments: pay on devnet only if payee name AND wallet both clear
+python3 ask/guard.py pay --payee "Northwind Analytics" --wallet <solana address> --sol 0.01
+python3 ask/agent_pay.py examples/invoices.json             # an agent working through a stack of invoices
+
+# Institutional wallet screening (any chain): a reward or onboarding batch -> RELEASE / HOLD / REVIEW
+python3 ask/guard.py wallets --from examples/delegators.csv
+
 python3 ask/guard.py verify-memos                           # check no memo was edited or removed
 ```
 
@@ -281,6 +289,34 @@ Real runs on 29 Nov 2026 (UTC; testnet, memos in `results/guard/`, chain verifie
 | `payout --payee "Wagner Group" --amount 250` | cachet-sanctions (11/11 checked; rank 1 zk-sanctions 6/11) | **HOLD**: listed, OFAC SDN entry 22543 | $0.01 |
 | `payout --payee "Lagos Harbour Logistics Ltd" --amount 120` | cachet-sanctions | **RELEASE**: no match, confirmed against the OFAC lists | $0.01 |
 | `cve-gate --cve CVE-2024-3400 --cve CVE-2021-44228` | zk-cve-triage (8/8 checked; rank 1 vuln-cisa-kev 0/7) | **BLOCK** (exit 1): both CVSS 10.0, matching NVD | $0.02 |
+
+### Wallet addresses, not just names (added 1 Dec)
+
+OFAC lists more than names. 528 crypto addresses sit on SDN entries (Bitcoin, Ethereum, Tron, USDT, Solana and
+others), and a payment that goes to one of them is a sanctioned payment whatever the invoice says. Touchstone now
+checks address screens the same way it checks name screens: exact match against the addresses in the OFAC files
+(Ethereum addresses in any letter case, base58 addresses exactly). The miner, the try box, Ask and Guard all use it.
+
+**Solana agentic payments (`guard.py pay`, `agent_pay.py`).** An agent pays an invoice on Solana devnet only after
+two checked screens clear: the payee's name and the destination wallet. If both clear, it sends a real devnet
+transfer with a memo instruction carrying the screening digest, so the transaction on chain and the Guard memo
+point at each other. If either is listed or can't be checked, nothing is sent. The name screen alone isn't
+enough: an invoice from a harmless-sounding company can still ask you to pay a listed wallet.
+
+**Institutional wallet screening (`guard.py wallets`).** A staking or custody desk runs a batch of counterparty or
+delegator wallets, on any chain, before a reward run or onboarding. Each wallet is one paid, source-checked ask.
+Listed wallets come out of the batch; unchecked ones go to a human. Real run on 1 Dec, `examples/delegators.csv`:
+
+| Wallet | Chain | Result |
+|---|---|---|
+| `0xd8dA…6045` | ETH | CLEAR |
+| `0x098B…2F96` | ETH | **LISTED**: Lazarus Group, SDN entry 27307 |
+| `6Vw1…MGS5` | SOL | CLEAR |
+| `TNiq…ZH81` | TRX | **LISTED**: Bank Markazi (Central Bank of Iran), SDN entry 4632 |
+| `bc1q…0wlh` | BTC | CLEAR |
+
+Batch decision HOLD, 5 paid asks, $0.05, 67 s, every answer from cachet-sanctions confirmed against the OFAC
+address list. Memo: `results/guard/2026-12-01T160648Z_wallets.md`.
 
 As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
 

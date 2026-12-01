@@ -3,3 +3,6 @@ __pycache__/
 foundation/
 .env
 results/pairs/
+node_modules/
+package-lock.json
+*.keypair.json

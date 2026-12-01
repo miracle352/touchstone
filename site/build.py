@@ -4,6 +4,7 @@
 
 Only the fields the page shows are embedded. Every figure on the site comes from these files.
 """
+import re
 import json
 import sys
 import os
@@ -84,9 +85,15 @@ def build_miner_data():
         for row in csv.reader(open(os.path.join(t, fn), encoding="latin-1")):
             if len(row) > col and row[col].strip() and row[col].strip() != "-0-":
                 names.append([row[0], row[col].strip()])
+    # OFAC also lists crypto addresses in the remarks column ("Digital Currency Address - ETH 0x...").
+    wallets, wre = [], re.compile(r"Digital Currency Address - ([A-Z0-9]+)\s+([A-Za-z0-9]+)")
+    for fn in ("ofac_sdn.csv", "ofac_cons.csv"):
+        for row in csv.reader(open(os.path.join(t, fn), encoding="latin-1")):
+            for m in wre.finditer(" ".join(row)):
+                wallets.append([row[0], row[1].strip(), m.group(1), m.group(2)])
     json.dump({"snapshot": "2026-11-29", "source": "OFAC SDN.CSV, CONS_PRIM.CSV, ALT.CSV (sanctionslistservice.ofac.treas.gov)",
-               "names": names}, open(os.path.join(d, "ofac_index.json"), "w"), separators=(",", ":"))
-    print(f"miner data: {len(ev['miners'])} evidence rows, {len(names)} OFAC names")
+               "names": names, "wallets": wallets}, open(os.path.join(d, "ofac_index.json"), "w"), separators=(",", ":"))
+    print(f"miner data: {len(ev['miners'])} evidence rows, {len(names)} OFAC names, {len(wallets)} OFAC wallet addresses")
 
 
 build_miner_data()

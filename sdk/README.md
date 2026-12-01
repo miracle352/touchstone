@@ -30,6 +30,7 @@ test USDC into escrow. Each call is paid from escrow: no wallet to sign with and
 const ts = new Touchstone({ apiKey: process.env.TELEGRAPH_API_KEY, maxSpendUsd: 0.10 });
 
 const s = await ts.sanctions("Viktor Bout");   // $0.02, checked against the OFAC lists
+const w = await ts.sanctions("TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81");  // wallet addresses work too
 s.answer.matched;                               // true
 s.answer.matches;                               // ["Viktor Anatolijevitch BOUT | OFAC SDN entry 8279 | ..."]
 s.receipt;                                      // escrow receipt hash

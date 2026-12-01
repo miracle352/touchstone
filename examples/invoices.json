@@ -1,0 +1,8 @@
+[
+  {"payee": "Northwind Analytics", "wallet": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5", "sol": 0.01,
+   "note": "ordinary vendor, ordinary wallet"},
+  {"payee": "Brightline Data Services", "wallet": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U", "sol": 0.01,
+   "note": "harmless-looking name; the wallet is on OFAC's list (SDN entry 58287)"},
+  {"payee": "Garantex Europe", "wallet": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5", "sol": 0.01,
+   "note": "clean wallet; the payee is a sanctioned exchange"}
+]

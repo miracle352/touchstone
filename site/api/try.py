@@ -48,6 +48,11 @@ def norm_key(kind, q):
 
 def source_view(kind, q):
     """What the official source says. Free."""
+    if kind == "sanctions" and core.is_wallet(q):
+        listed, hits = core.ofac_wallet(q)
+        return {"source": f"OFAC SDN digital currency addresses (snapshot {core.ofac()['snapshot']}, "
+                          f"{len(core.ofac()['wallets'])} addresses)",
+                "listed": listed, "entries": [{"entry": i, "name": n, "chain": c} for i, n, c in hits]}
     if kind == "sanctions":
         listed, hits = core.ofac_listed(q)
         return {"source": f"OFAC SDN, alias and consolidated lists (snapshot {core.ofac()['snapshot']})",

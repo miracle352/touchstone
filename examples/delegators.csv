@@ -1,0 +1,8 @@
+# Example reward batch for a staking provider: wallets that are about to receive rewards, on several chains.
+# Two of these are on OFAC's published address list; the rest are ordinary addresses.
+wallet,chain,reward
+0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045,ETH,0.42
+0x098B716B8Aaf21512996dC57EB0615e2383E2f96,ETH,0.18
+6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5,SOL,3.10
+TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81,TRX,120.00
+bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh,BTC,0.002

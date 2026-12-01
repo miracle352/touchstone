@@ -90,8 +90,29 @@ def ofac():
     global _ofac
     if _ofac is None:
         idx = json.load(open(os.path.join(HERE, "ofac_index.json")))
-        _ofac = {"snapshot": idx["snapshot"], "rows": [(i, n, set(_norm(n))) for i, n in idx["names"]]}
+        _ofac = {"snapshot": idx["snapshot"], "rows": [(i, n, set(_norm(n))) for i, n in idx["names"]],
+                 "wallets": {_wkey(a): (i, n, c, a) for i, n, c, a in idx.get("wallets", [])}}
     return _ofac
+
+
+_EVM = re.compile(r"^0x[0-9a-fA-F]{40}$")
+_ADDR = re.compile(r"^(0x[0-9a-fA-F]{40}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[a-z0-9]{20,90}|T[1-9A-HJ-NP-Za-km-z]{33}"
+                   r"|[1-9A-HJ-NP-Za-km-z]{32,44}|[LM][a-km-zA-HJ-NP-Z1-9]{26,33}|4[0-9AB][1-9A-HJ-NP-Za-km-z]{93})$")
+
+
+def _wkey(a):
+    a = a.strip()
+    return a.lower() if _EVM.match(a) else a  # EVM addresses are case-insensitive (checksum casing); base58 is not
+
+
+def is_wallet(q):
+    return bool(q) and bool(_ADDR.match(q.strip()))
+
+
+def ofac_wallet(addr):
+    """Exact match of a crypto address against the addresses OFAC publishes on SDN entries."""
+    hit = ofac()["wallets"].get(_wkey(addr))
+    return (True, [(hit[0], hit[1], hit[2])]) if hit else (False, [])
 
 
 def ofac_listed(name):
@@ -180,7 +201,15 @@ def check(intent, params, ans):
     if intent == SANCTIONS:
         if ans.get("matched") is None:
             return "empty", "upstream gave no match verdict"
-        listed, hits = ofac_listed(params["name"])
+        q = params.get("wallet") or params.get("name") or ""
+        if is_wallet(q):
+            listed, hits = ofac_wallet(q)
+            ok = bool(ans["matched"]) == listed
+            return ("correct" if ok else "wrong"), (
+                f"answer matched={ans['matched']}; OFAC wallet addresses (snapshot {ofac()['snapshot']}, "
+                f"{len(ofac()['wallets'])} addresses): "
+                f"{hits[0][2] + ' address of ' + hits[0][1] + ' (entry ' + hits[0][0] + ')' if listed else 'not listed'}")
+        listed, hits = ofac_listed(q)
         ok = bool(ans["matched"]) == listed
         return ("correct" if ok else "wrong"), (
             f"answer matched={ans['matched']}; OFAC lists (snapshot {ofac()['snapshot']}): "
