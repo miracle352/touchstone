@@ -91,7 +91,7 @@ def test_cache_means_no_second_purchase():
 
 
 def test_escrow_floor_stops_purchases():
-    with network(Fake({"cachet-sanctions": {"matched": True}}, balance=1.26)) as f:
+    with network(Fake({"cachet-sanctions": {"matched": True}}, balance=0.51)) as f:
         out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
     assert f.asked == [] and out["touchstone"]["status"] == "unchecked" and "floor" in out["touchstone"]["reason"]
 
