@@ -51,7 +51,7 @@ def daily_cap():
 
 
 def escrow_floor():
-    return float(cfg("TOUCHSTONE_MIN_ESCROW_USD", "1.25"))
+    return float(cfg("TOUCHSTONE_MIN_ESCROW_USD", "0.50"))
 
 
 # ------------------------------------------------------------------ evidence + pick
