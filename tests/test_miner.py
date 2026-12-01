@@ -52,6 +52,26 @@ def network(fake):
         core._req, core.nvd_scores = real
 
 
+def test_validator_answer_is_checked_on_the_beacon_chain_and_skips_wrong_miners():
+    picks = [c["miner"] for c in core.candidates(core.VALIDATOR)]
+    assert picks and "touchstone-validators" not in picks and "chainsight-oracle" not in picks[:3]
+    real = core.beacon_effective_balance
+    core.beacon_effective_balance = lambda i: (0, "withdrawal_done")
+    try:
+        answers = {picks[0]: {"effective_balance": 32000000000}, picks[1]: {"effective_balance": 0}}
+        with network(Fake(answers)) as f:
+            out = core.answer(core.VALIDATOR, {"validator_index": 500000})
+        assert out["effective_balance"] == 0 and out["touchstone"]["status"] == "checked"
+        assert out["touchstone"]["bought_from"] == picks[1] and f.asked == picks[:2]  # first one was wrong: not returned
+        assert out["touchstone"]["miner"] == "touchstone-validators"
+        core.beacon_effective_balance = lambda i: (1969000000000, "active_ongoing")
+        with network(Fake({picks[0]: {"effective_balance": 1969}})):  # ETH alias -> returned in gwei
+            out = core.answer(core.VALIDATOR, {"validator_index": 1988512})
+        assert out["effective_balance"] == 1969000000000
+    finally:
+        core.beacon_effective_balance = real
+
+
 def test_listed_name_is_checked_and_returned():
     with network(Fake({"cachet-sanctions": {"name": "Wagner Group", "matched": True, "matches": ["x"], "lists": ["OFAC SDN"]}})) as f:
         out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})

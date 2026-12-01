@@ -74,7 +74,7 @@ def build_miner_data():
     d = os.path.join(ROOT, "site", "api", "_touchstone")
     os.makedirs(d, exist_ok=True)
     miners = json.load(open(os.path.join(ROOT, "results", "board", "miners.json")))["rows"]
-    keep = ("SANCTIONS_SCREENING_MATCH_GENERAL", "VULNERABILITY_TRIAGE_GENERAL")
+    keep = ("SANCTIONS_SCREENING_MATCH_GENERAL", "VULNERABILITY_TRIAGE_GENERAL", "VALIDATOR_PERFORMANCE_VERIFY_GENERAL")
     ev = {"source": "results/board/miners.json (Touchstone benchmark: paid answers checked against public sources)",
           "miners": [{k: m[k] for k in ("intent_id", "miner", "correct", "answers", "accuracy_pct", "leaderboard_rank")}
                      for m in miners if m["intent_id"] in keep]}

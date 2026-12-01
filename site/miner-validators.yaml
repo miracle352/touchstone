@@ -1,0 +1,61 @@
+version: "1"
+kind: miner
+slug: touchstone-validators
+protocol: generic
+name: Touchstone Validators
+description: >
+  Aggregator run by the Touchstone team (https://touchstone-main.vercel.app). It does not have its
+  own data. For each request it buys a validator's effective balance from another Telegraph miner,
+  picked by Touchstone's public accuracy benchmark (all 16 active miners on this Intent checked
+  against the beacon chain), confirms it against the Ethereum beacon chain's finalized state and
+  returns it only if it matches. If no bought answer matches, it returns null with a reason and the
+  call counts as failed. Every answer carries a touchstone block naming the upstream miner, the
+  upstream receipt and the check. It never routes to itself. Same team as Touchstone Checked.
+base_url: https://touchstone-main.vercel.app
+
+auth:
+  type: header
+  header_name: X-Touchstone-Key
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 60
+
+endpoints:
+  - path: /validator
+    external_path: /api/miner/validator
+    method: POST
+    description: >
+      What is this Ethereum validator's effective balance? Buys the answer from another miner and
+      checks it against the beacon chain (finalized state) before returning it, in gwei. Send one
+      beacon-chain validator index in 'validator_index'.
+    intents: [VALIDATOR_PERFORMANCE_VERIFY_GENERAL]
+    params:
+      body:
+        required:
+          - name: validator_index
+            type: integer
+            intents: ["*"]
+            description: "Ethereum beacon-chain validator index, a whole number."
+
+intent_mapping:
+  VALIDATOR_PERFORMANCE_VERIFY_GENERAL:
+    endpoint: /validator
+    input:
+      validator_index:
+        from: validator_index
+        how: Copy the validator index as a whole number.
+    output:
+      effective_balance:
+        path: effective_balance
+        unit: gwei
+
+errors:
+  status_path: touchstone.status
+  success_values: ["checked"]
+  message_path: touchstone.reason
+
+semantics:
+  supported_intents:
+    - VALIDATOR_PERFORMANCE_VERIFY_GENERAL

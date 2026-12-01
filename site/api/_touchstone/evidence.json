@@ -58,6 +58,134 @@
    "leaderboard_rank": 14
   },
   {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "referenceforge-numeric",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 4
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "verireceipt",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 5
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "truth-validator-publicnode",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 2
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "chainsight-oracle",
+   "correct": 3,
+   "answers": 5,
+   "accuracy_pct": 60.0,
+   "leaderboard_rank": 3
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "txlens",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 1
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "val-beacon-publicnode",
+   "correct": 3,
+   "answers": 5,
+   "accuracy_pct": 60.0,
+   "leaderboard_rank": 8
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "val-rocket-apr",
+   "correct": 0,
+   "answers": 5,
+   "accuracy_pct": 0.0,
+   "leaderboard_rank": 6
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "val-lido-sma",
+   "correct": 0,
+   "answers": 5,
+   "accuracy_pct": 0.0,
+   "leaderboard_rank": 10
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "zk-beacon-balance",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 13
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "truth-validator-chainsafe",
+   "correct": 4,
+   "answers": 4,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 12
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "val-ssv",
+   "correct": 0,
+   "answers": 5,
+   "accuracy_pct": 0.0,
+   "leaderboard_rank": 9
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "val-lido-last",
+   "correct": 0,
+   "answers": 5,
+   "accuracy_pct": 0.0,
+   "leaderboard_rank": 11
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "a1-preflight",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": 7
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "nightshift-validator",
+   "correct": 4,
+   "answers": 5,
+   "accuracy_pct": 80.0,
+   "leaderboard_rank": null
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "paydate-solana-pool-depth",
+   "correct": 5,
+   "answers": 5,
+   "accuracy_pct": 100.0,
+   "leaderboard_rank": null
+  },
+  {
+   "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+   "miner": "verifywire-validator-performance",
+   "correct": 2,
+   "answers": 4,
+   "accuracy_pct": 50.0,
+   "leaderboard_rank": null
+  },
+  {
    "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
    "miner": "vuln-cisa-kev",
    "correct": 0,

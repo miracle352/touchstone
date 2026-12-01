@@ -29,6 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OWN_SLUG = "touchstone-checked"
 SANCTIONS = "SANCTIONS_SCREENING_MATCH_GENERAL"
 VULN = "VULNERABILITY_TRIAGE_GENERAL"
+VALIDATOR = "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"
+OWN_SLUGS = {"touchstone-checked", "touchstone-validators"}  # never buy from ourselves
+BEACON = "https://ethereum-beacon-api.publicnode.com"
 BACKEND = os.environ.get("TELEGRAPH_BASE", "https://backend.telegraphprotocol.com")
 CACHE_TTL = 6 * 3600
 WORST_CASE_ASK = 0.02
@@ -72,7 +75,7 @@ def wilson_low(k, n, z=1.96):
 
 def candidates(intent):
     """Miners ranked by the Wilson lower bound of checked accuracy. Never includes this miner."""
-    rows = [r for r in evidence()["miners"] if r["intent_id"] == intent and r["miner"] != OWN_SLUG]
+    rows = [r for r in evidence()["miners"] if r["intent_id"] == intent and r["miner"] not in OWN_SLUGS]
     rows.sort(key=lambda r: (-wilson_low(r["correct"], r["answers"]), -r["answers"], r["leaderboard_rank"] or 999))
     return [{"miner": r["miner"], "checked": f"{r['correct']}/{r['answers']}",
              "wilson_low": round(wilson_low(r["correct"], r["answers"]), 3)} for r in rows if r["correct"] > 0]
@@ -194,6 +197,14 @@ def prefetch_nvd(cve_id):
     return t
 
 
+def beacon_effective_balance(index):
+    """(effective_balance_gwei, status) from the finalized beacon state."""
+    url = f"{BEACON}/eth/v1/beacon/states/finalized/validators/{int(index)}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=max(2.0, min(10.0, time_left() - 2))) as r:
+        d = json.loads(r.read())["data"]
+    return int(d["validator"]["effective_balance"]), d["status"]
+
+
 def check(intent, params, ans):
     """-> (label, why). label is correct / wrong / empty / unchecked."""
     if not isinstance(ans, dict):
@@ -230,6 +241,19 @@ def check(intent, params, ans):
         ver = nvd_version(params["cve_id"])
         ok = any(abs(v - t) < 0.05 for t in truth)
         return ("correct" if ok else "wrong"), f"answer {v}; NVD CVSS {ver or 'v3'} {truth}"
+    if intent == VALIDATOR:
+        if ans.get("effective_balance") is None:
+            return "empty", "upstream gave no effective balance"
+        try:
+            v = float(ans["effective_balance"])
+        except (TypeError, ValueError):
+            return "empty", f"unparseable effective balance {ans['effective_balance']!r}"
+        try:
+            truth, st = beacon_effective_balance(params["validator_index"])
+        except (OSError, ValueError, KeyError) as e:
+            return "unchecked", f"beacon API unavailable ({type(e).__name__})"
+        ok = abs(v - truth) < 0.5 or (truth > 0 and abs(v * 1e9 - truth) < 0.5)
+        return ("correct" if ok else "wrong"), f"answer {v:g}; beacon chain (finalized) {truth} gwei, status {st}"
     return "unchecked", "intent not served"
 
 
@@ -353,7 +377,9 @@ def _answer_fresh(intent, params, ckey, max_tries):
         if label == "correct":
             out = shape(intent, params, ans, status="checked", block={
                 "bought_from": c["miner"], "picked_because": f"best checked accuracy in Touchstone's benchmark: {c['checked']}",
-                "checked_against": "OFAC SDN, alias and consolidated lists" if intent == SANCTIONS else f"NVD CVE API (CVSS {nvd_version(params.get('cve_id', '')) or 'v3'})",
+                "checked_against": "OFAC SDN, alias and consolidated lists" if intent == SANCTIONS else
+                "Ethereum beacon chain, finalized state (public beacon API)" if intent == VALIDATOR else
+                f"NVD CVE API (CVSS {nvd_version(params.get('cve_id', '')) or 'v3'})",
                 "check_label": label, "check_detail": why, "upstream_receipt": (resp.get("receipt") or {}).get("receipt_hash"),
                 "upstream_cost_usd": _cost(resp), "tried": tried, "cached": False})
             _cache[ckey] = {"at": time.time(), "out": out}
@@ -375,12 +401,18 @@ def _answer_fresh(intent, params, ckey, max_tries):
 
 def shape(intent, params, ans, status, block):
     """The Intent's response format, plus the touchstone block."""
-    block = {"status": status, "miner": OWN_SLUG, "disclosure": DISCLOSURE, **block}
+    block = {"status": status, "miner": "touchstone-validators" if intent == VALIDATOR else OWN_SLUG,
+             "disclosure": DISCLOSURE, **block}
     if intent == SANCTIONS:
         a = ans or {}
         return {"name": params.get("name"), "matched": a.get("matched") if ans else None,
                 "matches": a.get("matches") if ans else None, "lists": a.get("lists") if ans else None,
                 "match_score": a.get("match_score") if ans else None, "touchstone": block}
+    if intent == VALIDATOR:
+        v = (ans or {}).get("effective_balance") if ans else None
+        if v is not None and float(v) < 1e5 and float(v) > 0:
+            v = float(v) * 1e9  # an upstream answer in ETH (the schema's alias): return gwei, the declared unit
+        return {"validator_index": params.get("validator_index"), "effective_balance": v, "touchstone": block}
     return {"cvss_base_score": (ans or {}).get("cvss_base_score") if ans else None, "touchstone": block}
 
 
@@ -422,6 +454,12 @@ def handle(handler, intent, required):
     if missing:
         return send(400, {"error": f"missing {', '.join(missing)}", "touchstone": {"status": "bad_request"}})
     params = {k: str(params[k]).strip() for k in required}
+    if intent == VALIDATOR:
+        try:
+            params["validator_index"] = int(params["validator_index"])
+            assert 0 <= params["validator_index"] <= 1_000_000_000
+        except (ValueError, AssertionError):
+            return send(400, {"error": "validator_index must be a whole number", "touchstone": {"status": "bad_request"}})
     if intent == VULN:
         params["cve_id"] = params["cve_id"].upper()
         if not re.fullmatch(r"CVE-\d{4}-\d{4,7}", params["cve_id"]):
@@ -432,7 +470,7 @@ def handle(handler, intent, required):
 
 
 def describe(handler, intent, example):
-    body = json.dumps({"miner": OWN_SLUG, "intent": intent, "method": "POST", "example_body": example,
+    body = json.dumps({"miner": "touchstone-validators" if intent == VALIDATOR else OWN_SLUG, "intent": intent, "method": "POST", "example_body": example,
                        "auth": "X-Touchstone-Key header (installed on Telegraph nodes)", "disclosure": DISCLOSURE,
                        "configured": {"miner_key": bool((os.environ.get("TOUCHSTONE_MINER_KEY") or "").strip()),
                                       "upstream_key": bool((os.environ.get("TELEGRAPH_API_KEY") or "").strip())}}).encode()

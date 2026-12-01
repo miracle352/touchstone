@@ -326,6 +326,44 @@ def check_validator(params, ans):
                                             f"status {d['status']}")
 
 
+# ---------- WALLET_BALANCE_CHECK on Solana: public mainnet RPC, readings taken around every ask ----------
+SOL_RPC = "https://solana-rpc.publicnode.com"
+
+
+def sol_reading(address):
+    """Append a mainnet balance reading (SOL) to results/truth/solbal_<address>.json and return it."""
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getBalance", "params": [address, {"commitment": "confirmed"}]}).encode()
+    with urllib.request.urlopen(urllib.request.Request(SOL_RPC, data=body, headers={**UA, "content-type": "application/json"}),
+                                timeout=30) as r:
+        v = json.loads(r.read())["result"]["value"] / 1e9
+    p = os.path.join(TRUTH, f"solbal_{address}.json")
+    rows = json.load(open(p)) if os.path.exists(p) else []
+    rows.append({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sol": v})
+    json.dump(rows, open(p, "w"))
+    return v
+
+
+def check_wallet_balance(params, ans):
+    if str(params.get("chain", "")).lower() != "solana":
+        return "unlabeled", "only Solana balances are checked"
+    if not isinstance(ans, dict) or ans.get("balance") is None:
+        return "empty", "no balance"
+    try:
+        v = float(ans["balance"])
+    except (TypeError, ValueError):
+        return "empty", f"unparseable balance {ans['balance']!r}"
+    p = os.path.join(TRUTH, f"solbal_{params['address']}.json")
+    if not os.path.exists(p):
+        sol_reading(params["address"])
+    vals = [r["sol"] for r in json.load(open(p))]
+    lo, hi = min(vals), max(vals)
+    # every reading taken during the run, with 0.5% (min 0.000001 SOL) slack for a wallet that moved mid-run
+    slack = max(1e-6, 0.005 * hi)
+    ok = lo - slack <= v <= hi + slack
+    return ("correct" if ok else "wrong"), (f"answer {v:g} SOL; mainnet RPC readings {lo:g}..{hi:g} SOL "
+                                            f"({len(vals)} readings during the run)")
+
+
 # ---------- WEATHER_FORECAST_VERIFY (past date): Open-Meteo archive, temp_max within 2 C ----------
 COORDS = {"Lagos": (6.45, 3.39), "London": (51.51, -0.13), "Tokyo": (35.68, 139.69), "New York": (40.71, -74.01), "Nairobi": (-1.29, 36.82),
           "Accra": (5.60, -0.19), "Paris": (48.86, 2.35), "Sydney": (-33.87, 151.21), "Cairo": (30.04, 31.24), "Mumbai": (19.08, 72.88)}
@@ -404,7 +442,25 @@ CHECKERS = {
     "ONCHAIN_TX_LOOKUP_GENERAL": check_tx,
     "WEATHER_FORECAST_VERIFY_GENERAL": check_wx,
     "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": check_validator,
+    "WALLET_BALANCE_CHECK_GENERAL": check_wallet_balance,
 }
+
+# Solana use case (1 Dec): every active WALLET_BALANCE_CHECK miner on four mainnet wallets: two small dormant ones
+# (both on OFAC's list), an empty one, and a large exchange hot wallet that moves every few seconds.
+SOL_WALLETS = ["42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi", "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+               "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5", "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM"]
+
+
+def sol_plan():
+    with urllib.request.urlopen(urllib.request.Request("https://backend.telegraphprotocol.com/leaderboard/miners", headers=UA), timeout=60) as r:
+        lb = json.loads(r.read())
+    lb["fetched_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    json.dump(lb, open(os.path.join(ROOT, "results", "leaderboard_snapshot_sol.json"), "w"), indent=1)
+    intent = "WALLET_BALANCE_CHECK_GENERAL"
+    miners = [r["miner_slug"] for r in sorted(lb["intents"].get(intent, []), key=lambda r: r["rank"])
+              if r.get("activation_status") == "active"]
+    print(f"[sol] leaderboard epoch {lb['epoch']}, {len(miners)} active miners")
+    return [(intent, m, {"address": a, "chain": "solana"}) for m in miners for a in SOL_WALLETS]
 
 # P2P.org use case (1 Dec): every active miner on VALIDATOR_PERFORMANCE_VERIFY, on validators in different states
 # (active 32 ETH, consolidated 0x02 with ~1969 ETH, exiting, exited-awaiting-withdrawal, fully withdrawn).
@@ -645,6 +701,8 @@ def cmd_buy(a):
         planned = dec1_plan()
     if a.p2p:
         planned = p2p_plan()
+    if a.sol:
+        planned = sol_plan()
     out_p = SOURCES[1]
     done = {key(r) for r in load_answers()}
     todo = [x for x in planned if f"{x[0]}|{x[1]}|{json.dumps(x[2], sort_keys=True)}" not in done]
@@ -655,10 +713,14 @@ def cmd_buy(a):
     asker = Asker(run_cap=a.run_cap)
     with open(out_p, "a") as out:
         for intent, miner, params in todo:
+            if intent == "WALLET_BALANCE_CHECK_GENERAL" and params.get("chain") == "solana":
+                sol_reading(params["address"])  # truth just before the ask...
             try:
-                rec = asker.ask(miner, intent=intent, params=params, tag="reality-p2p" if a.p2p else "reality-dec1" if a.dec1 else "reality-topup" if a.topup else "reality-rank1" if a.rank1 else "reality-v2")
+                rec = asker.ask(miner, intent=intent, params=params, tag="reality-sol" if a.sol else "reality-p2p" if a.p2p else "reality-dec1" if a.dec1 else "reality-topup" if a.topup else "reality-rank1" if a.rank1 else "reality-v2")
             except BudgetExceeded as e:
                 print("[reality] STOP:", e); break
+            if intent == "WALLET_BALANCE_CHECK_GENERAL" and params.get("chain") == "solana":
+                sol_reading(params["address"])  # ...and just after
             resp = rec["response"] if isinstance(rec["response"], dict) else {}
             res = resp.get("result") if isinstance(resp.get("result"), dict) else {}
             out.write(json.dumps({"ts": rec["ts"], "intent": intent, "miner": miner, "params": params,
@@ -695,6 +757,7 @@ def main():
     b.add_argument("--rank1", action="store_true", help="only the rank-1 miners the earlier plans missed")
     b.add_argument("--topup", action="store_true", help="more answers from rank 1 + best miner on failing intents")
     b.add_argument("--dec1", action="store_true", help="Dec 1 rerun: live top miners, fresh questions on all 8 intents")
+    b.add_argument("--sol", action="store_true", help="Solana use case: all active wallet-balance miners on mainnet wallets")
     b.add_argument("--p2p", action="store_true", help="P2P.org use case: all active validator-performance miners")
     a = p.parse_args()
     {"label": cmd_label, "report": cmd_report, "buy": cmd_buy, "score": cmd_score}[a.cmd](a)
