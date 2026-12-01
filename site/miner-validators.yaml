@@ -1,5 +1,6 @@
 version: "1"
 kind: miner
+id: 7319054
 slug: touchstone-validators
 protocol: generic
 name: Touchstone Validators
