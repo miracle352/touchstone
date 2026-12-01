@@ -1,9 +1,9 @@
 {
  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
  "covered": true,
- "leaderboard_epoch": 78,
- "leaderboard_rank1": "sentinel-risk-oracle",
- "leaderboard_rank1_checked": "0/10",
+ "leaderboard_epoch": 95,
+ "leaderboard_rank1": "wxfv-om-marine",
+ "leaderboard_rank1_checked": null,
  "candidates": [
   {
    "miner": "a1-preflight",
@@ -17,30 +17,30 @@
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
-   "leaderboard_rank": 7
-  },
-  {
-   "miner": "zk-wxrecord",
-   "checked": "2/2",
-   "accuracy_pct": 100.0,
-   "wilson_low": 0.342,
-   "leaderboard_rank": 9
+   "leaderboard_rank": 3
   },
   {
    "miner": "zk-wxobs",
    "checked": "2/2",
    "accuracy_pct": 100.0,
    "wilson_low": 0.342,
-   "leaderboard_rank": 10
+   "leaderboard_rank": 6
+  },
+  {
+   "miner": "zk-wxrecord",
+   "checked": "2/2",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.342,
+   "leaderboard_rank": 7
   },
   {
    "miner": "sentinel-risk-oracle",
    "checked": "0/10",
    "accuracy_pct": 0.0,
    "wilson_low": -0.0,
-   "leaderboard_rank": 1
+   "leaderboard_rank": 12
   }
  ],
- "built_utc": "2026-12-01T17:04:42Z",
+ "built_utc": "2026-12-01T17:10:23Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent WEATHER_FORECAST_VERIFY_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

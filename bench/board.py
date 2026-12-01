@@ -30,6 +30,8 @@ TRUTH = {
     "SANCTIONS_SCREENING_MATCH_GENERAL": "OFAC SDN, alias and consolidated lists",
     "VULNERABILITY_TRIAGE_GENERAL": "NVD CVSS v3 base score (NVD or the CNA's)",
     "WEATHER_FORECAST_VERIFY_GENERAL": "Open-Meteo historical archive, max temperature within 2 °C",
+    "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": "Ethereum beacon chain, finalized state (public beacon API), exact gwei",
+    "WALLET_BALANCE_CHECK_GENERAL": "Solana mainnet RPC, readings taken just before and after each ask",
 }
 
 

@@ -1,16 +1,16 @@
 {
  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
  "covered": true,
- "leaderboard_epoch": 93,
- "leaderboard_rank1": "txlens",
- "leaderboard_rank1_checked": "10/10",
+ "leaderboard_epoch": 95,
+ "leaderboard_rank1": "macro-ecb-exr",
+ "leaderboard_rank1_checked": null,
  "candidates": [
   {
    "miner": "txlens",
    "checked": "10/10",
    "accuracy_pct": 100.0,
    "wilson_low": 0.722,
-   "leaderboard_rank": 1
+   "leaderboard_rank": 5
   },
   {
    "miner": "zk-macro-year",
@@ -24,7 +24,7 @@
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
-   "leaderboard_rank": 2
+   "leaderboard_rank": 4
   },
   {
    "miner": "a1-preflight",
@@ -34,6 +34,6 @@
    "leaderboard_rank": 7
   }
  ],
- "built_utc": "2026-12-01T17:04:42Z",
+ "built_utc": "2026-12-01T17:10:23Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent MACRO_ECONOMIC_INDICATOR_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

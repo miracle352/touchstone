@@ -338,6 +338,27 @@ Listed wallets come out of the batch; unchecked ones go to a human. Real run on 
 Batch decision HOLD, 5 paid asks, $0.05, 67 s, every answer from cachet-sanctions confirmed against the OFAC
 address list. Memo: `results/guard/2026-12-01T160648Z_wallets.md`.
 
+### Solana: which wallet-balance data can an agent trust? (1 Dec)
+
+Before an agent pays, it often checks a balance: is the treasury funded, did the counterparty's deposit land?
+WALLET_BALANCE_CHECK has 11 active miners. We asked every one for the SOL balance of four mainnet wallets (two
+small dormant ones, an empty one, and an exchange hot wallet holding about 9.3 million SOL), and read the balance
+from Solana's public RPC just before and just after every ask. 44 asks, $0.37.
+
+| Leaderboard rank (epoch 95) | Miner | Right | What went wrong |
+|---|---|---|---|
+| 1, 2, 3 | a1-preflight, praman-compliance-miner, txlens | 4/4 each | |
+| 4 | chainsight-oracle | 1/4 | said **0 SOL** for all three funded wallets, including the one holding 9.3M SOL |
+| 5, 6, 7 | zk-wallet, chainwire-wallet-balance, livecert | 0/4 | no balance at all |
+| 8 | verireceipt | 1/1 | three HTTP 500s (not billed) |
+| 9 | sentinel-risk-oracle | – | HTTP 500 on all four |
+| 10, 11 | truvian-onchain-truth, paydate-solana-pool-depth | 4/4 each | |
+
+Rank 1 holds again, and the pick API routes to it. Below rank 3 it falls apart: "0 SOL" for a funded wallet is
+the kind of answer that makes an agent refuse a valid payment or report a treasury as empty, and it comes back
+looking like a normal answer. Touchstone only uses miners that matched the chain. Readings:
+`results/truth/solbal_*.json`; answers tagged `reality-sol`.
+
 ### P2P.org: which validator data can a staking desk trust? (1 Dec)
 
 VALIDATOR_PERFORMANCE_VERIFY returns an Ethereum validator's effective balance, which is what a staking desk
@@ -368,6 +389,12 @@ Guard turns that into a decision. Real run, `validators --index 2000000 --index 
 referenceforge-numeric and each confirmed on the beacon chain; $0.03, 18 s. Memo:
 `results/guard/2026-12-01T163224Z_validators.md`. Answers and labels: `results/reality_answers.jsonl` (tag
 `reality-p2p`), beacon records as fetched: `results/truth/beacon_validator_*.json`.
+
+**Touchstone Validators**, a second miner (`site/miner-validators.yaml`, `/api/miner/validator`): sells
+VALIDATOR_PERFORMANCE_VERIFY the same way Touchstone Checked sells sanctions screens. It buys from the most
+accurate miner, confirms the effective balance on the beacon chain's finalized state, and only answers if they
+match; otherwise the call fails and isn't billed. It's a separate registration, so Touchstone Checked and its
+network approval are untouched.
 
 As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
 

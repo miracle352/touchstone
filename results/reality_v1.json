@@ -783,6 +783,148 @@
     }
    ]
   },
+  "WALLET_BALANCE_CHECK_GENERAL": {
+   "n_answers": 37,
+   "n_correct": 22,
+   "n_not_correct": 15,
+   "generic_auc_correct_vs_not": null,
+   "leaderboard_top_by_score": "praman-compliance-miner",
+   "leaderboard_top_accuracy": 1.0,
+   "rank1_miner": "livecert",
+   "rank1_accuracy": 0.0,
+   "rank1_n": 4,
+   "best_accuracy": 1.0,
+   "most_accurate": [
+    "praman-compliance-miner",
+    "txlens",
+    "a1-preflight",
+    "truvian-onchain-truth",
+    "paydate-solana-pool-depth",
+    "verireceipt"
+   ],
+   "miners": [
+    {
+     "miner": "praman-compliance-miner",
+     "accuracy": 1.0,
+     "n": 4,
+     "correct": 4,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.153874,
+     "leaderboard_rank": 6
+    },
+    {
+     "miner": "livecert",
+     "accuracy": 0.0,
+     "n": 4,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 4,
+     "generic_mean": null,
+     "leaderboard_score": 0.144257,
+     "leaderboard_rank": 1
+    },
+    {
+     "miner": "txlens",
+     "accuracy": 1.0,
+     "n": 4,
+     "correct": 4,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.119451,
+     "leaderboard_rank": 3
+    },
+    {
+     "miner": "a1-preflight",
+     "accuracy": 1.0,
+     "n": 4,
+     "correct": 4,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.11308,
+     "leaderboard_rank": 2
+    },
+    {
+     "miner": "truvian-onchain-truth",
+     "accuracy": 1.0,
+     "n": 4,
+     "correct": 4,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.109967,
+     "leaderboard_rank": 5
+    },
+    {
+     "miner": "chainsight-oracle",
+     "accuracy": 0.25,
+     "n": 4,
+     "correct": 1,
+     "wrong": 3,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0.077399,
+     "leaderboard_rank": 7
+    },
+    {
+     "miner": "chainwire-wallet-balance",
+     "accuracy": 0.0,
+     "n": 4,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 4,
+     "generic_mean": null,
+     "leaderboard_score": null,
+     "leaderboard_rank": null
+    },
+    {
+     "miner": "paydate-solana-pool-depth",
+     "accuracy": 1.0,
+     "n": 4,
+     "correct": 4,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": null,
+     "leaderboard_rank": null
+    },
+    {
+     "miner": "verireceipt",
+     "accuracy": 1.0,
+     "n": 1,
+     "correct": 1,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 0,
+     "generic_mean": null,
+     "leaderboard_score": 0,
+     "leaderboard_rank": 8
+    },
+    {
+     "miner": "zk-wallet",
+     "accuracy": 0.0,
+     "n": 4,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "empty": 4,
+     "generic_mean": null,
+     "leaderboard_score": null,
+     "leaderboard_rank": null
+    }
+   ]
+  },
   "WEATHER_FORECAST_VERIFY_GENERAL": {
    "n_answers": 34,
    "n_correct": 24,

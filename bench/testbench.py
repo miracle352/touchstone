@@ -145,6 +145,8 @@ def question(intent, p):
         "ONCHAIN_TX_LOOKUP_GENERAL": lambda: f"What are the status, block, sender, recipient and value of {p.get('chain', 'ethereum')} transaction {p['tx_hash']}?",
         "WEATHER_FORECAST_VERIFY_GENERAL": lambda: f"What was the maximum temperature in {p['location']} on {p['date']}?",
         "DNS_RECORD_LOOKUP_GENERAL": lambda: f"Does {p['name']} have a {p['record_type']} record?",
+        "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": lambda: f"What is the effective balance, in gwei, of Ethereum beacon-chain validator {p['validator_index']}?",
+        "WALLET_BALANCE_CHECK_GENERAL": lambda: f"What is the native {p.get('chain', '')} balance of wallet {p['address']}, in whole coins?",
     }.get(intent)
     return q() if q else json.dumps(p)
 

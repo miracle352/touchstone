@@ -1,0 +1,81 @@
+{
+ "intent": "WALLET_BALANCE_CHECK_GENERAL",
+ "covered": true,
+ "leaderboard_epoch": 95,
+ "leaderboard_rank1": "a1-preflight",
+ "leaderboard_rank1_checked": "4/4",
+ "candidates": [
+  {
+   "miner": "a1-preflight",
+   "checked": "4/4",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.51,
+   "leaderboard_rank": 1
+  },
+  {
+   "miner": "praman-compliance-miner",
+   "checked": "4/4",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.51,
+   "leaderboard_rank": 2
+  },
+  {
+   "miner": "txlens",
+   "checked": "4/4",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.51,
+   "leaderboard_rank": 3
+  },
+  {
+   "miner": "truvian-onchain-truth",
+   "checked": "4/4",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.51,
+   "leaderboard_rank": 10
+  },
+  {
+   "miner": "paydate-solana-pool-depth",
+   "checked": "4/4",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.51,
+   "leaderboard_rank": 11
+  },
+  {
+   "miner": "verireceipt",
+   "checked": "1/1",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.207,
+   "leaderboard_rank": 8
+  },
+  {
+   "miner": "chainsight-oracle",
+   "checked": "1/4",
+   "accuracy_pct": 25.0,
+   "wilson_low": 0.046,
+   "leaderboard_rank": 4
+  },
+  {
+   "miner": "zk-wallet",
+   "checked": "0/4",
+   "accuracy_pct": 0.0,
+   "wilson_low": 0.0,
+   "leaderboard_rank": 5
+  },
+  {
+   "miner": "chainwire-wallet-balance",
+   "checked": "0/4",
+   "accuracy_pct": 0.0,
+   "wilson_low": 0.0,
+   "leaderboard_rank": 6
+  },
+  {
+   "miner": "livecert",
+   "checked": "0/4",
+   "accuracy_pct": 0.0,
+   "wilson_low": 0.0,
+   "leaderboard_rank": 7
+  }
+ ],
+ "built_utc": "2026-12-01T17:10:23Z",
+ "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent WALLET_BALANCE_CHECK_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
+}

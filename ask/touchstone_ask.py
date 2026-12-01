@@ -27,7 +27,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 MINERS = os.path.join(ROOT, "results", "board", "miners.json")
 LEADERBOARD = os.path.join(ROOT, "results", "leaderboard_snapshot.json")  # epoch 78, the benchmark's snapshot
-LEADERBOARD_LATEST = os.path.join(ROOT, "results", "leaderboard_snapshot_dec1.json")  # newest recheck, if present
+LEADERBOARD_LATEST = os.path.join(ROOT, "results", "leaderboard_snapshot_dec1.json")  # the Dec 1 recheck (epoch 93)
+# Intents first benchmarked later on 1 Dec (validators, Solana wallet balances) aren't in that file: use the fetch
+# taken with their benchmark (epoch 95) for them.
+LEADERBOARD_EXTRA = os.path.join(ROOT, "results", "leaderboard_snapshot_latest.json")
 DECISIONS = os.path.join(ROOT, "results", "touchstone_ask.jsonl")
 
 # Params each covered intent takes (from GET devnode/engine/v1/intents/<INTENT>).
@@ -41,6 +44,7 @@ PARAMS = {
     "ONCHAIN_TX_LOOKUP_GENERAL": {"tx_hash": "0x… transaction hash", "chain": "ethereum"},
     "WEATHER_FORECAST_VERIFY_GENERAL": {"location": "city", "date": "YYYY-MM-DD (past)"},
     "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": {"validator_index": "Ethereum beacon-chain validator index"},
+    "WALLET_BALANCE_CHECK_GENERAL": {"address": "wallet address", "chain": "solana (the chain Touchstone checks)", "token": "empty for SOL"},
 }
 
 
@@ -62,7 +66,7 @@ def load_evidence():
 
 def _active_rows(intent):
     """Active leaderboard rows for an intent from the newest snapshot that has any, and that snapshot's epoch."""
-    for path in (LEADERBOARD_LATEST, LEADERBOARD):
+    for path in (LEADERBOARD_LATEST, LEADERBOARD_EXTRA, LEADERBOARD):
         if not os.path.exists(path):
             continue
         lb = json.load(open(path))

@@ -1,39 +1,39 @@
 {
  "intent": "ACADEMIC_SEARCH_GENERAL",
  "covered": true,
- "leaderboard_epoch": 78,
- "leaderboard_rank1": "zk-scholar",
- "leaderboard_rank1_checked": "6/6",
+ "leaderboard_epoch": 95,
+ "leaderboard_rank1": "acad-zenodo",
+ "leaderboard_rank1_checked": null,
  "candidates": [
   {
    "miner": "zk-scholar",
    "checked": "6/6",
    "accuracy_pct": 100.0,
    "wilson_low": 0.61,
-   "leaderboard_rank": 1
+   "leaderboard_rank": 2
   },
   {
    "miner": "a1-preflight",
    "checked": "6/6",
    "accuracy_pct": 100.0,
    "wilson_low": 0.61,
-   "leaderboard_rank": 4
+   "leaderboard_rank": 6
   },
   {
    "miner": "sentinel-risk-oracle",
    "checked": "2/6",
    "accuracy_pct": 33.3,
    "wilson_low": 0.097,
-   "leaderboard_rank": 8
+   "leaderboard_rank": 5
   },
   {
    "miner": "txlens",
    "checked": "1/6",
    "accuracy_pct": 16.7,
    "wilson_low": 0.03,
-   "leaderboard_rank": 2
+   "leaderboard_rank": 13
   }
  ],
- "built_utc": "2026-12-01T17:04:42Z",
+ "built_utc": "2026-12-01T17:10:23Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent ACADEMIC_SEARCH_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

@@ -3306,6 +3306,376 @@
   },
   "why": "answer 10.0, NVD v3 scores [10.0]"
  },
+ "WALLET_BALANCE_CHECK_GENERAL|a1-preflight|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "answer 0.0388507 SOL; mainnet RPC readings 0.0388507..0.0388507 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|a1-preflight|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0..0 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|a1-preflight|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "answer 0.004885 SOL; mainnet RPC readings 0.004885..0.004885 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|a1-preflight|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "a1-preflight",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "answer 9.3e+06 SOL; mainnet RPC readings 9.3e+06..9.3e+06 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainsight-oracle|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "wrong",
+  "miner": "chainsight-oracle",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0.0388507..0.0388507 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainsight-oracle|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "chainsight-oracle",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0..0 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainsight-oracle|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "wrong",
+  "miner": "chainsight-oracle",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0.004885..0.004885 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainsight-oracle|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "wrong",
+  "miner": "chainsight-oracle",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 9.3e+06..9.3e+06 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainwire-wallet-balance|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "chainwire-wallet-balance",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainwire-wallet-balance|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "chainwire-wallet-balance",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainwire-wallet-balance|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "chainwire-wallet-balance",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|chainwire-wallet-balance|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "chainwire-wallet-balance",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|livecert|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "livecert",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|livecert|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "livecert",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|livecert|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "livecert",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|livecert|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "livecert",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|paydate-solana-pool-depth|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "answer 0.0388507 SOL; mainnet RPC readings 0.0388507..0.0388507 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|paydate-solana-pool-depth|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0..0 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|paydate-solana-pool-depth|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "answer 0.004885 SOL; mainnet RPC readings 0.004885..0.004885 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|paydate-solana-pool-depth|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "paydate-solana-pool-depth",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "answer 9.3e+06 SOL; mainnet RPC readings 9.3e+06..9.3e+06 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|praman-compliance-miner|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "praman-compliance-miner",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "answer 0.0388507 SOL; mainnet RPC readings 0.0388507..0.0388507 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|praman-compliance-miner|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "praman-compliance-miner",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0..0 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|praman-compliance-miner|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "praman-compliance-miner",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "answer 0.004885 SOL; mainnet RPC readings 0.004885..0.004885 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|praman-compliance-miner|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "praman-compliance-miner",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "answer 9.3e+06 SOL; mainnet RPC readings 9.3e+06..9.3e+06 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|truvian-onchain-truth|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "truvian-onchain-truth",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "answer 0.0388507 SOL; mainnet RPC readings 0.0388507..0.0388507 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|truvian-onchain-truth|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "truvian-onchain-truth",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0..0 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|truvian-onchain-truth|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "truvian-onchain-truth",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "answer 0.004885 SOL; mainnet RPC readings 0.004885..0.004885 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|truvian-onchain-truth|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "truvian-onchain-truth",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "answer 9.3e+06 SOL; mainnet RPC readings 9.3e+06..9.3e+06 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|txlens|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "answer 0.03885 SOL; mainnet RPC readings 0.0388507..0.0388507 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|txlens|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "answer 0 SOL; mainnet RPC readings 0..0 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|txlens|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "answer 0.004885 SOL; mainnet RPC readings 0.004885..0.004885 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|txlens|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "txlens",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "answer 9.3e+06 SOL; mainnet RPC readings 9.3e+06..9.3e+06 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|verireceipt|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "correct",
+  "miner": "verireceipt",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "answer 0.03885 SOL; mainnet RPC readings 0.0388507..0.0388507 SOL (22 readings during the run)"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|zk-wallet|{\"address\": \"42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "zk-wallet",
+  "params": {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|zk-wallet|{\"address\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "zk-wallet",
+  "params": {
+   "address": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|zk-wallet|{\"address\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "zk-wallet",
+  "params": {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
+ "WALLET_BALANCE_CHECK_GENERAL|zk-wallet|{\"address\": \"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\", \"chain\": \"solana\"}": {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "label": "empty",
+  "miner": "zk-wallet",
+  "params": {
+   "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "chain": "solana"
+  },
+  "why": "no balance"
+ },
  "WEATHER_FORECAST_VERIFY_GENERAL|a1-preflight|{\"date\": \"2026-10-25\", \"location\": \"Nairobi\"}": {
   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
   "label": "correct",

@@ -1,6 +1,6 @@
 {
  "about": "Touchstone pick API. For each Intent: the miners Touchstone has checked against a public source, ranked by the lower bound of their checked accuracy, next to the leaderboard's rank 1. Free, read-only, static. Testnet evidence; small samples.",
- "built_utc": "2026-12-01T17:04:42Z",
+ "built_utc": "2026-12-01T17:10:23Z",
  "source": "https://github.com/miracle352/touchstone",
  "usage": "GET /api/pick/<INTENT_ID>.json  (or /api/pick?intent=<INTENT_ID>)",
  "intents": [
@@ -12,7 +12,7 @@
    "miners_checked": 4,
    "answers_checked": 24,
    "pick": "zk-scholar",
-   "leaderboard_rank1": "zk-scholar",
+   "leaderboard_rank1": "acad-zenodo",
    "url": "/api/pick/ACADEMIC_SEARCH_GENERAL.json"
   },
   {
@@ -35,7 +35,7 @@
    "miners_checked": 6,
    "answers_checked": 63,
    "pick": "livecert",
-   "leaderboard_rank1": "factwire-fact-check",
+   "leaderboard_rank1": "txlens",
    "url": "/api/pick/FACT_CHECK_GENERAL.json"
   },
   {
@@ -48,7 +48,7 @@
    "miners_checked": 4,
    "answers_checked": 27,
    "pick": "txlens",
-   "leaderboard_rank1": "txlens",
+   "leaderboard_rank1": "macro-ecb-exr",
    "url": "/api/pick/MACRO_ECONOMIC_INDICATOR_GENERAL.json"
   },
   {
@@ -60,7 +60,7 @@
    "miners_checked": 5,
    "answers_checked": 30,
    "pick": "a1-preflight",
-   "leaderboard_rank1": "praman-compliance-miner",
+   "leaderboard_rank1": "paydate-solana-pool-depth",
    "url": "/api/pick/ONCHAIN_TX_LOOKUP_GENERAL.json"
   },
   {
@@ -71,7 +71,7 @@
    "miners_checked": 7,
    "answers_checked": 55,
    "pick": "cachet-sanctions",
-   "leaderboard_rank1": "chainsight-oracle",
+   "leaderboard_rank1": "a1-preflight",
    "url": "/api/pick/SANCTIONS_SCREENING_MATCH_GENERAL.json"
   },
   {
@@ -93,8 +93,21 @@
    "miners_checked": 6,
    "answers_checked": 50,
    "pick": "vuln-circl-cve",
-   "leaderboard_rank1": "vuln-circl-cve",
+   "leaderboard_rank1": "a1-preflight",
    "url": "/api/pick/VULNERABILITY_TRIAGE_GENERAL.json"
+  },
+  {
+   "intent": "WALLET_BALANCE_CHECK_GENERAL",
+   "params": {
+    "address": "wallet address",
+    "chain": "solana (the chain Touchstone checks)",
+    "token": "empty for SOL"
+   },
+   "miners_checked": 10,
+   "answers_checked": 37,
+   "pick": "a1-preflight",
+   "leaderboard_rank1": "a1-preflight",
+   "url": "/api/pick/WALLET_BALANCE_CHECK_GENERAL.json"
   },
   {
    "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
@@ -105,7 +118,7 @@
    "miners_checked": 5,
    "answers_checked": 34,
    "pick": "a1-preflight",
-   "leaderboard_rank1": "sentinel-risk-oracle",
+   "leaderboard_rank1": "wxfv-om-marine",
    "url": "/api/pick/WEATHER_FORECAST_VERIFY_GENERAL.json"
   }
  ]

@@ -1,44 +1,44 @@
 {
  "intent": "FACT_CHECK_GENERAL",
  "covered": true,
- "leaderboard_epoch": 93,
- "leaderboard_rank1": "factwire-fact-check",
- "leaderboard_rank1_checked": "0/18",
+ "leaderboard_epoch": 95,
+ "leaderboard_rank1": "txlens",
+ "leaderboard_rank1_checked": "2/8",
  "candidates": [
   {
    "miner": "livecert",
    "checked": "18/19",
    "accuracy_pct": 94.7,
    "wilson_low": 0.754,
-   "leaderboard_rank": 11
+   "leaderboard_rank": 12
   },
   {
    "miner": "sentinel-risk-oracle",
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
-   "leaderboard_rank": 2
+   "leaderboard_rank": 4
   },
   {
    "miner": "telegraph-intent-miner",
    "checked": "4/5",
    "accuracy_pct": 80.0,
    "wilson_low": 0.376,
-   "leaderboard_rank": 3
+   "leaderboard_rank": 10
   },
   {
    "miner": "txlens",
    "checked": "2/8",
    "accuracy_pct": 25.0,
    "wilson_low": 0.071,
-   "leaderboard_rank": 10
+   "leaderboard_rank": 1
   },
   {
    "miner": "factwire-fact-check",
    "checked": "0/18",
    "accuracy_pct": 0.0,
    "wilson_low": 0.0,
-   "leaderboard_rank": 1
+   "leaderboard_rank": 3
   },
   {
    "miner": "telegraph-verity-intelligence",
@@ -48,6 +48,6 @@
    "leaderboard_rank": null
   }
  ],
- "built_utc": "2026-12-01T17:04:42Z",
+ "built_utc": "2026-12-01T17:10:23Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent FACT_CHECK_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }
