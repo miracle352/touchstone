@@ -1,0 +1,62 @@
+version: "1"
+kind: miner
+id: 7319055
+slug: touchstone-cve
+protocol: generic
+name: Touchstone CVE
+description: >
+  Aggregator run by the Touchstone team (https://touchstone-main.vercel.app). For each request it
+  buys a CVE's CVSS base score from another Telegraph miner, picked by Touchstone's public accuracy
+  benchmark, checks it against the NVD CVE API and returns it only if it matches. NVD's CVSS v3.x
+  score is used; when NVD has no v3 score for a CVE it uses NVD's v4.0, then v2.0 score, and if no
+  bought answer matches in time it answers straight from NVD, saying so. Every answer carries a
+  touchstone block naming the source and the check. Never routes to itself. Same team as
+  Touchstone Checked (reg 6256) and Touchstone Validators (reg 6307).
+base_url: https://touchstone-main.vercel.app
+
+auth:
+  type: header
+  header_name: X-Touchstone-Key
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 60
+
+endpoints:
+  - path: /cve
+    external_path: /api/miner/cve
+    method: POST
+    description: >
+      What is the CVSS base score of this CVE? Returns the score NVD publishes (v3.x, else v4.0,
+      else v2.0), checked against the NVD CVE API. Send one CVE id in 'cve_id', for example
+      CVE-2021-44228.
+    intents: [VULNERABILITY_TRIAGE_GENERAL]
+    params:
+      body:
+        required:
+          - name: cve_id
+            type: string
+            intents: ["*"]
+            description: "One CVE identifier, CVE-YYYY-NNNN."
+
+intent_mapping:
+  VULNERABILITY_TRIAGE_GENERAL:
+    endpoint: /cve
+    input:
+      cve_id:
+        from: cve_id
+        how: Copy the CVE identifier verbatim.
+    output:
+      cvss_base_score:
+        path: cvss_base_score
+        unit: CVSS score (0-10)
+
+errors:
+  status_path: touchstone.status
+  success_values: ["checked"]
+  message_path: touchstone.reason
+
+semantics:
+  supported_intents:
+    - VULNERABILITY_TRIAGE_GENERAL
