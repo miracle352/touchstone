@@ -131,7 +131,12 @@ than one checked miner per Intent so a pick never rests on a single source.
 
 Honest status on 1 Dec: **no one outside the project has made a paid call yet.** Every paid request so far,
 including our own tests of the miner, came from our own escrow. The only other calls to the miner were the network's
-validation questions. Invitations are open on
+validation questions.
+
+What the network has paid so far (Anjoman rewards page, epoch 94, unclaimed): **$0.24 USDC in evaluator rewards**
+for our evaluation material, which means rankings used our cases; and $0.08 in miner rewards to
+touchstone-checked across periods 86, 89 and 93 ($0.032 claimable), which we read as validation traffic and our own
+tests rather than outside demand. Invitations are open on
 [#198](https://github.com/telegraphprotocol/bounties/issues/198) and
 [#189](https://github.com/telegraphprotocol/bounties/issues/189).
 
@@ -474,7 +479,7 @@ Touchstone has to pay for its own checking. How that works today, and what isn't
   needs a recheck budget: roughly one ask in twenty bought again from other miners and checked against the source.
   The plan is to fund that from the miner's margin; it isn't automated today.
 - **Possible: evaluation rewards.** Labelled right-vs-not-right pairs are what Telegraph's evaluation pools need,
-  and evaluator contributions can earn protocol rewards. 54 of ours have been admitted; nothing has been earned yet.
+  and evaluator contributions can earn protocol rewards. 54 of ours have been admitted, and by epoch 94 they had earned $0.24 USDC in evaluator rewards (unclaimed).
 
 The numbers that decide whether this works: cost per *right* answer, and how often a recheck changes the pick.
 In our checks every ask cost $0.01, so a right answer cost about $0.01 from the best-checked miner, about $0.018
