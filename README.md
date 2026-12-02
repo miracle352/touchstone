@@ -158,6 +158,22 @@ tests rather than outside demand. Invitations are open on
 [#198](https://github.com/telegraphprotocol/bounties/issues/198) and
 [#189](https://github.com/telegraphprotocol/bounties/issues/189).
 
+**2 Dec, cross-tests with other builders.** We asked on the hackathon Discord for reciprocal tests. Three builders
+answered. Two tried our miners but asked by intent, so the network routed them to the top-ranked miner (ChainSight)
+instead; a miner is only reached directly from its own page ("Ask this miner") or `POST /engine/ask/<slug>`.
+Status: still no confirmed outside answer from a Touchstone miner. Our side of the swap, paid and on the ledger
+(`results/asks.jsonl`, tag `crosstest`):
+
+| Their miner | Asked | Answer | Check |
+|---|---|---|---|
+| nightshift-validator | validator 1988512 | 1969 (ETH), 947 ms | matches the beacon chain (1,969 ETH) |
+| chrysolite-border-aware-route-eta | Paris → Berlin | 38,825 s (~10.8 h), 5.2 s | plausible for road freight |
+| chrysolite-telegraph-provider | NYC, 07:00 UTC | $41.59/MWh NYISO day-ahead zonal, 1.3 s | first try without `interval_start` was rejected (not billed) |
+
+All three Touchstone miners are now approved by network validation: Checked (6256, sanctions), Validators (6307)
+and CVE (6310: 5 asked, 4 passed, approved overnight 1–2 Dec). The Season II submission form closed at 1 Dec
+23:59 GMT, before 6310 could be added to the entry.
+
 If you try it, the fastest ways are the [try box](https://touchstone-main.vercel.app/#try) (no key),
 `curl https://touchstone-main.vercel.app/api/pick?intent=SANCTIONS_SCREENING_MATCH_GENERAL` (no key), or one
 `POST /engine/ask/touchstone-checked` from your own Anjoman key. Tell me what happened in an
