@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/check/:kind",
+      "destination": "/api/check?kind=:kind"
+    },
+    {
       "source": "/api/pick",
       "has": [
         {
