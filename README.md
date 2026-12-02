@@ -189,9 +189,10 @@ OFAC SDN, match_score 1`, 26.0 s, $0.02 test USDC, epoch 100, receipt `0x8e600cc
 call to a Touchstone miner from outside the project.**
 
 Second, the same morning: onchaindc (Nightshift team, 18+ active miners) pinned **touchstone-validators** from
-Anjoman's "Ask this miner" page. Answered by Touchstone Validators, effective balance `32,000,000,000` gwei
-(32 ETH), $0.02 test USDC, posted with screenshots on the hackathon Discord ("got pinned and executed the task as
-expected").
+his team's own Nightshift terminal (validator index 12). Answered by Touchstone Validators: effective balance
+`32,000,000,000` gwei (32 ETH), $0.02 test USDC; activity record `terminal-0xf0494eb8…8e44` on
+nightshift-telegraph.vercel.app (completed 2 Dec, $0.02 spent). Checked against the beacon chain's finalized state:
+validator 12 is `active_ongoing` with 32,000,000,000 gwei, so the answer is right.
 
 Third: Chrysolite494, as the return leg of a reciprocal test: **touchstone-validators**
 `{"validator_index": 500000}` → `effective_balance 0` in 5.9 s, $0.02, receipt `0xb29cffde…536db`. He checked it
