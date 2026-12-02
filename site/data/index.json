@@ -1,6 +1,6 @@
 {
  "about": "Touchstone pick API. For each Intent: the miners Touchstone has checked against a public source, ranked by the lower bound of their checked accuracy, next to the leaderboard's rank 1. Free, read-only, static. Testnet evidence; small samples.",
- "built_utc": "2026-12-01T17:10:23Z",
+ "built_utc": "2026-12-02T01:34:18Z",
  "source": "https://github.com/miracle352/touchstone",
  "usage": "GET /api/pick/<INTENT_ID>.json  (or /api/pick?intent=<INTENT_ID>)",
  "intents": [
@@ -35,7 +35,7 @@
    "miners_checked": 6,
    "answers_checked": 63,
    "pick": "livecert",
-   "leaderboard_rank1": "txlens",
+   "leaderboard_rank1": "factwire-fact-check",
    "url": "/api/pick/FACT_CHECK_GENERAL.json"
   },
   {
@@ -48,7 +48,7 @@
    "miners_checked": 4,
    "answers_checked": 27,
    "pick": "txlens",
-   "leaderboard_rank1": "macro-ecb-exr",
+   "leaderboard_rank1": "txlens",
    "url": "/api/pick/MACRO_ECONOMIC_INDICATOR_GENERAL.json"
   },
   {
@@ -71,7 +71,7 @@
    "miners_checked": 7,
    "answers_checked": 55,
    "pick": "cachet-sanctions",
-   "leaderboard_rank1": "a1-preflight",
+   "leaderboard_rank1": "chainsight-oracle",
    "url": "/api/pick/SANCTIONS_SCREENING_MATCH_GENERAL.json"
   },
   {
@@ -93,7 +93,7 @@
    "miners_checked": 6,
    "answers_checked": 50,
    "pick": "vuln-circl-cve",
-   "leaderboard_rank1": "a1-preflight",
+   "leaderboard_rank1": "vuln-circl-cve",
    "url": "/api/pick/VULNERABILITY_TRIAGE_GENERAL.json"
   },
   {

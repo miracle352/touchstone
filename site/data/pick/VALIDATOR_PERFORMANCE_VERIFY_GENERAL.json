@@ -1,7 +1,7 @@
 {
  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
  "covered": true,
- "leaderboard_epoch": 95,
+ "leaderboard_epoch": 93,
  "leaderboard_rank1": "referenceforge-numeric",
  "leaderboard_rank1_checked": "5/5",
  "candidates": [
@@ -13,7 +13,7 @@
    "leaderboard_rank": 1
   },
   {
-   "miner": "a1-preflight",
+   "miner": "verireceipt",
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
@@ -24,14 +24,14 @@
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
-   "leaderboard_rank": 4
+   "leaderboard_rank": 3
   },
   {
-   "miner": "verireceipt",
+   "miner": "a1-preflight",
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
-   "leaderboard_rank": 5
+   "leaderboard_rank": 4
   },
   {
    "miner": "truth-validator-publicnode",
@@ -41,18 +41,18 @@
    "leaderboard_rank": 10
   },
   {
-   "miner": "paydate-solana-pool-depth",
-   "checked": "5/5",
-   "accuracy_pct": 100.0,
-   "wilson_low": 0.566,
-   "leaderboard_rank": 11
-  },
-  {
    "miner": "zk-beacon-balance",
    "checked": "5/5",
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
    "leaderboard_rank": 12
+  },
+  {
+   "miner": "paydate-solana-pool-depth",
+   "checked": "5/5",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.566,
+   "leaderboard_rank": null
   },
   {
    "miner": "truth-validator-chainsafe",
@@ -66,14 +66,14 @@
    "checked": "4/5",
    "accuracy_pct": 80.0,
    "wilson_low": 0.376,
-   "leaderboard_rank": 15
+   "leaderboard_rank": 14
   },
   {
    "miner": "chainsight-oracle",
    "checked": "3/5",
    "accuracy_pct": 60.0,
    "wilson_low": 0.231,
-   "leaderboard_rank": 3
+   "leaderboard_rank": 5
   },
   {
    "miner": "val-beacon-publicnode",
@@ -87,7 +87,7 @@
    "checked": "2/4",
    "accuracy_pct": 50.0,
    "wilson_low": 0.15,
-   "leaderboard_rank": 13
+   "leaderboard_rank": 11
   },
   {
    "miner": "val-rocket-apr",
@@ -108,16 +108,16 @@
    "checked": "0/5",
    "accuracy_pct": 0.0,
    "wilson_low": -0.0,
-   "leaderboard_rank": 14
+   "leaderboard_rank": 13
   },
   {
    "miner": "val-lido-last",
    "checked": "0/5",
    "accuracy_pct": 0.0,
    "wilson_low": -0.0,
-   "leaderboard_rank": 16
+   "leaderboard_rank": 15
   }
  ],
- "built_utc": "2026-12-01T17:10:23Z",
+ "built_utc": "2026-12-02T01:34:18Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent VALIDATOR_PERFORMANCE_VERIFY_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

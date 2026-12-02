@@ -141,6 +141,11 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 .tr-note{font-size:13px;color:rgba(255,255,255,.6);margin-top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:900px){.trybox{grid-template-columns:1fr}.tr-row{grid-template-columns:1fr;gap:6px}}
+.oc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.oc-card{background:var(--slab);color:var(--on-slab);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.oc-k{font-size:13px;opacity:.65}.oc-big{font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-.01em}.oc-big b{color:#fffe54;font-weight:600}
+.oc-card p{font-size:15px;opacity:.8;margin:0}.oc-card a{color:#fffe54;font-size:14px;margin-top:auto;text-decoration:none}
+@media(max-width:900px){.oc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -150,18 +155,42 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
     <a class="logo" href="#top" aria-label="Touchstone home">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="24" height="20" rx="7" fill="#fff"/><path d="M8 18 L14 12 L17 15 L22 10" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="10" r="2.6" fill="#fffe54" stroke="#000" stroke-width="1.4"/></svg>
       Touchstone</a>
-    <div class="navlinks"><a href="#try">Try it</a><a href="#results">Why it exists</a><a href="#how">How it works</a><a href="#ask">For agents</a><a href="#faq">FAQ</a></div>
+    <div class="navlinks"><a href="#onchain">Payments &amp; staking</a><a href="#try">Try it</a><a href="#results">Why it exists</a><a href="#how">How it works</a><a href="#ask">For agents</a><a href="#faq">FAQ</a></div>
     <a class="btn lime" href="#try">Try it <i>→</i></a>
   </nav>
   <div class="hero-copy">
-    <div class="kicker">Touchstone Checked · a Telegraph miner · registration 6256 · approved by network validation for sanctions · testnet</div>
-    <h1>Sanctions and CVE answers, <em>checked before you pay.</em></h1>
-    <p>A payout desk can't act on a guess, and it has to show later what it checked. Touchstone Checked buys the answer from the miner that has actually been right, checks it against OFAC or NVD, and only answers if it matches. Every decision comes with the list entry, the receipt and a memo nobody can quietly edit. On 29 Nov rank 1 was wrong or empty on sanctions and CVEs. By 1 Dec the leaderboard had moved there, but fact checking still routed to a miner that has never been right. Rankings move. The check doesn't.</p>
-    <div class="cta"><a class="btn lime" href="#try">Try it <i>→</i></a><a class="btn ghost" href="#results">Why it exists</a></div>
+    <div class="kicker">Telegraph miners Touchstone Checked (reg 6256) and Touchstone Validators (reg 6307), both approved by network validation · Guard · testnet</div>
+    <h1>Answers for agents that move money, <em>checked before they act.</em></h1>
+    <p>Payments, payouts, staking, dependency updates. An agent can't act on a guess, and it has to show later what it checked. Touchstone buys the answer from the miner that has actually been right, checks it against the official source (OFAC names and crypto addresses, NVD, the Ethereum beacon chain, Solana RPC) and turns it into a decision: pay or hold, route stake or don't, ship or block. Every decision comes with the source, the receipt and a memo nobody can quietly edit. Rankings move. The check doesn't.</p>
+    <div class="cta"><a class="btn lime" href="#onchain">See it on chain <i>→</i></a><a class="btn ghost" href="#try">Try it</a></div>
   </div>
   <div class="stats" id="stats"></div>
 </div></div>
 
+
+<section class="band" id="onchain"><div class="wrap">
+  <span class="tag">Payments and staking · 1 Dec</span>
+  <h2>What trusting the leaderboard would have cost.</h2>
+  <p class="lede">All from paid asks on Telegraph testnet, each answer checked against the chain or the official list. Rank 1 held on these intents, and we say so. The danger is the miners a desk falls back to.</p>
+  <div class="oc">
+    <div class="oc-card"><div class="oc-k">Solana agentic payments</div>
+      <div class="oc-big">Held: clean name, <b>sanctioned wallet</b></div>
+      <p>An agent pays invoices on Solana devnet only after the payee name <i>and</i> the wallet clear OFAC (521 listed crypto addresses). "Brightline Data Services" looked clean; its wallet is on the list (SDN 58287). Nothing sent. The clean invoice was paid, then read back from chain: exact amount credited, screening hash in the memo.</p>
+      <a href="https://explorer.solana.com/tx/TEk6iyMAoUtxoEwQdf7xckXPY53txWckusNGkGdxyNHEa6nRXSHHcaHXHdWjVyp891FhpzLifzfPqBuvG7PdeSn?cluster=devnet">The paid invoice on Solana Explorer →</a></div>
+    <div class="oc-card"><div class="oc-k">Staking desks · validator data</div>
+      <div class="oc-big">Ranks 3 and 6: a withdrawn validator <b>still has 32 ETH</b></div>
+      <p>All 16 miners, 5 validators, 80 answers checked against the beacon chain. Rank 1 was right 5/5. A desk falling back to rank 3 or 6 routes stake to an empty validator. Guard checks validators are funded first; Touchstone Validators (reg 6307) only returns balances that match the chain.</p>
+      <a href="https://github.com/miracle352/touchstone#p2porg-which-validator-data-can-a-staking-desk-trust-1-dec">The full table →</a></div>
+    <div class="oc-card"><div class="oc-k">Solana balance data</div>
+      <div class="oc-big">Rank 4: <b>0 SOL</b> in a wallet holding 9.3 million</div>
+      <p>All 11 wallet-balance miners, 4 mainnet wallets, checked against Solana RPC before and after each ask. 5 matched; 3 returned nothing. An agent trusting rank 4 refuses a valid payment or reports a funded treasury as empty.</p>
+      <a href="/api/pick/WALLET_BALANCE_CHECK_GENERAL.json">Which miner to use, free →</a></div>
+    <div class="oc-card"><div class="oc-k">Institutional wallet screening</div>
+      <div class="oc-big"><b>Lazarus Group</b> and the Central Bank of Iran, caught</div>
+      <p>A reward batch of 5 wallets across ETH, SOL, TRX and BTC, screened before payout. 2 listed, 3 cleared, $0.05, one hash-chained memo. Paste any wallet into the box below to try it.</p>
+      <a href="#try">Screen a wallet →</a></div>
+  </div>
+</div></section>
 
 <section class="band" id="try"><div class="slab trybox">
   <div class="try-l">
@@ -174,7 +203,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
     </div>
     <form id="tryform" autocomplete="off">
       <label class="sr" for="tryq">Name or CVE id</label>
-      <input id="tryq" name="q" maxlength="120" placeholder="A person, company or wallet name" required>
+      <input id="tryq" name="q" maxlength="120" placeholder="A person, company or wallet address" required>
       <button class="btn lime" type="submit">Check <i>→</i></button>
     </form>
     <div class="chips" id="chips"></div>
@@ -196,7 +225,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
     <div class="step"><div class="t"><span class="n">01</span><div><h3>Buy real answers</h3><p>Ask the miners the same questions a buyer would, through Telegraph's own ask API. A small client caps spending per run and logs every receipt.</p></div></div>
       <div class="vis"><div class="receipt" id="receipt"></div></div></div>
     <div class="step"><div class="t"><span class="n">02</span><div><h3>Check them against reality</h3><p>Every answer is compared with a public source of truth, not with another model's opinion. Each label keeps the reason it was given.</p></div></div>
-      <div class="vis"><div class="chips"><span>NVD</span><span>OFAC sanctions lists</span><span>World Bank</span><span>Ethereum RPC</span><span>DNS over HTTPS</span><span>Open-Meteo archive</span></div></div></div>
+      <div class="vis"><div class="chips"><span>NVD</span><span>OFAC sanctions lists</span><span>World Bank</span><span>Ethereum RPC</span><span>DNS over HTTPS</span><span>Open-Meteo archive</span><span>Ethereum beacon chain</span><span>Solana RPC</span></div></div></div>
     <div class="step"><div class="t"><span class="n">03</span><div><h3>Grade the grader</h3><p>Run the network's own grader offline on the same answers, line it up against the live leaderboard, and see whether it rewards the answers that were right.</p></div></div>
       <div class="vis"><div class="minifig" id="mini" role="img" aria-label="Offline grader score against network score, one dot per miner"><svg></svg></div></div></div>
   </div>
