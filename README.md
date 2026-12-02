@@ -418,7 +418,9 @@ referenceforge-numeric and each confirmed on the beacon chain; $0.03, 18 s. Memo
 VALIDATOR_PERFORMANCE_VERIFY the same way Touchstone Checked sells sanctions screens. It buys from the most
 accurate miner, confirms the effective balance on the beacon chain's finalized state, and only answers if they
 match; otherwise the call fails and isn't billed. It's a separate registration (**reg 6307**, registered 1 Dec and **approved by network
-validation** the same evening: 5 asked, 5 answered, 3 passed, now routable), so Touchstone Checked and its network approval are untouched.
+validation** the same evening: 5 asked, 5 answered, 3 passed, now routable). End-to-end through Telegraph on
+2 Dec: `POST /engine/ask/touchstone-validators {"validator_index": 500000}` → `effective_balance: 0` (correct,
+withdrawn), 8.5 s, $0.02, receipt `0x1de7c25f…d548`, so Touchstone Checked and its network approval are untouched.
 
 As a GitHub Action (one paid ask per CVE, at most 5 by default; add your Anjoman key as a repository secret):
 
