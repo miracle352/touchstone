@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Touchstone</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -159,9 +162,9 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
     <a class="btn lime" href="#try">Try it <i>→</i></a>
   </nav>
   <div class="hero-copy">
-    <div class="kicker">Telegraph miners Touchstone Checked (reg 6256) and Touchstone Validators (reg 6307), both approved by network validation · Guard · testnet</div>
+    <div class="kicker">2 approved Telegraph miners · Guard · testnet</div>
     <h1>Answers for agents that move money, <em>checked before they act.</em></h1>
-    <p>Payments, payouts, staking, dependency updates. An agent can't act on a guess, and it has to show later what it checked. Touchstone buys the answer from the miner that has actually been right, checks it against the official source (OFAC names and crypto addresses, NVD, the Ethereum beacon chain, Solana RPC) and turns it into a decision: pay or hold, route stake or don't, ship or block. Every decision comes with the source, the receipt and a memo nobody can quietly edit. Rankings move. The check doesn't.</p>
+    <p>Touchstone buys from the miner that's actually been right, checks the answer against the official source, and only then pays, stakes or ships. Every decision comes with its proof.</p>
     <div class="cta"><a class="btn lime" href="#onchain">See it on chain <i>→</i></a><a class="btn ghost" href="#try">Try it</a></div>
   </div>
   <div class="stats" id="stats"></div>
@@ -171,23 +174,23 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 <section class="band" id="onchain"><div class="wrap">
   <span class="tag">Payments and staking · 1 Dec</span>
   <h2>What trusting the leaderboard would have cost.</h2>
-  <p class="lede">All from paid asks on Telegraph testnet, each answer checked against the chain or the official list. Rank 1 held on these intents, and we say so. The danger is the miners a desk falls back to.</p>
+  <p class="lede">Real paid asks on Telegraph testnet, each checked against the chain or the official list.</p>
   <div class="oc">
     <div class="oc-card"><div class="oc-k">Solana agentic payments</div>
       <div class="oc-big">Held: clean name, <b>sanctioned wallet</b></div>
-      <p>An agent pays invoices on Solana devnet only after the payee name <i>and</i> the wallet clear OFAC (521 listed crypto addresses). "Brightline Data Services" looked clean; its wallet is on the list (SDN 58287). Nothing sent. The clean invoice was paid, then read back from chain: exact amount credited, screening hash in the memo.</p>
+      <p>The agent screens the payee and the wallet, pays on devnet, then reads the payment back from chain.</p>
       <a href="https://explorer.solana.com/tx/TEk6iyMAoUtxoEwQdf7xckXPY53txWckusNGkGdxyNHEa6nRXSHHcaHXHdWjVyp891FhpzLifzfPqBuvG7PdeSn?cluster=devnet">The paid invoice on Solana Explorer →</a></div>
     <div class="oc-card"><div class="oc-k">Staking desks · validator data</div>
       <div class="oc-big">Ranks 3 and 6: a withdrawn validator <b>still has 32 ETH</b></div>
-      <p>All 16 miners, 5 validators, 80 answers checked against the beacon chain. Rank 1 was right 5/5. A desk falling back to rank 3 or 6 routes stake to an empty validator. Guard checks validators are funded first; Touchstone Validators (reg 6307) only returns balances that match the chain.</p>
+      <p>16 miners checked against the beacon chain. Guard won't route stake to an empty validator.</p>
       <a href="https://github.com/miracle352/touchstone#p2porg-which-validator-data-can-a-staking-desk-trust-1-dec">The full table →</a></div>
     <div class="oc-card"><div class="oc-k">Solana balance data</div>
       <div class="oc-big">Rank 4: <b>0 SOL</b> in a wallet holding 9.3 million</div>
-      <p>All 11 wallet-balance miners, 4 mainnet wallets, checked against Solana RPC before and after each ask. 5 matched; 3 returned nothing. An agent trusting rank 4 refuses a valid payment or reports a funded treasury as empty.</p>
+      <p>11 miners checked against Solana's own records. Touchstone only uses the 5 that matched.</p>
       <a href="/api/pick/WALLET_BALANCE_CHECK_GENERAL.json">Which miner to use, free →</a></div>
     <div class="oc-card"><div class="oc-k">Institutional wallet screening</div>
       <div class="oc-big"><b>Lazarus Group</b> and the Central Bank of Iran, caught</div>
-      <p>A reward batch of 5 wallets across ETH, SOL, TRX and BTC, screened before payout. 2 listed, 3 cleared, $0.05, one hash-chained memo. Paste any wallet into the box below to try it.</p>
+      <p>5 wallets on 4 chains screened before a reward payout, for $0.05.</p>
       <a href="#try">Screen a wallet →</a></div>
   </div>
 </div></section>
