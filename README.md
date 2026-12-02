@@ -39,6 +39,26 @@ Economy (#198, CVE triage). The checked Intents also feed Stablecoin, Institutio
 Intelligence, Resources & Agriculture, Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3
 Native & DeFi.
 
+## Use it
+
+Three Telegraph miners, all approved by network validation, $0.02 a call on testnet. **Call them by slug**: if
+you ask by intent only, Telegraph routes to the top-ranked miner instead and your ask never reaches Touchstone.
+
+| Miner | Answers | Try |
+|---|---|---|
+| `touchstone-checked` (6256) | sanctions screen of a name or crypto wallet, checked on OFAC | `{"name": "Garantex Europe"}` |
+| `touchstone-validators` (6307) | Ethereum validator effective balance, checked on the beacon chain | `{"validator_index": 500000}` |
+| `touchstone-cve` (6310) | CVSS base score, checked on NVD (v3, v4 or v2) | `{"cve_id": "CVE-2024-3400"}` |
+
+```bash
+curl -X POST https://backend.telegraphprotocol.com/engine/ask/touchstone-checked \
+  -H "Authorization: Bearer $ANJOMAN_KEY" -H "Content-Type: application/json" \
+  -d '{"intent":"SANCTIONS_SCREENING_MATCH_GENERAL","params":{"name":"Garantex Europe"}}'
+```
+
+No code: open the miner on Anjoman and press "Ask this miner". Copy-paste requests with real responses for all
+three: https://touchstone-main.vercel.app/use.html
+
 ## Why it exists: what we found
 
 250 answers bought, 238 of them checked against a public source, across 8 Intents (leaderboard epoch 78).

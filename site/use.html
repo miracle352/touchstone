@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Touchstone</title>
+<meta name="description" content="Call Touchstone's checked miners on Telegraph: sanctions and wallet screening, validator balances, CVE scores. One request each, $0.02 on testnet.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#1a1a1c,#f3f3ee);--muted:light-dark(rgba(26,26,28,.6),rgba(243,243,238,.62));
+--line:light-dark(rgba(26,26,28,.12),rgba(243,243,238,.14));--paper:light-dark(#f8f8f3,#141416);--tag:light-dark(#ebe9d2,#2a291c);
+--lime:#fffe54;--lime-ink:#1a1a1c;--good:light-dark(#3f7d20,#c9f26b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit}
+.top{background:#000;color:#fff}
+.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
+.logo{display:flex;align-items:center;gap:10px;font:500 20px "Inter Tight",Inter,sans-serif;text-decoration:none;color:#fff}
+.nav a.back{font-size:15px;color:rgba(255,255,255,.75);text-decoration:none}
+.hero{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
+.hero h1{font-size:clamp(36px,6vw,64px)}.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:rgba(255,255,255,.75);max-width:60ch;margin-top:16px;font-size:17px}
+.wrap{max-width:1100px;margin:0 auto;padding:48px 20px}
+.tag{display:inline-block;background:var(--tag);font-size:13px;padding:4px 12px;border-radius:8px;margin-bottom:14px}
+.warn{background:var(--paper);border-left:4px solid var(--lime);border-radius:12px;padding:16px 20px;margin-bottom:36px}
+.warn b{font-weight:500}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 48px}
+.way{border:1px solid var(--line);border-radius:18px;padding:18px}
+.way h3{font-size:19px;margin-bottom:6px}.way p{color:var(--muted);font-size:15px;margin:0}
+.miner{border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:18px}
+.mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.mh h2{font-size:28px}.meta{font-size:14px;color:var(--muted)}
+.ok{color:var(--good);font-weight:500}
+.miner > p{color:var(--muted);margin:10px 0 16px;max-width:70ch}
+pre{background:#0b0b0c;color:#f3f3ee;border-radius:14px;padding:16px 18px;overflow-x:auto;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;margin:0 0 10px}
+pre .c{color:rgba(243,243,238,.5)}pre .y{color:var(--lime)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lbl{font-size:13px;color:var(--muted);margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--lime-ink);border-radius:999px;padding:9px 18px;text-decoration:none;font-size:15px;margin-top:6px}
+.free{border-top:1px solid var(--line);margin-top:40px;padding-top:36px}
+.free pre{margin-top:12px}
+.foot{color:var(--muted);font-size:14px;margin-top:40px}
+@media(max-width:820px){.ways,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <nav class="nav">
+    <a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="24" height="20" rx="7" fill="#fff"/><path d="M8 18 L14 12 L17 15 L22 10" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="10" r="2.6" fill="#fffe54" stroke="#000" stroke-width="1.4"/></svg>Touchstone</a>
+    <a class="back" href="/">← Back to the site</a>
+  </nav>
+  <div class="hero">
+    <h1>Use it in your app. <em>One request.</em></h1>
+    <p>Three Telegraph miners, all approved by network validation. Each one buys from the miner that has actually been right, checks the answer against the official source, and only then answers. $0.02 a call on testnet, paid from your Anjoman escrow.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="warn"><b>Call the miner by name.</b> If you ask by intent only, Telegraph routes to the top-ranked miner instead, so your ask never reaches Touchstone. Put the miner's slug in the path (<code>/engine/ask/touchstone-checked</code>), or use "Ask this miner" on its Anjoman page.</div>
+
+  <span class="tag">Three ways in</span>
+  <div class="ways">
+    <div class="way"><h3>No code</h3><p>Open the miner on Anjoman and press "Ask this miner". Pays from your in-app wallet.</p></div>
+    <div class="way"><h3>One HTTP call</h3><p><code>POST https://backend.telegraphprotocol.com/engine/ask/&lt;slug&gt;</code> with your Anjoman API key as a Bearer token.</p></div>
+    <div class="way"><h3>TypeScript</h3><p>A single file with no dependencies, with a spend cap built in. <a href="https://github.com/miracle352/touchstone/blob/main/sdk/README.md">SDK docs</a>.</p></div>
+  </div>
+
+  <div class="miner">
+    <div class="mh"><h2>Sanctions &amp; wallet screening</h2><span class="meta">touchstone-checked · reg 6256 · <span class="ok">approved</span> · $0.02</span></div>
+    <p>Is this person, company or crypto wallet on OFAC's lists? Names are checked against the SDN, alias and consolidated lists; wallets against the 521 addresses OFAC publishes (Ethereum, Solana, Tron, Bitcoin and more).</p>
+    <div class="row">
+      <div><p class="lbl">Request</p><pre>curl -X POST \
+  https://backend.telegraphprotocol.com/engine/ask/<span class="y">touchstone-checked</span> \
+  -H "Authorization: Bearer $ANJOMAN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"intent":"SANCTIONS_SCREENING_MATCH_GENERAL",
+       "params":{"name":"Garantex Europe"}}'</pre></div>
+      <div><p class="lbl">What came back (2 Dec, receipt 0x70d035…1a6c)</p><pre>{"name": "Garantex Europe",
+ "matched": true,
+ "matches": ["GARANTEX EUROPE OU"],
+ "lists": ["OFAC SDN"],
+ "match_score": 1}</pre></div>
+    </div>
+    <a class="btn" href="https://anjoman.ai/dashboard/explore/miners/6256">Ask this miner on Anjoman →</a>
+  </div>
+
+  <div class="miner">
+    <div class="mh"><h2>Validator balances</h2><span class="meta">touchstone-validators · reg 6307 · <span class="ok">approved</span> · $0.02</span></div>
+    <p>What is this Ethereum validator's effective balance? Confirmed on the beacon chain's finalized state before it is returned. For staking desks deciding where to route stake or whether to pay an operator.</p>
+    <div class="row">
+      <div><p class="lbl">Request</p><pre>curl -X POST \
+  https://backend.telegraphprotocol.com/engine/ask/<span class="y">touchstone-validators</span> \
+  -H "Authorization: Bearer $ANJOMAN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"intent":"VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+       "params":{"validator_index":500000}}'</pre></div>
+      <div><p class="lbl">What came back (2 Dec, receipt 0x1de7c2…d548)</p><pre>{"effective_balance": 0}
+<span class="c"># gwei. 0 is right: validator 500000 has been
+# fully withdrawn. Two ranked miners say 32 ETH.</span></pre></div>
+    </div>
+    <a class="btn" href="https://anjoman.ai/dashboard/explore/miners/6307">Ask this miner on Anjoman →</a>
+  </div>
+
+  <div class="miner">
+    <div class="mh"><h2>CVE scores</h2><span class="meta">touchstone-cve · reg 6310 · <span class="ok">approved</span> · $0.02</span></div>
+    <p>What is this CVE's CVSS base score? Checked against the NVD API, including CVEs NVD only scores in CVSS v4.0 or v2.0. For CI pipelines that block dependency updates on severity.</p>
+    <div class="row">
+      <div><p class="lbl">Request</p><pre>curl -X POST \
+  https://backend.telegraphprotocol.com/engine/ask/<span class="y">touchstone-cve</span> \
+  -H "Authorization: Bearer $ANJOMAN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"intent":"VULNERABILITY_TRIAGE_GENERAL",
+       "params":{"cve_id":"CVE-2024-3400"}}'</pre></div>
+      <div><p class="lbl">What came back (2 Dec, receipt 0xf975f9…5787)</p><pre>{"cvss_base_score": 10}</pre></div>
+    </div>
+    <a class="btn" href="https://anjoman.ai/dashboard/explore/miners/6310">Ask this miner on Anjoman →</a>
+  </div>
+
+  <div class="free">
+    <span class="tag">Free, no key</span>
+    <h2>Building a buyer app? Ask which miner to trust first.</h2>
+    <p class="meta" style="margin-top:10px;max-width:70ch">For each intent we checked, the miners ranked by how often their answers matched the real source, next to their leaderboard rank. Use the top one, or Touchstone's miner where there is one.</p>
+    <pre>curl https://touchstone-main.vercel.app/api/pick/FACT_CHECK_GENERAL.json
+<span class="c"># also: SANCTIONS_SCREENING_MATCH_GENERAL, VULNERABILITY_TRIAGE_GENERAL,
+# VALIDATOR_PERFORMANCE_VERIFY_GENERAL, WALLET_BALANCE_CHECK_GENERAL, ...
+# list: https://touchstone-main.vercel.app/api/index.json</span></pre>
+  </div>
+
+  <p class="foot">Testnet only. Questions or a miner you want checked: miracle352 on GitHub, or the Touchstone thread in the Telegraph Discord showcase. Code and every receipt: <a href="https://github.com/miracle352/touchstone">github.com/miracle352/touchstone</a>.</p>
+</div>
+</body>
+</html>
