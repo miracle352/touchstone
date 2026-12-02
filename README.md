@@ -59,6 +59,16 @@ curl -X POST https://backend.telegraphprotocol.com/engine/ask/touchstone-checked
 No code: open the miner on Anjoman and press "Ask this miner". Copy-paste requests with real responses for all
 three: https://touchstone-main.vercel.app/use
 
+**Free checks, no key.** The same four checks answer straight from the official source at
+`GET https://touchstone-main.vercel.app/api/check/{wallet,sanctions,validator,cve}?q=...`
+(OpenAPI spec: [/openapi.json](https://touchstone-main.vercel.app/openapi.json)). Each answer names its source and
+points to the paid, cross-checked Telegraph miner for agents that need a receipt.
+
+**In Coze.** That spec is imported as the Coze plugin `Touchstone_Check` (four tools, published), and the
+Coze agent *Touchstone Payment Checker* uses it: paste a wallet, payee, validator number or CVE before you pay,
+stake or patch. First test run, asked about a wallet, validator 12 and CVE-2024-3094 in one message: NOT LISTED,
+FUNDED, CRITICAL, each with its source, in 7.3 s. Submitted to the Coze Agent Store on 2 Dec (in review).
+
 ## Why it exists: what we found
 
 250 answers bought, 238 of them checked against a public source, across 8 Intents (leaderboard epoch 78).
