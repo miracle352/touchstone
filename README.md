@@ -188,10 +188,16 @@ morning failed with the upstream-timeout bug described below. After the fix he c
 OFAC SDN, match_score 1`, 26.0 s, $0.02 test USDC, epoch 100, receipt `0x8e600cc2…eb29c`. **That is the first paid
 call to a Touchstone miner from outside the project.**
 
+Second, the same morning: onchaindc (Nightshift team, 18+ active miners) pinned **touchstone-validators** from
+Anjoman's "Ask this miner" page. Answered by Touchstone Validators, effective balance `32,000,000,000` gwei
+(32 ETH), $0.02 test USDC, posted with screenshots on the hackathon Discord ("got pinned and executed the task as
+expected").
+
 **2 Dec, cross-tests with other builders.** We asked on the hackathon Discord for reciprocal tests. Three builders
 answered. Two tried our miners but asked by intent, so the network routed them to the top-ranked miner (ChainSight)
 instead; a miner is only reached directly from its own page ("Ask this miner") or `POST /engine/ask/<slug>`.
-Status after the fix: one confirmed outside paid call (a2taka, above). Our side of the swap, paid and on the ledger
+Status after the fix: two confirmed outside paid calls (a2taka on touchstone-checked, onchaindc on
+touchstone-validators, above). Our side of the swap, paid and on the ledger
 (`results/asks.jsonl`, tag `crosstest`):
 
 | Their miner | Asked | Answer | Check |
