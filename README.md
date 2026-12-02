@@ -32,7 +32,7 @@ dependency update) and writes the record.
 > Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
 > Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
 
-Tracks: **Miners** (Touchstone Checked, reg 6256; Touchstone Validators, reg 6307) and **Apps & Agents** (Touchstone
+Tracks: **Miners** (Touchstone Checked, reg 6256; Touchstone Validators, reg 6307; Touchstone CVE, reg 6310) and **Apps & Agents** (Touchstone
 Ask and Guard). Evaluation work alongside: 54 cases admitted to the evaluation pools (8 of them on 1 Dec, for
 validator balances and Solana wallet balances), and the testbench. Missions: Exchange (#189, counterparty sanctions screening) and Model
 Economy (#198, CVE triage). The checked Intents also feed Stablecoin, Institutional Markets, Legal, Conflict
