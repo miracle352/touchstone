@@ -193,11 +193,15 @@ Anjoman's "Ask this miner" page. Answered by Touchstone Validators, effective ba
 (32 ETH), $0.02 test USDC, posted with screenshots on the hackathon Discord ("got pinned and executed the task as
 expected").
 
+Third: Chrysolite494, as the return leg of a reciprocal test: **touchstone-validators**
+`{"validator_index": 500000}` → `effective_balance 0` in 5.9 s, $0.02, receipt `0xb29cffde…536db`. He checked it
+independently on beaconcha.in (validator 500000: withdrawn, 0 ETH) and posted "the answer matches the chain".
+
 **2 Dec, cross-tests with other builders.** We asked on the hackathon Discord for reciprocal tests. Three builders
 answered. Two tried our miners but asked by intent, so the network routed them to the top-ranked miner (ChainSight)
 instead; a miner is only reached directly from its own page ("Ask this miner") or `POST /engine/ask/<slug>`.
-Status after the fix: two confirmed outside paid calls (a2taka on touchstone-checked, onchaindc on
-touchstone-validators, above). Our side of the swap, paid and on the ledger
+Status after the fix: three confirmed outside paid calls from three different builders (a2taka on
+touchstone-checked; onchaindc and Chrysolite494 on touchstone-validators, the last one independently verified). Our side of the swap, paid and on the ledger
 (`results/asks.jsonl`, tag `crosstest`):
 
 | Their miner | Asked | Answer | Check |
