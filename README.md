@@ -178,6 +178,13 @@ tests rather than outside demand. Invitations are open on
 [#198](https://github.com/telegraphprotocol/bounties/issues/198) and
 [#189](https://github.com/telegraphprotocol/bounties/issues/189).
 
+**First outside use (2 Dec).** a2taka, another Season II builder, used Touchstone's free pick data to change his
+own buyer app: Escalation Ledger (Track 3, Mission 05) now pins FACT_CHECK_GENERAL to livecert, the miner our list
+ranks first (18/19 right against the source), with automatic fallback, instead of the leaderboard's rank 1
+(factwire-fact-check, 0/18 in our checks). He verified livecert live on epoch 100 (receipt
+`0x30138a9c…dcafa`, from his post on the hackathon Discord). His pinned test of touchstone-checked the same morning
+failed with the upstream-timeout bug described below; that was fixed within the hour.
+
 **2 Dec, cross-tests with other builders.** We asked on the hackathon Discord for reciprocal tests. Three builders
 answered. Two tried our miners but asked by intent, so the network routed them to the top-ranked miner (ChainSight)
 instead; a miner is only reached directly from its own page ("Ask this miner") or `POST /engine/ask/<slug>`.
