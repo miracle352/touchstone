@@ -101,12 +101,21 @@ def test_wrong_answer_is_never_returned_next_miner_tried():
     assert out["touchstone"]["tried"][0]["result"] == "wrong"
 
 
-def test_unchecked_answer_comes_back_null_not_clean():
+def test_no_checkable_upstream_answer_falls_back_to_ofac_itself():
     first, *rest = [c["miner"] for c in core.candidates(core.SANCTIONS)]
     with network(Fake({first: {"matched": None}, **{m: {"matched": False} for m in rest}})):
         out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})  # listed: every "no match" is wrong
-    assert out["matched"] is None and out["touchstone"]["status"] == "unchecked"
-    assert "OFAC" in out["touchstone"]["reason"]
+    # never the upstream's wrong "clean": the answer comes from OFAC's own list, marked as such
+    assert out["matched"] is True and out["touchstone"]["source"] == "ofac-direct"
+    assert out["touchstone"]["bought_from"] is None and "OFAC" in out["touchstone"]["picked_because"]
+
+
+def test_all_upstreams_down_still_answers_from_ofac():
+    with network(Fake({})) as f:  # every upstream returns http 500
+        out = core.answer(core.SANCTIONS, {"name": "Lagos Harbour Logistics Ltd"})
+        wal = core.answer(core.SANCTIONS, {"name": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81"})
+    assert out["matched"] is False and out["touchstone"]["source"] == "ofac-direct" and f.asked
+    assert wal["matched"] is True and "entry" in wal["touchstone"]["check_detail"]
 
 
 def test_clean_name_released_only_when_source_agrees():
@@ -125,14 +134,15 @@ def test_cache_means_no_second_purchase():
 def test_escrow_floor_stops_purchases():
     with network(Fake({"cachet-sanctions": {"matched": True}}, balance=0.51)) as f:
         out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
-    assert f.asked == [] and out["touchstone"]["status"] == "unchecked" and "floor" in out["touchstone"]["reason"]
+    # nothing is bought below the floor; the answer comes free from OFAC's own list
+    assert f.asked == [] and out["touchstone"]["source"] == "ofac-direct" and "floor" in out["touchstone"]["picked_because"]
 
 
 def test_daily_cap_stops_purchases():
     with network(Fake({"cachet-sanctions": {"matched": True}})) as f:
         core._spend[__import__("time").strftime("%Y-%m-%d", __import__("time").gmtime())] = core.daily_cap()
         out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
-    assert f.asked == [] and "daily" in out["touchstone"]["reason"]
+    assert f.asked == [] and "daily" in out["touchstone"]["picked_because"] and out["matched"] is True  # free OFAC answer
 
 
 def test_never_routes_to_itself():

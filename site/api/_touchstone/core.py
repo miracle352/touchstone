@@ -338,6 +338,25 @@ def _nvd_direct(params, tried, why):
         "upstream_cost_usd": 0.0, "tried": tried, "cached": False})
 
 
+def _ofac_direct(params, tried, why):
+    """Sanctions answer straight from the OFAC files we hold (names, aliases, crypto addresses), marked as such.
+    Used when no upstream miner gave a checkable answer in time."""
+    q = params.get("name") or ""
+    try:
+        listed, hits = ofac_wallet(q) if is_wallet(q) else ofac_listed(q)
+    except Exception:  # noqa: BLE001
+        return None
+    names = [h[1] for h in hits]
+    ans = {"matched": listed, "matches": names or [], "lists": ["OFAC SDN"] if listed else [],
+           "match_score": 1.0 if listed else 0.0}
+    return shape(SANCTIONS, params, ans, status="checked", block={
+        "bought_from": None, "source": "ofac-direct", "picked_because": why,
+        "checked_against": f"OFAC SDN, alias and consolidated lists (snapshot {ofac()['snapshot']})",
+        "check_label": "source",
+        "check_detail": (f"listed: {names[0]} (entry {hits[0][0]})" if listed else "no OFAC entry"),
+        "upstream_receipt": None, "upstream_cost_usd": 0.0, "tried": tried, "cached": False})
+
+
 def _answer_fresh(intent, params, ckey, max_tries):
     tried, last_reason = [], "no candidate miner"
     nvd = None
@@ -362,7 +381,7 @@ def _answer_fresh(intent, params, ckey, max_tries):
             break
         t0 = time.time()
         status, resp = _req("POST", f"/engine/ask/{c['miner']}", {"intent": intent, "params": params},
-                            timeout=max(3.0, min(20.0, time_left() - 4)))
+                            timeout=max(3.0, min(10.0, time_left() - 6)))  # leave room for a second try
         resp = resp if isinstance(resp, dict) else {}
         if status >= 400:
             tried.append({"miner": c["miner"], "result": f"http {status}, not billed"})
@@ -391,6 +410,11 @@ def _answer_fresh(intent, params, ckey, max_tries):
         if nvd is not None and nvd.is_alive():
             nvd.join(max(0.0, time_left() - 1))
         out = _nvd_direct(params, tried, f"no upstream miner gave a checkable score ({last_reason}); answered from NVD directly")
+        if out:
+            _cache[ckey] = {"at": time.time(), "out": out}
+            return out
+    if intent == SANCTIONS:
+        out = _ofac_direct(params, tried, f"no upstream miner gave a checkable answer ({last_reason}); answered from OFAC directly")
         if out:
             _cache[ckey] = {"at": time.time(), "out": out}
             return out
