@@ -78,5 +78,6 @@
       "maxDuration": 120,
       "includeFiles": "api/_touchstone/**"
     }
-  }
+  },
+  "cleanUrls": true
 }

@@ -57,7 +57,7 @@ curl -X POST https://backend.telegraphprotocol.com/engine/ask/touchstone-checked
 ```
 
 No code: open the miner on Anjoman and press "Ask this miner". Copy-paste requests with real responses for all
-three: https://touchstone-main.vercel.app/use.html
+three: https://touchstone-main.vercel.app/use
 
 ## Why it exists: what we found
 
