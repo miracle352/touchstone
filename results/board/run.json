@@ -1,11 +1,11 @@
 {
  "rows": [
   {
-   "paid_answers": 467,
-   "free_failures": 37,
-   "spent_usd": 4.71,
+   "paid_answers": 481,
+   "free_failures": 39,
+   "spent_usd": 4.88,
    "budget_usd": 5.0,
-   "labelled_answers": 426,
+   "labelled_answers": 434,
    "intents": 10,
    "leaderboard_epoch": 78,
    "leaderboard_fetched_at": "2026-11-29T09:24:38Z",
@@ -13,7 +13,7 @@
    "calibration_within_005": 10,
    "calibration_miners": 18,
    "calibration_spearman": 0.416,
-   "built_at": "2026-12-01T17:10:05Z"
+   "built_at": "2026-12-02T10:10:32Z"
   }
  ],
  "meta": [

@@ -372,8 +372,8 @@
    ]
   },
   "SANCTIONS_SCREENING_MATCH_GENERAL": {
-   "n_answers": 55,
-   "n_correct": 43,
+   "n_answers": 63,
+   "n_correct": 51,
    "n_not_correct": 12,
    "generic_auc_correct_vs_not": null,
    "leaderboard_top_by_score": "san-os-eu",
@@ -440,8 +440,8 @@
     {
      "miner": "counterproof-sanctions-screener",
      "accuracy": 1.0,
-     "n": 5,
-     "correct": 5,
+     "n": 13,
+     "correct": 13,
      "wrong": 0,
      "abstain": 0,
      "empty": 0,

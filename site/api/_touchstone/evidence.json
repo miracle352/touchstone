@@ -36,8 +36,8 @@
   {
    "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
    "miner": "counterproof-sanctions-screener",
-   "correct": 5,
-   "answers": 5,
+   "correct": 13,
+   "answers": 13,
    "accuracy_pct": 100.0,
    "leaderboard_rank": 6
   },

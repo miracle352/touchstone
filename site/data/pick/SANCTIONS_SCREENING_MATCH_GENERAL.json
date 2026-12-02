@@ -13,6 +13,13 @@
    "leaderboard_rank": 3
   },
   {
+   "miner": "counterproof-sanctions-screener",
+   "checked": "13/13",
+   "accuracy_pct": 100.0,
+   "wilson_low": 0.772,
+   "leaderboard_rank": 2
+  },
+  {
    "miner": "txlens",
    "checked": "6/6",
    "accuracy_pct": 100.0,
@@ -25,13 +32,6 @@
    "accuracy_pct": 100.0,
    "wilson_low": 0.566,
    "leaderboard_rank": 1
-  },
-  {
-   "miner": "counterproof-sanctions-screener",
-   "checked": "5/5",
-   "accuracy_pct": 100.0,
-   "wilson_low": 0.566,
-   "leaderboard_rank": 2
   },
   {
    "miner": "a1-preflight",
@@ -55,6 +55,6 @@
    "leaderboard_rank": 14
   }
  ],
- "built_utc": "2026-12-02T10:01:57Z",
+ "built_utc": "2026-12-02T10:10:32Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent SANCTIONS_SCREENING_MATCH_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }

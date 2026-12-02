@@ -1,6 +1,6 @@
 {
  "about": "Touchstone pick API. For each Intent: the miners Touchstone has checked against a public source, ranked by the lower bound of their checked accuracy, next to the leaderboard's rank 1. Free, read-only, static. Testnet evidence; small samples.",
- "built_utc": "2026-12-02T10:01:57Z",
+ "built_utc": "2026-12-02T10:10:32Z",
  "source": "https://github.com/miracle352/touchstone",
  "usage": "GET /api/pick/<INTENT_ID>.json  (or /api/pick?intent=<INTENT_ID>)",
  "intents": [
@@ -69,7 +69,7 @@
     "name": "person or entity name"
    },
    "miners_checked": 7,
-   "answers_checked": 55,
+   "answers_checked": 63,
    "pick": "cachet-sanctions",
    "leaderboard_rank1": "chainsight-oracle",
    "url": "/api/pick/SANCTIONS_SCREENING_MATCH_GENERAL.json"

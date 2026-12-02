@@ -94,10 +94,11 @@ def test_listed_name_is_checked_and_returned():
 
 def test_wrong_answer_is_never_returned_next_miner_tried():
     # first pick says "no match" for a listed name (wrong); the second gets it right
-    with network(Fake({"cachet-sanctions": {"matched": False}, "txlens": {"matched": True}})) as f:
+    first, second = [c["miner"] for c in core.candidates(core.SANCTIONS)][:2]
+    with network(Fake({first: {"matched": False}, second: {"matched": True}})) as f:
         out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})
-    assert f.asked == ["cachet-sanctions", "txlens"]
-    assert out["matched"] is True and out["touchstone"]["bought_from"] == "txlens"
+    assert f.asked == [first, second]
+    assert out["matched"] is True and out["touchstone"]["bought_from"] == second
     assert out["touchstone"]["tried"][0]["result"] == "wrong"
 
 

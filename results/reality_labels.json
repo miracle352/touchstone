@@ -1902,6 +1902,33 @@
   },
   "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
  },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5"
+  },
+  "why": "answer matched=False, OFAC wallet listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U"
+  },
+  "why": "answer matched=True, OFAC wallet listed=True [('58287', 'SHPS SHELBIT', 'SOL')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Acme Bakery Ltd\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Acme Bakery Ltd"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
  "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Enugu Fresh Bakery\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
   "label": "correct",
@@ -1910,6 +1937,15 @@
    "name": "Enugu Fresh Bakery"
   },
   "why": "answer matched=False, OFAC listed=False []"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Garantex Europe\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Garantex Europe"
+  },
+  "why": "answer matched=True, OFAC listed=True [('36025', 'GARANTEX EUROPE OU')]"
  },
  "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Hamas\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
@@ -1938,6 +1974,15 @@
   },
   "why": "answer matched=True, OFAC listed=True [('11581', 'KOREA KWANGSON BANKING CORP')]"
  },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Lagos Harbour Logistics Ltd\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Lagos Harbour Logistics Ltd"
+  },
+  "why": "answer matched=False, OFAC listed=False []"
+ },
  "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Rosoboronexport\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
   "label": "correct",
@@ -1946,6 +1991,33 @@
    "name": "Rosoboronexport"
   },
   "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81"
+  },
+  "why": "answer matched=True, OFAC wallet listed=True [('4632', 'BANK MARKAZI JOMHOURI ISLAMI IRAN', 'TRX')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Viktor Bout\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Viktor Bout"
+  },
+  "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]"
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL|counterproof-sanctions-screener|{\"name\": \"Wagner Group\"}": {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "label": "correct",
+  "miner": "counterproof-sanctions-screener",
+  "params": {
+   "name": "Wagner Group"
+  },
+  "why": "answer matched=True, OFAC listed=True [('22543', 'WAGNER GROUP')]"
  },
  "SANCTIONS_SCREENING_MATCH_GENERAL|san-os-eu|{\"name\": \"Hezbollah\"}": {
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",

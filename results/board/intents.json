@@ -73,7 +73,7 @@
   {
    "intent": "Sanctions Screening Match",
    "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
-   "answers": 55,
+   "answers": 63,
    "rank1_miner": "zk-sanctions",
    "rank1_accuracy_pct": 54.5,
    "rank1_answers": 11,

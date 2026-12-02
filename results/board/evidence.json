@@ -1396,9 +1396,37 @@
   {
    "intent": "Sanctions Screening Match",
    "miner": "counterproof-sanctions-screener",
+   "input": "6Vw1QamVdLDiAU39HW8c6oCccN1LPU5mtUCt4BBYMGS5",
+   "label": "correct",
+   "why": "answer matched=False, OFAC wallet listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "label": "correct",
+   "why": "answer matched=True, OFAC wallet listed=True [('58287', 'SHPS SHELBIT', 'SOL')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Acme Bakery Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
    "input": "Enugu Fresh Bakery",
    "label": "correct",
    "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Garantex Europe",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('36025', 'GARANTEX EUROPE OU')]"
   },
   {
    "intent": "Sanctions Screening Match",
@@ -1424,9 +1452,37 @@
   {
    "intent": "Sanctions Screening Match",
    "miner": "counterproof-sanctions-screener",
+   "input": "Lagos Harbour Logistics Ltd",
+   "label": "correct",
+   "why": "answer matched=False, OFAC listed=False []"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
    "input": "Rosoboronexport",
    "label": "correct",
    "why": "answer matched=True, OFAC listed=True [('18782', 'ROSOBORONEXPORT JSC'), ('18782', 'RUSSIAN DEFENSE EXPORT ROSOBORONEXPORT')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81",
+   "label": "correct",
+   "why": "answer matched=True, OFAC wallet listed=True [('4632', 'BANK MARKAZI JOMHOURI ISLAMI IRAN', 'TRX')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Viktor Bout",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('8279', 'BOUT, Viktor Anatolijevitch')]"
+  },
+  {
+   "intent": "Sanctions Screening Match",
+   "miner": "counterproof-sanctions-screener",
+   "input": "Wagner Group",
+   "label": "correct",
+   "why": "answer matched=True, OFAC listed=True [('22543', 'WAGNER GROUP')]"
   },
   {
    "intent": "Sanctions Screening Match",

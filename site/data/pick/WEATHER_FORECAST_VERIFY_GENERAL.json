@@ -41,6 +41,6 @@
    "leaderboard_rank": 12
   }
  ],
- "built_utc": "2026-12-02T10:01:57Z",
+ "built_utc": "2026-12-02T10:10:32Z",
  "how_to_buy": "Touchstone Ask buys from candidates[0] and checks the answer: python3 ask/touchstone_ask.py ask --intent WEATHER_FORECAST_VERIFY_GENERAL --params '<json>' --verify  (or the touchstone_ask MCP tool)"
 }
