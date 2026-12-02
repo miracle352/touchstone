@@ -182,13 +182,16 @@ tests rather than outside demand. Invitations are open on
 own buyer app: Escalation Ledger (Track 3, Mission 05) now pins FACT_CHECK_GENERAL to livecert, the miner our list
 ranks first (18/19 right against the source), with automatic fallback, instead of the leaderboard's rank 1
 (factwire-fact-check, 0/18 in our checks). He verified livecert live on epoch 100 (receipt
-`0x30138a9c…dcafa`, from his post on the hackathon Discord). His pinned test of touchstone-checked the same morning
-failed with the upstream-timeout bug described below; that was fixed within the hour.
+`0x30138a9c…dcafa`, from his post on the hackathon Discord). His first pinned test of touchstone-checked the same
+morning failed with the upstream-timeout bug described below. After the fix he called it again:
+`POST /engine/v1/ask/touchstone-checked {"name": "Garantex Europe"}` → HTTP 200, `matched: true, GARANTEX EUROPE OU,
+OFAC SDN, match_score 1`, 26.0 s, $0.02 test USDC, epoch 100, receipt `0x8e600cc2…eb29c`. **That is the first paid
+call to a Touchstone miner from outside the project.**
 
 **2 Dec, cross-tests with other builders.** We asked on the hackathon Discord for reciprocal tests. Three builders
 answered. Two tried our miners but asked by intent, so the network routed them to the top-ranked miner (ChainSight)
 instead; a miner is only reached directly from its own page ("Ask this miner") or `POST /engine/ask/<slug>`.
-Status: still no confirmed outside answer from a Touchstone miner. Our side of the swap, paid and on the ledger
+Status after the fix: one confirmed outside paid call (a2taka, above). Our side of the swap, paid and on the ledger
 (`results/asks.jsonl`, tag `crosstest`):
 
 | Their miner | Asked | Answer | Check |
