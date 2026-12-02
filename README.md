@@ -376,10 +376,15 @@ Real runs on 29 Nov 2026 (UTC; testnet, memos in `results/guard/`, chain verifie
 
 ### Wallet addresses, not just names (added 1 Dec)
 
-OFAC lists more than names. 521 distinct crypto addresses sit on SDN entries (Bitcoin, Ethereum, Tron, USDT, Solana and
+OFAC lists more than names. 1,065 distinct crypto addresses sit on SDN entries (Bitcoin, Ethereum, Tron, USDT, Solana and
 others), and a payment that goes to one of them is a sanctioned payment whatever the invoice says. Touchstone now
 checks address screens the same way it checks name screens: exact match against the addresses in the OFAC files
 (Ethereum addresses in any letter case, base58 addresses exactly). The miner, the try box, Ask and Guard all use it.
+
+*Fixed 2 Dec:* the first version read addresses from OFAC's SDN.CSV, whose remarks column is cut at 1,000 characters,
+so the most-listed entries lost most of their addresses (521 found instead of 1,065; e.g. ISIL Khorasan's Tron
+wallets were missing). Addresses now come from OFAC's complete SDN.XML. Spotted because another builder, George
+(tgp-guard), reported 1,065 when he added wallet screening after running our Brightline test case.
 
 **Solana agentic payments (`guard.py pay`, `agent_pay.py`).** An agent pays an invoice on Solana devnet only after
 two checked screens clear: the payee's name and the destination wallet. If both clear, it sends a real devnet

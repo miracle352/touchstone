@@ -85,9 +85,23 @@ def build_miner_data():
         for row in csv.reader(open(os.path.join(t, fn), encoding="latin-1")):
             if len(row) > col and row[col].strip() and row[col].strip() != "-0-":
                 names.append([row[0], row[col].strip()])
-    # OFAC also lists crypto addresses in the remarks column ("Digital Currency Address - ETH 0x...").
+    # OFAC lists crypto addresses on SDN entries ("Digital Currency Address - ETH 0x..."). SDN.CSV cuts remarks at
+    # 1,000 characters, which drops addresses from the most-listed entries, so read them from SDN.XML (complete)
+    # when it is present, and fall back to the CSV remarks otherwise.
     wallets, wre = [], re.compile(r"Digital Currency Address - ([A-Z0-9]+)\s+([A-Za-z0-9]+)")
-    for fn in ("ofac_sdn.csv", "ofac_cons.csv"):
+    xml_path = os.path.join(t, "ofac_sdn.xml")
+    if os.path.exists(xml_path):
+        import xml.etree.ElementTree as ET
+        ns = {"o": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/XML"}
+        for e in ET.parse(xml_path).getroot().findall("o:sdnEntry", ns):
+            uid = e.findtext("o:uid", namespaces=ns)
+            nm = ", ".join(x for x in (e.findtext("o:lastName", namespaces=ns), e.findtext("o:firstName", namespaces=ns)) if x)
+            for i in e.findall("o:idList/o:id", ns):
+                typ = i.findtext("o:idType", namespaces=ns) or ""
+                if typ.startswith("Digital Currency Address"):
+                    wallets.append([uid, nm, typ.replace("Digital Currency Address - ", "").strip(),
+                                    (i.findtext("o:idNumber", namespaces=ns) or "").strip()])
+    for fn in ([] if wallets else ["ofac_sdn.csv"]) + ["ofac_cons.csv"]:
         for row in csv.reader(open(os.path.join(t, fn), encoding="latin-1")):
             for m in wre.finditer(" ".join(row)):
                 wallets.append([row[0], row[1].strip(), m.group(1), m.group(2)])
