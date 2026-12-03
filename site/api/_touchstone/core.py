@@ -18,6 +18,7 @@ escrow floor is checked against the network on every purchase, so it holds regar
 from __future__ import annotations
 
 import json
+import unicodedata
 import math
 import os
 import re
@@ -86,7 +87,9 @@ _STOP = {"ltd", "llc", "inc", "the", "co", "company"}
 
 
 def _norm(s):
-    return re.findall(r"[a-z0-9]+", s.lower())
+    # Fold accents first so "Müller" and "Muller", "Hüseyin" and "Huseyin" compare equal.
+    s = unicodedata.normalize("NFKD", s.replace("ß", "ss"))
+    return re.findall(r"[a-z0-9]+", "".join(c for c in s if not unicodedata.combining(c)).lower())
 
 
 def ofac():
@@ -116,6 +119,156 @@ def ofac_wallet(addr):
     """Exact match of a crypto address against the addresses OFAC publishes on SDN entries."""
     hit = ofac()["wallets"].get(_wkey(addr))
     return (True, [(hit[0], hit[1], hit[2])]) if hit else (False, [])
+
+
+_lists = None
+LIST_ORDER = ("OFAC", "UN", "UK", "EU")
+
+
+def other_lists():
+    """UN, UK and EU sanctions lists, built by site/build.py from the files bench/fetch_lists.py downloads."""
+    global _lists
+    if _lists is None:
+        p = os.path.join(HERE, "lists_index.json")
+        idx = json.load(open(p)) if os.path.exists(p) else {"lists": {}, "names": []}
+        rows = {}
+        for lst, eid, n in idx["names"]:
+            t = set(_norm(n))
+            if t:
+                rows.setdefault(lst, []).append((eid, n, t))
+        _lists = {"meta": idx["lists"], "rows": rows}
+    return _lists
+
+
+# Legal forms and particles carry no identity: "Visa Inc" is the word "visa", "Garantex Europe OU" is two words.
+_FORMS = _STOP | {"plc", "sa", "ag", "ab", "nv", "bv", "gmbh", "pte", "ou", "jsc", "ojsc", "pjsc", "ooo", "ao", "oao",
+                  "zao", "fze", "fzco", "fzc", "fz", "llp", "lp", "corp", "corporation", "limited", "srl", "spa", "sarl",
+                  "de", "of", "and", "la", "le", "du", "der", "dmcc", "private", "pvt", "sdn", "bhd", "kft", "as", "sas"}
+_ENTITY = _FORMS - {"de", "of", "and", "la", "le", "du", "der", "the"} | {
+    "group", "holding", "holdings", "bank", "company", "trading", "industries", "international", "enterprise",
+    "enterprises", "services", "shipping", "airlines", "airline", "petroleum", "oil", "gas", "energy", "capital",
+    "investment", "investments", "partners", "technologies", "technology", "systems", "solutions", "logistics",
+    "foundation", "institute", "university", "ministry", "corp", "incorporated", "exchange", "finance", "financial"}
+_GENERIC = {"oil", "gas", "group", "holding", "holdings", "company", "trading", "industries", "international",
+            "enterprise", "enterprises", "services", "shipping", "energy", "petroleum", "bank", "airlines", "airline",
+            "investment", "investments", "capital", "finance", "financial", "exchange", "logistics", "technologies",
+            "technology", "systems", "solutions", "partners", "plant", "factory", "corporation", "public", "joint",
+            "stock", "open", "closed", "federal", "state", "unitary", "national", "general", "establishment"}
+MATCH_RULE = ("every word of the query (minus legal forms such as Ltd, Inc, PLC) appears in one listed name, and the "
+              "query covers more than half of that name's words or has at least three words; accents are ignored. "
+              "If nothing matches and the query is not a company name, words are compared by their consonants "
+              "(Mohammed = Muhammad, Yusuf = Yousef) and a hit is reported as a possible match.")
+
+
+def _skeleton(t):
+    """Consonant skeleton of a word, so common transliterations compare equal: mohammed/muhammad -> mhmd,
+    yusuf/youssef -> ysf, aleksandr/alexander -> lksndr, khalid/khaled -> hld. Only used for words of 3+ letters."""
+    t = t.replace("x", "ks").replace("kh", "h").replace("ch", "h").replace("ph", "f").replace("q", "k")
+    if t[:2] in ("ye", "yu", "yo", "ya") and len(t) > 3:
+        t = t[1:]
+    t = re.sub(r"(.)\1+", r"\1", t)
+    return t[0] + re.sub(r"[aeiouy]", "", t[1:]) if t[0] not in "aeiouy" else "a" + re.sub(r"[aeiouy]", "", t[1:])
+
+
+def _covers(q, t):
+    """The query must be most of the listed name, not one word of a longer one ("Apple" is not "Oriental Apple
+    Company"). Generic business words do not count against it, so "Rosneft" still finds "PJSC Rosneft Oil Company"."""
+    core_t = t - _FORMS - _GENERIC or t - _FORMS
+    return len(q) >= 3 or len(q & core_t) * 2 > len(core_t)
+
+
+def _match(q, rows):
+    raw = [(len(t), i, n) for i, n, t in rows if q and q <= t and _covers(q, t)]
+    return _rank(raw)
+
+
+def _rank(raw):
+    per = {}
+    for _, i, _n in raw:
+        per[i] = per.get(i, 0) + 1
+    seen, hits = set(), []
+    for _, i, n in sorted(raw, key=lambda h: (h[0], -per[h[1]], h[1])):
+        if i not in seen:  # one line per listed entry, its closest name
+            seen.add(i)
+            hits.append((i, n))
+    return hits
+
+
+_spidx = {}
+
+
+def _spelling_index(lst, rows):
+    """word or consonant skeleton -> row numbers, built once per list on first use."""
+    if lst not in _spidx:
+        post = {}
+        for r, (_i, _n, t) in enumerate(rows):
+            for x in t:
+                post.setdefault(x, set()).add(r)
+                if len(x) >= 3:
+                    post.setdefault("~" + _skeleton(x), set()).add(r)
+        _spidx[lst] = post
+    return _spidx[lst]
+
+
+def _match_spelling(lst, q, rows):
+    if len(q) < 2:
+        return []
+    post = _spelling_index(lst, rows)
+    cand = None
+    for w in sorted(q, key=len, reverse=True):
+        c = set(post.get(w, ()))
+        if len(w) >= 3:
+            c |= post.get("~" + _skeleton(w), set())
+        cand = c if cand is None else cand & c
+        if not cand:
+            return []
+    raw = []
+    for r in cand:
+        i, n, t = rows[r]
+        core_t = t - _FORMS - _GENERIC or t - _FORMS
+        if len(t) >= len(q) and (len(q) >= 3 or len(q) * 2 > len(core_t)):
+            raw.append((len(t), i, n))
+    return _rank(raw)
+
+
+def _all_rows():
+    yield "OFAC", ofac()["rows"]
+    for lst, rows in other_lists()["rows"].items():
+        yield lst, rows
+
+
+def screen_detail(name):
+    """-> (found, how). found = {list: [(entry id, listed name), ...]}; how = "exact", "spelling" or None."""
+    q = set(_norm(name)) - _FORMS
+    out = {}
+    for lst, rows in _all_rows():
+        h = _match(q, rows)
+        if h:
+            out[lst] = h
+    if out:
+        return out, "exact"
+    if set(_norm(name)) & _ENTITY:
+        return {}, None  # transliteration is a people's-names problem: "Sony Group" must not become "Sun Group"
+    for lst, rows in _all_rows():
+        h = _match_spelling(lst, q, rows)
+        if h:
+            out[lst] = h
+    return out, ("spelling" if out else None)
+
+
+def screen(name):
+    """The name against OFAC, UN, UK and EU (see MATCH_RULE). -> {list: [(entry id, listed name), ...]}"""
+    return screen_detail(name)[0]
+
+
+def lists_checked():
+    """[{list, name, published}] for every list screen() reads, so each answer says what it checked and how fresh."""
+    out = [{"list": "OFAC", "name": "OFAC SDN, aliases and consolidated (non-SDN) lists", "published": ofac()["snapshot"]}]
+    for k in LIST_ORDER[1:]:
+        m = other_lists()["meta"].get(k)
+        if m:
+            out.append({"list": k, "name": m["name"], "published": m["published"]})
+    return out
 
 
 def ofac_listed(name):
@@ -220,11 +373,13 @@ def check(intent, params, ans):
                 f"answer matched={ans['matched']}; OFAC wallet addresses (snapshot {ofac()['snapshot']}, "
                 f"{len(ofac()['wallets'])} addresses): "
                 f"{hits[0][2] + ' address of ' + hits[0][1] + ' (entry ' + hits[0][0] + ')' if listed else 'not listed'}")
-        listed, hits = ofac_listed(q)
-        ok = bool(ans["matched"]) == listed
-        return ("correct" if ok else "wrong"), (
-            f"answer matched={ans['matched']}; OFAC lists (snapshot {ofac()['snapshot']}): "
-            f"{'listed as ' + hits[0][1] + ' (entry ' + hits[0][0] + ')' if listed else 'no entry'}")
+        found = screen(q)
+        # A "matched" answer is right if the name is on any of the four lists we hold. A "not matched" answer is
+        # judged on OFAC alone, the list every upstream miner screens; if UN, UK or EU list the name anyway, the
+        # answer we return says so (see shape), so the buyer is never told a listed name is clean.
+        ok = bool(found) if ans["matched"] else "OFAC" not in found
+        where = "; ".join(f"{k} {v[0][1]} (entry {v[0][0]})" for k, v in found.items()) or "no entry on OFAC, UN, UK or EU"
+        return ("correct" if ok else "wrong"), f"answer matched={ans['matched']}; {where}"
     if intent == VULN:
         if ans.get("cvss_base_score") is None:
             return "empty", "upstream gave no CVSS base score"
@@ -343,17 +498,21 @@ def _ofac_direct(params, tried, why):
     Used when no upstream miner gave a checkable answer in time."""
     q = params.get("name") or ""
     try:
-        listed, hits = ofac_wallet(q) if is_wallet(q) else ofac_listed(q)
+        if is_wallet(q):
+            listed, hits = ofac_wallet(q)
+            found = {"OFAC": [(h[0], h[1]) for h in hits]} if listed else {}
+            against = f"OFAC SDN crypto addresses (published {ofac()['snapshot']})"
+        else:
+            found = screen(q)
+            against = "; ".join(f"{c['list']} (published {c['published']})" for c in lists_checked())
     except Exception:  # noqa: BLE001
         return None
-    names = [h[1] for h in hits]
-    ans = {"matched": listed, "matches": names or [], "lists": ["OFAC SDN"] if listed else [],
-           "match_score": 1.0 if listed else 0.0}
+    names = [f"{n} | {k} entry {i}" for k, v in found.items() for i, n in v[:3]]
+    ans = {"matched": bool(found), "matches": names, "lists": list(found), "match_score": 1.0 if found else 0.0}
     return shape(SANCTIONS, params, ans, status="checked", block={
-        "bought_from": None, "source": "ofac-direct", "picked_because": why,
-        "checked_against": f"OFAC SDN, alias and consolidated lists (snapshot {ofac()['snapshot']})",
-        "check_label": "source",
-        "check_detail": (f"listed: {names[0]} (entry {hits[0][0]})" if listed else "no OFAC entry"),
+        "bought_from": None, "source": "lists-direct", "picked_because": why,
+        "checked_against": against, "check_label": "source",
+        "check_detail": names[0] if names else "no entry on any list checked",
         "upstream_receipt": None, "upstream_cost_usd": 0.0, "tried": tried, "cached": False})
 
 
@@ -396,7 +555,7 @@ def _answer_fresh(intent, params, ckey, max_tries):
         if label == "correct":
             out = shape(intent, params, ans, status="checked", block={
                 "bought_from": c["miner"], "picked_because": f"best checked accuracy in Touchstone's benchmark: {c['checked']}",
-                "checked_against": "OFAC SDN, alias and consolidated lists" if intent == SANCTIONS else
+                "checked_against": "OFAC, UN, UK and EU sanctions lists" if intent == SANCTIONS else
                 "Ethereum beacon chain, finalized state (public beacon API)" if intent == VALIDATOR else
                 f"NVD CVE API (CVSS {nvd_version(params.get('cve_id', '')) or 'v3'})",
                 "check_label": label, "check_detail": why, "upstream_receipt": (resp.get("receipt") or {}).get("receipt_hash"),
@@ -429,6 +588,15 @@ def shape(intent, params, ans, status, block):
              "disclosure": DISCLOSURE, **block}
     if intent == SANCTIONS:
         a = ans or {}
+        q = params.get("name") or ""
+        if ans and q and not is_wallet(q) and block.get("source") != "lists-direct":
+            try:
+                found = screen(q)
+            except Exception:  # noqa: BLE001
+                found = {}
+            extra = {k: v for k, v in found.items() if k != "OFAC"}
+            if extra:  # the upstream screened OFAC; say what the other lists hold so a listed name never reads clean
+                block = {**block, "also_listed": [f"{n} | {k} entry {i}" for k, v in extra.items() for i, n in v[:2]]}
         return {"name": params.get("name"), "matched": a.get("matched") if ans else None,
                 "matches": a.get("matches") if ans else None, "lists": a.get("lists") if ans else None,
                 "match_score": a.get("match_score") if ans else None, "touchstone": block}

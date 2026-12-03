@@ -1,0 +1,69 @@
+{
+ "by_category": {
+  "exact": {
+   "cases": 150,
+   "right": 150,
+   "expect": true,
+   "right_entry": 150
+  },
+  "variant": {
+   "cases": 150,
+   "right": 150,
+   "expect": true,
+   "right_entry": 150
+  },
+  "spelling": {
+   "cases": 150,
+   "right": 150,
+   "expect": true,
+   "right_entry": 145
+  },
+  "short_name": {
+   "cases": 150,
+   "right": 150,
+   "expect": true,
+   "right_entry": 150
+  },
+  "companies": {
+   "cases": 101,
+   "right": 99,
+   "expect": false,
+   "right_entry": 0
+  },
+  "near_miss": {
+   "cases": 150,
+   "right": 150,
+   "expect": false,
+   "right_entry": 0
+  }
+ },
+ "recall": 1.0,
+ "false_positive_rate": 0.008,
+ "precision_on_this_set": 0.997,
+ "listed_cases": 600,
+ "clean_cases": 251,
+ "seconds_per_name": 0.0089,
+ "lists": [
+  {
+   "list": "OFAC",
+   "name": "OFAC SDN, aliases and consolidated (non-SDN) lists",
+   "published": "2026-12-02"
+  },
+  {
+   "list": "UN",
+   "name": "UN Security Council Consolidated List",
+   "published": "2026-12-03"
+  },
+  {
+   "list": "UK",
+   "name": "UK Sanctions List (FCDO)",
+   "published": "2026-12-02"
+  },
+  {
+   "list": "EU",
+   "name": "EU Financial Sanctions consolidated list",
+   "published": "2026-11-27"
+  }
+ ],
+ "rule": "every word of the query (minus legal forms such as Ltd, Inc, PLC) appears in one listed name, and the query covers more than half of that name's words or has at least three words; accents are ignored. If nothing matches and the query is not a company name, words are compared by their consonants (Mohammed = Muhammad, Yusuf = Yousef) and a hit is reported as a possible match."
+}

@@ -1,0 +1,45 @@
+{
+ "by_category": {
+  "exact": {
+   "cases": 150,
+   "right": 93,
+   "expect": true,
+   "right_entry": 71
+  },
+  "variant": {
+   "cases": 150,
+   "right": 85,
+   "expect": true,
+   "right_entry": 67
+  },
+  "spelling": {
+   "cases": 150,
+   "right": 18,
+   "expect": true,
+   "right_entry": 9
+  },
+  "short_name": {
+   "cases": 150,
+   "right": 131,
+   "expect": true,
+   "right_entry": 92
+  },
+  "companies": {
+   "cases": 101,
+   "right": 97,
+   "expect": false,
+   "right_entry": 0
+  },
+  "near_miss": {
+   "cases": 150,
+   "right": 150,
+   "expect": false,
+   "right_entry": 0
+  }
+ },
+ "recall": 0.545,
+ "false_positive_rate": 0.016,
+ "precision_on_this_set": 0.988,
+ "listed_cases": 600,
+ "clean_cases": 251
+}

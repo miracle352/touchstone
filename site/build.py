@@ -105,9 +105,68 @@ def build_miner_data():
         for row in csv.reader(open(os.path.join(t, fn), encoding="latin-1")):
             for m in wre.finditer(" ".join(row)):
                 wallets.append([row[0], row[1].strip(), m.group(1), m.group(2)])
-    json.dump({"snapshot": "2026-11-29", "source": "OFAC SDN.CSV, CONS_PRIM.CSV, ALT.CSV (sanctionslistservice.ofac.treas.gov)",
+    meta_path = os.path.join(t, "lists_meta.json")
+    meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+    snap = (meta.get("ofac_sdn.xml") or {}).get("published") or "2026-11-29"
+    json.dump({"snapshot": snap, "source": "OFAC SDN.XML, SDN.CSV, CONS_PRIM.CSV, ALT.CSV (sanctionslistservice.ofac.treas.gov)",
                "names": names, "wallets": wallets}, open(os.path.join(d, "ofac_index.json"), "w"), separators=(",", ":"))
-    print(f"miner data: {len(ev['miners'])} evidence rows, {len(names)} OFAC names, {len(wallets)} OFAC wallet addresses")
+    print(f"miner data: {len(ev['miners'])} evidence rows, {len(names)} OFAC names, {len(wallets)} OFAC wallet addresses"
+          f" (OFAC published {snap})")
+    build_other_lists(t, d, meta)
+
+
+def build_other_lists(t, d, meta):
+    """UN, UK and EU sanctions lists -> site/api/_touchstone/lists_index.json: [list, entry id, name] rows."""
+    import xml.etree.ElementTree as ET
+    rows, lists = [], {}
+
+    def add(lst, eid, name):
+        name = " ".join((name or "").split())
+        if name:
+            rows.append([lst, eid, name])
+
+    p = os.path.join(t, "un.xml")
+    if os.path.exists(p):
+        r = ET.parse(p).getroot()
+        for ind in r.iter("INDIVIDUAL"):
+            eid = ind.findtext("REFERENCE_NUMBER") or ind.findtext("DATAID")
+            add("UN", eid, " ".join(ind.findtext(k) or "" for k in ("FIRST_NAME", "SECOND_NAME", "THIRD_NAME", "FOURTH_NAME")))
+            for a in ind.iter("INDIVIDUAL_ALIAS"):
+                add("UN", eid, a.findtext("ALIAS_NAME"))
+        for ent in r.iter("ENTITY"):
+            eid = ent.findtext("REFERENCE_NUMBER") or ent.findtext("DATAID")
+            add("UN", eid, ent.findtext("FIRST_NAME"))
+            for a in ent.iter("ENTITY_ALIAS"):
+                add("UN", eid, a.findtext("ALIAS_NAME"))
+    p = os.path.join(t, "uk.xml")
+    if os.path.exists(p):
+        for des in ET.parse(p).getroot().iter("Designation"):
+            eid = des.findtext("UniqueID")
+            for n in des.iter("Name"):
+                add("UK", eid, " ".join(n.findtext(f"Name{i}") or "" for i in range(1, 7)))
+    p = os.path.join(t, "eu.xml")
+    if os.path.exists(p):
+        ns = "{http://eu.europa.ec/fpi/fsd/export}"
+        for ent in ET.parse(p).getroot().iter(ns + "sanctionEntity"):
+            eid = ent.get("euReferenceNumber") or ent.get("logicalId")
+            for a in ent.iter(ns + "nameAlias"):
+                add("EU", eid, a.get("wholeName"))
+    seen, out = set(), []
+    for lst, eid, name in rows:
+        k = (lst, eid, name.lower())
+        if k not in seen:
+            seen.add(k)
+            out.append([lst, eid, name])
+    for lst, fn, label, url in (("UN", "un.xml", "UN Security Council Consolidated List", "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list"),
+                                ("UK", "uk.xml", "UK Sanctions List (FCDO)", "https://www.gov.uk/government/publications/the-uk-sanctions-list"),
+                                ("EU", "eu.xml", "EU Financial Sanctions consolidated list", "https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions")):
+        m = meta.get(fn) or {}
+        lists[lst] = {"name": label, "published": m.get("published"), "fetched_at": m.get("fetched_at"),
+                      "sha256": m.get("sha256"), "about": url,
+                      "entries": len({e for l_, e, _ in out if l_ == lst}), "names": sum(1 for r in out if r[0] == lst)}
+    json.dump({"lists": lists, "names": out}, open(os.path.join(d, "lists_index.json"), "w"), separators=(",", ":"))
+    print("other lists: " + ", ".join(f"{k} {v['entries']} entries / {v['names']} names (published {v['published']})"
+                                      for k, v in lists.items()))
 
 
 build_miner_data()

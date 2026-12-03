@@ -3,7 +3,7 @@
    GET /api/check?kind=validator&q=500000
    GET /api/check?kind=cve&q=CVE-2024-3400
 
-Free, no key. Answers straight from the official source (OFAC SDN/alias/consolidated lists and the 1,065 crypto
+Free, no key. Answers straight from the official source (OFAC, UN, UK and EU sanctions lists and the crypto
 addresses OFAC publishes, the Ethereum beacon chain's finalized state, the NVD CVE API), and names the Telegraph
 miner Touchstone's benchmark found right for that question, so an agent can buy a paid, checked answer from it.
 Nothing is bought here, so it costs nothing to call. Built for agent platforms (Coze plugins, MCP, tool calling).
@@ -34,14 +34,24 @@ def check(kind, q):
             src = f"OFAC SDN crypto addresses (snapshot {core.ofac()['snapshot']}, {len(core.ofac()['wallets'])} addresses)"
             ents = [{"entry": i, "name": n, "chain": c} for i, n, c in hits]
         else:
-            listed, hits = core.ofac_listed(q)
-            src = f"OFAC SDN, alias and consolidated lists (snapshot {core.ofac()['snapshot']})"
-            ents = [{"entry": i, "name": n} for i, n in hits[:5]]
-        verdict = "LISTED" if listed else "NOT LISTED"
-        out = {"verdict": verdict, "listed": listed, "entries": ents, "source": src,
-               "note": ("Name matching is word-based: every word of the query appears in a listed name. "
-                        "A generic word (a country, 'trading') can match an unrelated entry; read the entry before acting.")
-               if not core.is_wallet(q) else "Exact address match (EVM addresses in any letter case)."}
+            found, how = core.screen_detail(q)
+            listed = bool(found)
+            checked = core.lists_checked()
+            src = "; ".join(f"{c['name']} (published {c['published']})" for c in checked)
+            ents = [{"list": k, "entry": i, "name": n} for k, v in found.items() for i, n in v[:3]]
+        verdict = ("POSSIBLE MATCH" if not core.is_wallet(q) and listed and how == "spelling"
+                   else "LISTED" if listed else "NOT LISTED")
+        out = {"verdict": verdict, "listed": listed, "entries": ents, "source": src}
+        if core.is_wallet(q):
+            out["note"] = ("Exact address match (EVM addresses in any letter case). This does not trace funds: a wallet "
+                           "that received money from a listed one is not flagged here.")
+        else:
+            out["listed_on"] = list(found)
+            out["lists_checked"] = checked
+            out["match"] = how
+            out["note"] = ("Rule: " + core.MATCH_RULE + " A match means the name is on a list, not that it is the same "
+                           "person or company: read the entry before acting. Measured accuracy: "
+                           "https://github.com/miracle352/touchstone#name-matching-accuracy")
     elif kind == "validator":
         if not q.isdigit() or len(q) > 9:
             return 400, {"error": "q must be a validator index (a whole number)"}

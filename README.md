@@ -17,7 +17,8 @@ been right once in 18 tries. Rankings move every epoch. The record above is what
 
 **Touchstone Checked** (Telegraph miner `touchstone-checked`, registration 6256) sells that check on Telegraph
 itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERAL` it buys the answer from the miner
-that has actually been right, checks it against the OFAC lists or NVD, and only answers if it matches. $0.02 a call.
+that has actually been right, checks it against the sanctions lists (OFAC, UN, UK, EU) or NVD, and only answers if
+it matches. $0.02 a call.
 **Approved by the network's own validation for sanctions screening** (3 of 4 passed, 30 Nov). Any Telegraph app can
 buy from it like any other miner. **Touchstone Guard** turns the checked answer into a decision (RELEASE / HOLD /
 REVIEW a payout, pay or refuse to pay on Solana devnet, clear or hold a batch of wallets or validators, ALLOW / BLOCK a
@@ -46,7 +47,7 @@ you ask by intent only, Telegraph routes to the top-ranked miner instead and you
 
 | Miner | Answers | Try |
 |---|---|---|
-| `touchstone-checked` (6256) | sanctions screen of a name or crypto wallet, checked on OFAC | `{"name": "Garantex Europe"}` |
+| `touchstone-checked` (6256) | sanctions screen of a name or crypto wallet, checked on OFAC, UN, UK and EU | `{"name": "Garantex Europe"}` |
 | `touchstone-validators` (6307) | Ethereum validator effective balance, checked on the beacon chain | `{"validator_index": 500000}` |
 | `touchstone-cve` (6310) | CVSS base score, checked on NVD (v3, v4 or v2) | `{"cve_id": "CVE-2024-3400"}` |
 
@@ -68,6 +69,36 @@ points to the paid, cross-checked Telegraph miner for agents that need a receipt
 Coze agent *Touchstone Payment Checker* uses it: paste a wallet, payee, validator number or CVE before you pay,
 stake or patch. First test run, asked about a wallet, validator 12 and CVE-2024-3094 in one message: NOT LISTED,
 FUNDED, CRITICAL, each with its source, in 7.3 s. Submitted to the Coze Agent Store on 2 Dec (in review).
+
+## Name matching accuracy
+
+A sanctions check is only as good as its name matching. On 3 Dec we stopped trusting ours and measured it.
+
+The test set is built from the lists themselves, so no label comes from the matcher being tested
+([bench/name_accuracy.py](bench/name_accuracy.py), cases and results in [results/name_accuracy/](results/name_accuracy/)):
+600 listed names (as listed; reworded: lower case, no accents, words shuffled, "Ltd" added; one common spelling
+swapped, e.g. Mohammed to Muhammad; a company's name without its generic words, e.g. "Structura National
+Technologies" to "structura") and 251 clean names (101 large unsanctioned companies, 150 listed company names with
+their key word replaced by a made-up one).
+
+| Rule | Lists | Listed names found | Right entry | Clean names flagged |
+|---|---|---|---|---|
+| Until 3 Dec | OFAC | 327 / 600 (54.5%) | 239 | 4 / 251 (1.6%) |
+| Now | OFAC, UN, UK, EU | **600 / 600 (100%)** | 595 | **2 / 251 (0.8%)** |
+| Now, held-out set | OFAC, UN, UK, EU | 600 / 600 (100%) | 595 | 1 / 210 (0.5%) |
+
+What changed: the UN, UK and EU lists (downloaded from each authority with [bench/fetch_lists.py](bench/fetch_lists.py),
+each answer names the list and its publication date); accents ignored; a query must be most of a listed name, not one
+word of a longer one (before, "Apple Inc" matched OFAC's "Oriental Apple Company" and "Visa Inc" a UK visa agency);
+and, for people's names only, a second pass that compares words by their consonants (Mohammed = Muhammad,
+Yousef = Yusuf, Aleksandr = Alexander), reported as `POSSIBLE MATCH` rather than `LISTED`.
+
+Read these numbers with their limits. The rule was tuned on the first set, so we drew a second one afterwards with a
+new seed and 60 companies we had not looked at: same result. The spelling cases use common transliteration groups;
+rarer ones will still be missed. The clean names that still get flagged are real look-alikes a human would want to
+see: "Enel SpA" against a Russian "Enel LLC" on the UK list, "Société Générale" against OFAC's "Société Générale de
+Pain", "Alphabet Inc" against "Alphabet International DMCC". A match says the name is on a list, not that it is the
+same company: every answer shows the entry so the caller can tell.
 
 ## Why it exists: what we found
 
@@ -551,8 +582,10 @@ Tests with real upstream buys (30 Nov):
 - **Our questions, not the network's.** The network grades its own hidden evaluation questions. Ours are fresh,
   checkable questions written for this benchmark.
 - **One snapshot.** Rankings are from leaderboard epoch 78 (29 Nov 2026) and change every epoch.
-- **Truth sources have edges.** CVSS can differ between NVD and the CNA (we accept either). Sanctions are
-  checked against OFAC lists only. Fact-check claims were chosen to have settled answers. Academic search is
+- **Truth sources have edges.** CVSS can differ between NVD and the CNA (we accept either). Names are screened
+  against OFAC, UN, UK and EU (since 3 Dec); other national lists are not covered. Wallets are an exact match
+  against the addresses OFAC publishes: a wallet that only *received money from* a listed one is not flagged (that
+  needs chain tracing, which Chainalysis and TRM sell). Fact-check claims were chosen to have settled answers. Academic search is
   checked for topic and existence, not quality.
 - **Calibration is partial.** Our offline grader matches the network within 0.05 for 10 of 18 miners; the rest
   differ because the network grades different questions.

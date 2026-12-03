@@ -1,0 +1,10082 @@
+[
+ {
+  "cat": "exact",
+  "q": "Usamah bin Laden Organisation",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.176.58"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Usamah bin Laden Organisation"
+ },
+ {
+  "cat": "exact",
+  "q": "MAŠINŲ GAMYBOS BENDROVĖ „VITYAZ“",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9365.8"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU MAŠINŲ GAMYBOS BENDROVĖ „VITYAZ“"
+ },
+ {
+  "cat": "exact",
+  "q": "Ibrahim Abubaker Tantouche",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3097.55"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TANTOUCHE, Ibrahim Abubaker"
+ },
+ {
+  "cat": "exact",
+  "q": "AL-KAFI, Abu 'Ubaydah",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30622"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-KAFI, Abu 'Ubaydah"
+ },
+ {
+  "cat": "exact",
+  "q": "S.A.S. E.U.",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "7598"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC S.A.S. E.U."
+ },
+ {
+  "cat": "exact",
+  "q": "Malik Ali",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3799.31"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HABIB, Malik Ali"
+ },
+ {
+  "cat": "exact",
+  "q": "Zeinab Jammeh",
+  "expect": true,
+  "entry": [
+   "UK",
+   "GHR0060"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JAMMEH, Zeinab Zuma"
+ },
+ {
+  "cat": "exact",
+  "q": "Sergey Alexandrovich OBOZOV",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1760"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OBOZOV, Sergey Alexandrovich"
+ },
+ {
+  "cat": "exact",
+  "q": "AHMED, Shahid Mehmood Manzoor",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "21284"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AHMED, Shahid Mehmood Manzoor"
+ },
+ {
+  "cat": "exact",
+  "q": "Hani Abdel-Latif Tilfah Al-Tikriti",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.35.2"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Hani Abdel-Latif Tilfah Al-Tikriti"
+ },
+ {
+  "cat": "exact",
+  "q": "Sergei Nikolaevich KHOMENKO",
+  "expect": true,
+  "entry": [
+   "UK",
+   "BEL0008"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Sergei Nikolaevich KHOMENKO"
+ },
+ {
+  "cat": "exact",
+  "q": "Luis Ángel MONTENEGRO ESPINOZA",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.6818.47"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MONTENEGRO ESPINOZA, Luis Angel"
+ },
+ {
+  "cat": "exact",
+  "q": "‘The Tiger’",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3561.87"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK The Tiger"
+ },
+ {
+  "cat": "exact",
+  "q": "COPEZZI INDUSTRIAL CO. LIMITED",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49701"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC COPEZZI INDUSTRIAL CO. LIMITED"
+ },
+ {
+  "cat": "exact",
+  "q": "Yunis al-Mauritani",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2670.87"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Yunis al-Mauritani"
+ },
+ {
+  "cat": "exact",
+  "q": "Radioline Kft.",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13102.5"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RADIOLINE LTD"
+ },
+ {
+  "cat": "exact",
+  "q": "El Hadj Ould Abdel Ghader",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.298"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GHADER, El Hadj Ould Abdel"
+ },
+ {
+  "cat": "exact",
+  "q": "CHALIY, Aleksey Mikhailovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "16678"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CHALIY, Aleksey Mikhailovich"
+ },
+ {
+  "cat": "exact",
+  "q": "OOO TD VEKPROM",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3772"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK LLC TD VEKPROM"
+ },
+ {
+  "cat": "exact",
+  "q": "MIRZAEI, Hajahmad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "39259"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MIRZAEI, Hajahmad"
+ },
+ {
+  "cat": "exact",
+  "q": "Ihor Valentynovytj PASJKOV",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7960.91"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Ihor Valentynovytj PASJKOV"
+ },
+ {
+  "cat": "exact",
+  "q": "SANABIL AL-AQSA CHARITABLE FOUNDATION",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "7642"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SANABIL AL-AQSA CHARITABLE FOUNDATION"
+ },
+ {
+  "cat": "exact",
+  "q": "Abu Maryam al-Zahrani",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0123"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-ZAHRANI, Abu Maryam"
+ },
+ {
+  "cat": "exact",
+  "q": "HIR, Zulkifli Abdul",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "7933"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HIR, Zulkifli Abdul"
+ },
+ {
+  "cat": "exact",
+  "q": "KASADHA, Amisi",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28029"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KASADHA, Amisi"
+ },
+ {
+  "cat": "exact",
+  "q": "HLA, Aung",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11277"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HLA, Aung"
+ },
+ {
+  "cat": "exact",
+  "q": "OOO EKOGRUPP",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36576"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OOO EKOGRUPP"
+ },
+ {
+  "cat": "exact",
+  "q": "POLYAKOV, Alexander Alekseevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "37360"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC POLYAKOV, Alexander Alekseevich"
+ },
+ {
+  "cat": "exact",
+  "q": "Mohammad Reza KHIABANI",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12292.38"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHIABANI, Mohammad Reza Modarres"
+ },
+ {
+  "cat": "exact",
+  "q": "Iranian Composite Industite",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0074"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Iranian Composite Industite"
+ },
+ {
+  "cat": "exact",
+  "q": "YUZHIK, Aleksandr",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "34951"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC YUZHIK, Aleksandr"
+ },
+ {
+  "cat": "exact",
+  "q": "KHAN AND SCHIRINDEL GMBH",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "10601"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHAN & SCHIRINDEL GMBH"
+ },
+ {
+  "cat": "exact",
+  "q": "Ashraf Muhammad Yusif 'Abd al-Salam",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.343"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC 'ABD AL-SALAM, Ashraf Muhammad Yusif"
+ },
+ {
+  "cat": "exact",
+  "q": "Alyaksandr Petrovich Barsukov",
+  "expect": true,
+  "entry": [
+   "UK",
+   "BEL0007"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Alyaksandr Petrovich Barsukov"
+ },
+ {
+  "cat": "exact",
+  "q": "Alexey Yurievich CHERNYAK",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0527"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Alexey Yurievich CHERNYAK"
+ },
+ {
+  "cat": "exact",
+  "q": "Sergej Jurjevitj KUZOVLEV",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3931.41"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Sergej Jurjevitj KUZOVLEV"
+ },
+ {
+  "cat": "exact",
+  "q": "VORA, Dhwani Nisarg",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "58728"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC VORA, Dhwani Nisarg"
+ },
+ {
+  "cat": "exact",
+  "q": "Mohamed Yahia Mu'la",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0149"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohamed Yahia Mu'la"
+ },
+ {
+  "cat": "exact",
+  "q": "Yong Nam JONG",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9430.18"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JONG, Yong Nam"
+ },
+ {
+  "cat": "exact",
+  "q": "Ghul Mohammad",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AFG0015"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Haji Ghul Mohammad"
+ },
+ {
+  "cat": "exact",
+  "q": "Al-Qaida na Indijskom potkontinentu (AQIS)",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.6874.59"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Al-Qaida na Indijskom potkontinentu (AQIS)"
+ },
+ {
+  "cat": "exact",
+  "q": "Pavel Nikolajevič GUSEV",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7860.82"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Pavel Nikolajevič GUSEV"
+ },
+ {
+  "cat": "exact",
+  "q": "SABERIAN, Mohammadamin",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47398"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SABERIAN, Mohammadamin"
+ },
+ {
+  "cat": "exact",
+  "q": "Roman Viktorovich PTITSYN",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0679"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PTITSYN, Roman Viktorovich"
+ },
+ {
+  "cat": "exact",
+  "q": "Venäjän federaation keskusvaalilautakunta",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8813.28"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Venäjän federaation keskusvaalilautakunta"
+ },
+ {
+  "cat": "exact",
+  "q": "Sheikh Hassan Dahir Aweys",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0194"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALI, Sheikh Hassan Dahir Aweys"
+ },
+ {
+  "cat": "exact",
+  "q": "CHOLSAN TRADING COMPANY",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30082"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CHOLSAN TRADING COMPANY"
+ },
+ {
+  "cat": "exact",
+  "q": "Othman al-Ghamdi",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.292"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-GHAMDI, Othman"
+ },
+ {
+  "cat": "exact",
+  "q": "Mojtaba MOSTAF",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9615.93"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MOSTAF, Mojtaba"
+ },
+ {
+  "cat": "exact",
+  "q": "JAMIYYA ASRIYYA",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "19679"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JAMIYYA ASRIYYA"
+ },
+ {
+  "cat": "exact",
+  "q": "Oleg Anatoljevitj EJBATOV",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7491.49"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Oleg Anatoljevitj EJBATOV"
+ },
+ {
+  "cat": "exact",
+  "q": "AMIRI, Mehdi",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "41196"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AMIRI, Mehdi"
+ },
+ {
+  "cat": "exact",
+  "q": "OJSC Almazny Mir",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS2069"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK OJSC Almazny Mir"
+ },
+ {
+  "cat": "exact",
+  "q": "Společnost s ručením omezeným NTTS \"VULKAN\"",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.10367.62"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Společnost s ručením omezeným NTTS \"VULKAN\""
+ },
+ {
+  "cat": "exact",
+  "q": "Kwang Chol PYON",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9445.79"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PYON, Kwang Chol"
+ },
+ {
+  "cat": "exact",
+  "q": "UNION ELECTION COMMISSION",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "40656"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC UNION ELECTION COMMISSION"
+ },
+ {
+  "cat": "exact",
+  "q": "El Shafee Elsheikh",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.4020.3"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ELSHEIKH, El Shafee"
+ },
+ {
+  "cat": "exact",
+  "q": "Khazalbek Bakhtibekovich Atabekau",
+  "expect": true,
+  "entry": [
+   "UK",
+   "GHR0053"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Khazalbek Bakhtibekovich Atabekau"
+ },
+ {
+  "cat": "exact",
+  "q": "ESTRELLA INTEGRATED FZE",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3199"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK ESTRELLA INTEGRATED FZE"
+ },
+ {
+  "cat": "exact",
+  "q": "Ami Kusoman",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.1527.65"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Ami Kusoman"
+ },
+ {
+  "cat": "exact",
+  "q": "NEW SUN INVESTMENTS PRIVATE LIMITED",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44475"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NEW SUN INVESTMENTS"
+ },
+ {
+  "cat": "exact",
+  "q": "LOU TRADING AND INVESTMENT CO LTD",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "27589"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LOU TRADING AND INVESTMENT COMPANY LIMITED"
+ },
+ {
+  "cat": "exact",
+  "q": "NATIONAL IRANIAN COPPER INDUSTRIES COMPANY",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28293"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NATIONAL IRANIAN COPPER INDUSTRIES COMPANY"
+ },
+ {
+  "cat": "exact",
+  "q": "Ghiath FAYAD",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2617.30"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Ghiath Fayad"
+ },
+ {
+  "cat": "exact",
+  "q": "SAID, Salim Ahmed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "54401"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SAID, Salim Ahmed"
+ },
+ {
+  "cat": "exact",
+  "q": "Forces Democratiques De Liberation Du Rwanda",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3673.80"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC FORCES DEMOCRATIQUES DE LIBERATION DU RWANDA"
+ },
+ {
+  "cat": "exact",
+  "q": "Dawood Ibrahim Memon",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3510.20"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Dawood Ibrahim Memon"
+ },
+ {
+  "cat": "exact",
+  "q": "CLOUD COMPUTING INTERNATIONAL HONG KONG LIMITED",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52600"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CLOUD COMPUTING INTERNATIONAL HONG KONG LIMITED"
+ },
+ {
+  "cat": "exact",
+  "q": "Maksim Evgenyevich IVANOV",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7274.90"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Maksim Evgenyevich IVANOV"
+ },
+ {
+  "cat": "exact",
+  "q": "Miroslav Yureyevich Pohorielov",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0053"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Miroslav Yureyevich Pohorielov"
+ },
+ {
+  "cat": "exact",
+  "q": "sociedad anónima MZIK",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11383.89"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU sociedad anónima MZIK"
+ },
+ {
+  "cat": "exact",
+  "q": "Vladimir Rudolfovich SOLOVYOV",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0704"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Vladimir Rudolfovich SOLOVYOV"
+ },
+ {
+  "cat": "exact",
+  "q": "MIR-HEJAZI RUHANI, Ali Asqar",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "15991"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MIR-HEJAZI RUHANI, Ali Asqar"
+ },
+ {
+  "cat": "exact",
+  "q": "PISHGAM ELECTRONIC SAFEH COMPANY",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44782"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PISHGAM ELECTRONIC SAFEH COMPANY"
+ },
+ {
+  "cat": "exact",
+  "q": "OAF, Awad Mohamed Ahmed Ibn",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "10155"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OAF, Awad Mohamed Ahmed Ibn"
+ },
+ {
+  "cat": "exact",
+  "q": "EP-CFM",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "25519"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC EP-CFM"
+ },
+ {
+  "cat": "exact",
+  "q": "AL-HARAMAIN (AFGHANISTAN BRANCH)",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0017"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-HARAMAIN : AFGHANISTAN BRANCH"
+ },
+ {
+  "cat": "exact",
+  "q": "NOORZAI, Mullah Mad Aman Ustad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "12798"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NOORZAI, Mullah Mad Aman Ustad"
+ },
+ {
+  "cat": "exact",
+  "q": "Natalia Mikalaeuna Eismont",
+  "expect": true,
+  "entry": [
+   "UK",
+   "BEL0059"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Natalia Mikalaeuna Eismont"
+ },
+ {
+  "cat": "exact",
+  "q": "FATER INSTITUTE",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0230"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC FATER ENGINEERING INSTITUTE"
+ },
+ {
+  "cat": "exact",
+  "q": "CHAALAN, Abdul Nur Ali",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "17160"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CHAALAN, Abdul Nur Ali"
+ },
+ {
+  "cat": "exact",
+  "q": "48 TSNII SERGIEV POSAD",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "48849"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC 48 TSNII SERGIEV POSAD"
+ },
+ {
+  "cat": "exact",
+  "q": "RASHNIKOV, Victor",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "37996"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RASHNIKOV, Victor"
+ },
+ {
+  "cat": "exact",
+  "q": "Irina Leontievna DIANOVA",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1239"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Irina Leontievna DIANOVA"
+ },
+ {
+  "cat": "exact",
+  "q": "Hassane Mahad Omar",
+  "expect": true,
+  "entry": [
+   "UN",
+   "SOi.009"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Hassane Mahad Omar"
+ },
+ {
+  "cat": "exact",
+  "q": "Samir DABUL",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3956.62"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DABUL, Samir"
+ },
+ {
+  "cat": "exact",
+  "q": "KHOVANSKAYA, Galina Petrovna",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35474"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHOVANSKAYA, Galina Petrovna"
+ },
+ {
+  "cat": "exact",
+  "q": "Ghazqan Kheir Bek",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3815.31"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Ghazqan Kheir Bek"
+ },
+ {
+  "cat": "exact",
+  "q": "ELTECH COMPONENT LLC",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3496"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK ELTECH Component"
+ },
+ {
+  "cat": "exact",
+  "q": "Special Industries Section",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.1779.27"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Special Industries Section"
+ },
+ {
+  "cat": "exact",
+  "q": "Okolu Salim",
+  "expect": true,
+  "entry": [
+   "UN",
+   "CFi.011"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SALIM, Okolu"
+ },
+ {
+  "cat": "exact",
+  "q": "SOUTH WEALTH RESOURCES COMPANY",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "26861"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SOUTH WEALTH RESOURCES COMPANY"
+ },
+ {
+  "cat": "exact",
+  "q": "JSCB TRANSSTROYBANK",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3079"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK JSCB TRANSSTROYBANK"
+ },
+ {
+  "cat": "exact",
+  "q": "KORYO BANK",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "20572"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KORYO BANK"
+ },
+ {
+  "cat": "exact",
+  "q": "Andrey Konstantinovich ISAEV",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0400"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ISAEV, Andrey Konstantinovich"
+ },
+ {
+  "cat": "exact",
+  "q": "Muhammad Khalid Hassan",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2912.3"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HASSAN, Muhammad Khalid"
+ },
+ {
+  "cat": "exact",
+  "q": "KALLAS, Muhammad Al-Mukhtar",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "20562"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KALLAS, Muhammad Al-Mukhtar"
+ },
+ {
+  "cat": "exact",
+  "q": "Olga Borisovna Lubimova",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1938"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Olga Borisovna Lubimova"
+ },
+ {
+  "cat": "exact",
+  "q": "AL SAFA",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "56920"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL SAFA"
+ },
+ {
+  "cat": "exact",
+  "q": "TAMOZHENNAYA KARTA",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "34502"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TAMOZHENNAYA KARTA"
+ },
+ {
+  "cat": "exact",
+  "q": "Haji Muhammad Qasim Sarafi",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3626.67"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HAJI MUHAMMAD QASIM SARAFI"
+ },
+ {
+  "cat": "exact",
+  "q": "MOLCHANOV, Grigoriy Viktorovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "23957"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MOLCHANOV, Grigoriy Viktorovich"
+ },
+ {
+  "cat": "exact",
+  "q": "SWISS MANAGEMENT SERVICES SARL",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "16119"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SWISS MANAGEMENT SERVICES SARL"
+ },
+ {
+  "cat": "exact",
+  "q": "JSC AGAT - Electromechanical Plant",
+  "expect": true,
+  "entry": [
+   "UK",
+   "BEL0109"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AGAT-ELECTROMECHANICAL PLANT"
+ },
+ {
+  "cat": "exact",
+  "q": "AL-MOHANDAS, Abu-Mahdi",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11461"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-MOHANDAS, Abu-Mahdi"
+ },
+ {
+  "cat": "exact",
+  "q": "Sergey Alekseevich Kalinousky",
+  "expect": true,
+  "entry": [
+   "UK",
+   "BEL0038"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Sergey Alekseevich Kalinousky"
+ },
+ {
+  "cat": "exact",
+  "q": "LIMITED LIABILITY COMPANY VOLGA DNEPR MOSCOW",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50278"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY VOLGA DNEPR MOSCOW"
+ },
+ {
+  "cat": "exact",
+  "q": "LIMITED LIABILITY COMPANY HS INVESTMENTS",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47967"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY HS INVESTMENTS"
+ },
+ {
+  "cat": "exact",
+  "q": "MOHAMMAD SALIM HAQQANI",
+  "expect": true,
+  "entry": [
+   "UN",
+   "TAi.079"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN MOHAMMAD SALIM HAQQANI"
+ },
+ {
+  "cat": "exact",
+  "q": "ABDELGHAFFAR, Haidar H.",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "51050"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ABDELGHAFFAR, Haidar H."
+ },
+ {
+  "cat": "exact",
+  "q": "OOO SIDAS PLUS",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3766"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK SIDAS PLUS LLC"
+ },
+ {
+  "cat": "exact",
+  "q": "Ługańska Unia Gospodarcza",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2968.89"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Ługańska Unia Gospodarcza"
+ },
+ {
+  "cat": "exact",
+  "q": "SAKSOUK EXCHANGE AND MONEY TRANSFER COMPANY",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "25059"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SAKSOUK EXCHANGE AND MONEY TRANSFER COMPANY"
+ },
+ {
+  "cat": "exact",
+  "q": "SHARIFI, Shima",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "58266"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHARIFI, Shima"
+ },
+ {
+  "cat": "exact",
+  "q": "Nicaraguas nationale politi",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.6819.46"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Nicaraguas nationale politi"
+ },
+ {
+  "cat": "exact",
+  "q": "VEGA STAR SHIP MANAGEMENT",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "55660"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC VEGA STAR SHIP MANAGEMENT"
+ },
+ {
+  "cat": "exact",
+  "q": "ABSOLUT TRADE LTD",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3053"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK ABSOLUT TRADE LLC"
+ },
+ {
+  "cat": "exact",
+  "q": "BANK KESHAVARZI IRAN",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "4639"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BANK KESHAVARZI IRAN"
+ },
+ {
+  "cat": "exact",
+  "q": "GOODWILL CHARITABLE ORGANIZATION, INC.",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "10413"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GOODWILL CHARITABLE ORGANIZATION, INC."
+ },
+ {
+  "cat": "exact",
+  "q": "KANG, Phyong Guk",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "37656"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KANG, Phyong Guk"
+ },
+ {
+  "cat": "exact",
+  "q": "Pooya Wave Co.",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0099"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Pooya Wave Co."
+ },
+ {
+  "cat": "exact",
+  "q": "Tahir Jalil Habbouch Al-Tikriti",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.120.33"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Tahir Jalil Habbouch Al-Tikriti"
+ },
+ {
+  "cat": "exact",
+  "q": "SPARTA IV",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "37029"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SPARTA IV"
+ },
+ {
+  "cat": "exact",
+  "q": "KIM KYONG OK",
+  "expect": true,
+  "entry": [
+   "UK",
+   "DPR0231"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KIM, Kyong Ok"
+ },
+ {
+  "cat": "exact",
+  "q": "Limited Liability Company OZON Bank",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.14482.63"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK LIMITED LIABILITY COMPANY \"OZON BANK\""
+ },
+ {
+  "cat": "exact",
+  "q": "Andrei Viktorovich LITSOEV",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8045.55"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Andrei Viktorovich LITSOEV"
+ },
+ {
+  "cat": "exact",
+  "q": "V LINK AVIATION MANAGEMENT FZCO",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "51221"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC V LINK AVIATION MANAGEMENT FZCO"
+ },
+ {
+  "cat": "exact",
+  "q": "PATRUSHEV, Nikolai",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "24309"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PATRUSHEV, Nikolai"
+ },
+ {
+  "cat": "exact",
+  "q": "NERIA'S FARM OUTPOST",
+  "expect": true,
+  "entry": [
+   "UK",
+   "GHR0157"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK NERIA'S FARM OUTPOST"
+ },
+ {
+  "cat": "exact",
+  "q": "NPP Aerosila PAO",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12619.24"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU NPP Aerosila PAO"
+ },
+ {
+  "cat": "exact",
+  "q": "IMO 9319404 (AVACHA)",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3746"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK IMO 9319404 (AVACHA)"
+ },
+ {
+  "cat": "exact",
+  "q": "Khald AL-TAWEEL",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2616.65"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Khald AL-TAWEEL"
+ },
+ {
+  "cat": "exact",
+  "q": "CORREA SALAS, Euclides",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30266"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CORREA SALAS, Euclides"
+ },
+ {
+  "cat": "exact",
+  "q": "LLC NPO ENERGETIC ELECTRONICS",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3770"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK LLC NPO ENERGETIC ELECTRONICS"
+ },
+ {
+  "cat": "exact",
+  "q": "LLC METALLKOMPLEKT",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3704"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK LLC METALLKOMPLEKT"
+ },
+ {
+  "cat": "exact",
+  "q": "GOLD SOLUTION OU",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47610"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GOLD SOLUTION OU"
+ },
+ {
+  "cat": "exact",
+  "q": "TANIDEH, Hossein",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "15147"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TANIDEH, Hossein"
+ },
+ {
+  "cat": "exact",
+  "q": "Obaid Ullah Akhund",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.417.78"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Obaid Ullah Akhund"
+ },
+ {
+  "cat": "exact",
+  "q": "CCC INC",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "59093"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CCC INC"
+ },
+ {
+  "cat": "exact",
+  "q": "NPP ISTOCHNIK",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "46445"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NPP ISTOCHNIK"
+ },
+ {
+  "cat": "exact",
+  "q": "Ye Win Oo",
+  "expect": true,
+  "entry": [
+   "UK",
+   "MYA0023"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OO, Ye Win"
+ },
+ {
+  "cat": "exact",
+  "q": "PHOENIX LINES S.R.O.",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "48390"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PHOENIX LINES S.R.O."
+ },
+ {
+  "cat": "exact",
+  "q": "ILYUSHCHANKA, Aliaksandr Fedaravich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50288"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ILYUSHCHANKA, Aliaksandr Fedaravich"
+ },
+ {
+  "cat": "exact",
+  "q": "Partido Comunista de las Filipinas",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3558.35"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Partido Comunista de las Filipinas"
+ },
+ {
+  "cat": "exact",
+  "q": "ALMARWANI, Eshaq Abdulmalek Abdullah",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52918"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALMARWANI, Eshaq Abdulmalek Abdullah"
+ },
+ {
+  "cat": "exact",
+  "q": "Luna Al Chebil",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0377"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Luna Al Chebil"
+ },
+ {
+  "cat": "exact",
+  "q": "SKB ELEKTROTEKHNICHESKOGO PRIBOROSTROENIYA",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49293"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SKB ELEKTROTEKHNICHESKOGO PRIBOROSTROENIYA"
+ },
+ {
+  "cat": "exact",
+  "q": "Sergei Chemezov",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.278.61"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CHEMEZOV, Sergei"
+ },
+ {
+  "cat": "exact",
+  "q": "National Iranian Gas Company",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13567.44"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK National Iranian Gas Company"
+ },
+ {
+  "cat": "exact",
+  "q": "BCI TECHNOLOGIES C.A.",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44521"
+  ],
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BCI TECHNOLOGIES C.A."
+ },
+ {
+  "cat": "variant",
+  "q": "abdelmalek droukdel",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "10612"
+  ],
+  "from": "ABDELMALEK, Droukdel",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DROUKDEL, Abdelmalek"
+ },
+ {
+  "cat": "variant",
+  "q": "ммс”) производственное научно radar предприятие mms “радар (акционерное общество",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11374.22"
+  ],
+  "from": "Radar MMS (Акционерное общество научно-производственное предприятие “РАДАР ММС”)",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RADAR MMS NPP"
+ },
+ {
+  "cat": "variant",
+  "q": "north air",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50334"
+  ],
+  "from": "NORTH AIR",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NORTH AIR"
+ },
+ {
+  "cat": "variant",
+  "q": "kim il su",
+  "expect": true,
+  "entry": [
+   "UK",
+   "DPR0022"
+  ],
+  "from": "Il-Su Kim",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KIM, Su Il"
+ },
+ {
+  "cat": "variant",
+  "q": "islamic haramein foundation al",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "8109"
+  ],
+  "from": "AL-HARAMEIN ISLAMIC FOUNDATION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-HARAMEIN ISLAMIC FOUNDATION"
+ },
+ {
+  "cat": "variant",
+  "q": "reza muhammad naserzadeh",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47248"
+  ],
+  "from": "NASERZADEH, Muhammad Reza",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NASERZADEH, Muhammad Reza"
+ },
+ {
+  "cat": "variant",
+  "q": "keji gongsi lianhe haili youxian beijing",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "9750"
+  ],
+  "from": "BEIJING HAILI LIANHE KEJI YOUXIAN GONGSI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BEIJING HAILI LIANHE KEJI YOUXIAN GONGSI"
+ },
+ {
+  "cat": "variant",
+  "q": "julio nhate ltd",
+  "expect": true,
+  "entry": [
+   "UK",
+   "GUB0027"
+  ],
+  "from": "JULIO NHATE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN JÚLIO NHATE"
+ },
+ {
+  "cat": "variant",
+  "q": "miht corporation jsc",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11246.7"
+  ],
+  "from": "JSC Corporation MIHT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JSC CORPORATION MIHT"
+ },
+ {
+  "cat": "variant",
+  "q": "yihia mu'la muhammad",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3037.49"
+  ],
+  "from": "Muhammad Yihia MU'LA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Muhammad Yihia Mu'la"
+ },
+ {
+  "cat": "variant",
+  "q": "qaida al",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0027"
+  ],
+  "from": "AL-QAIDA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL QAIDA"
+ },
+ {
+  "cat": "variant",
+  "q": "freij fahed al jasem",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3586.11"
+  ],
+  "from": "Fahed Jasem AL-FREIJ",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Fahed Jasem AL-FREIJ"
+ },
+ {
+  "cat": "variant",
+  "q": "company ltd ural metal processing",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49185"
+  ],
+  "from": "URAL METAL PROCESSING COMPANY LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC URAL METAL PROCESSING COMPANY LTD"
+ },
+ {
+  "cat": "variant",
+  "q": "marwan 'issa",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "27316"
+  ],
+  "from": "'ISSA, Marwan",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ISSA, Marwan"
+ },
+ {
+  "cat": "variant",
+  "q": "venayagamoorthy puvaneswaran",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52309"
+  ],
+  "from": "VENAYAGAMOORTHY, Puvaneswaran",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC VENAYAGAMOORTHY, Puvaneswaran"
+ },
+ {
+  "cat": "variant",
+  "q": "mojtaba tehrani",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "26391"
+  ],
+  "from": "TEHRANI, Mojtaba",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TEHRANI, Mojtaba"
+ },
+ {
+  "cat": "variant",
+  "q": "jiao gong",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "42940"
+  ],
+  "from": "GONG, Jiao",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GONG, Jiao"
+ },
+ {
+  "cat": "variant",
+  "q": "peakview industry",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28347"
+  ],
+  "from": "PEAKVIEW INDUSTRY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PEAKVIEW INDUSTRY"
+ },
+ {
+  "cat": "variant",
+  "q": "sinjin general corporation trading ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "55063"
+  ],
+  "from": "SINJIN GENERAL TRADING CORPORATION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SINJIN GENERAL TRADING CORPORATION"
+ },
+ {
+  "cat": "variant",
+  "q": "vabatahtlike donbassi liit ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9425.44"
+  ],
+  "from": "Donbassi vabatahtlike liit",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Donbassi vabatahtlike liit"
+ },
+ {
+  "cat": "variant",
+  "q": "limited company group asia pamchel steel ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28338"
+  ],
+  "from": "PAMCHEL ASIA STEEL GROUP COMPANY LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PAMCHEL ASIA STEEL GROUP COMPANY LIMITED"
+ },
+ {
+  "cat": "variant",
+  "q": "mevlut kar ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "13059"
+  ],
+  "from": "KAR, Mevlut",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KAR, Mevlut"
+ },
+ {
+  "cat": "variant",
+  "q": "husayn muhammad husayn al juaythini",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3336.76"
+  ],
+  "from": "Husayn Muhammad Husayn al-Juaythini",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Husayn Muhammad al-Juaythini"
+ },
+ {
+  "cat": "variant",
+  "q": "qasem soleimani",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "10481"
+  ],
+  "from": "SOLEIMANI, Qasem",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SOLEIMANI, Qasem"
+ },
+ {
+  "cat": "variant",
+  "q": "shahid moyasami complex",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30562"
+  ],
+  "from": "SHAHID MOYASAMI COMPLEX",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHAHID MOYASAMI COMPLEX"
+ },
+ {
+  "cat": "variant",
+  "q": "maiwand beverages limited",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "26099"
+  ],
+  "from": "MAIWAND BEVERAGES LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MAIWAND BEVERAGES LIMITED"
+ },
+ {
+  "cat": "variant",
+  "q": "yasin salim ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.1001.60"
+  ],
+  "from": "Salim Yasin",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC YASIN, Salim"
+ },
+ {
+  "cat": "variant",
+  "q": "nikolaevna olga anufrieva",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0302"
+  ],
+  "from": "Olga Nikolaevna ANUFRIEVA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Olga Nikolaevna ANUFRIEVA"
+ },
+ {
+  "cat": "variant",
+  "q": "abu awn al malizi",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.417"
+  ],
+  "from": "Abu Awn al Malizi",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Abu Awn al Malizi"
+ },
+ {
+  "cat": "variant",
+  "q": "muthana harith dari al",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.278"
+  ],
+  "from": "Muthana Harith Al Dari",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL DARI, Muthana Harith"
+ },
+ {
+  "cat": "variant",
+  "q": "reza ravari",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "46877"
+  ],
+  "from": "RAVARI, Reza",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RAVARI, Reza"
+ },
+ {
+  "cat": "variant",
+  "q": "white pvt ltd beach watersports ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44471"
+  ],
+  "from": "WHITE BEACH WATERSPORTS PVT LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC WHITE BEACH WATERSPORTS"
+ },
+ {
+  "cat": "variant",
+  "q": "poweroy limited investment ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "56584"
+  ],
+  "from": "POWEROY INVESTMENT LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC POWEROY INVESTMENT LIMITED"
+ },
+ {
+  "cat": "variant",
+  "q": "grigoriy viktorovich lepsveridze",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9335.4"
+  ],
+  "from": "Grigoriy Viktorovich LEPSVERIDZE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Grigoriy Viktorovich LEPSVERIDZE"
+ },
+ {
+  "cat": "variant",
+  "q": "jiraatli ghiath ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2896.3"
+  ],
+  "from": "Ghiath JIRAATLI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Ghiath Jiraatli"
+ },
+ {
+  "cat": "variant",
+  "q": "tjereuchin vladimir nikolajevitj",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.10902.16"
+  ],
+  "from": "Vladimir Nikolajevitj TJEREUCHIN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Vladimir Nikolajevitj TJEREUCHIN"
+ },
+ {
+  "cat": "variant",
+  "q": "company arvand petrochemical",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "26818"
+  ],
+  "from": "ARVAND PETROCHEMICAL COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ARVAND PETROCHEMICAL COMPANY"
+ },
+ {
+  "cat": "variant",
+  "q": "badreddine mohamed ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "23675"
+  ],
+  "from": "BADREDDINE, Mohamed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BADREDDINE, Mohamed"
+ },
+ {
+  "cat": "variant",
+  "q": "yon kwang kim ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9426.43"
+  ],
+  "from": "Kwang Yon KIM",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KIM, Kwang Yon"
+ },
+ {
+  "cat": "variant",
+  "q": "development rt business",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "37792"
+  ],
+  "from": "RT-BUSINESS DEVELOPMENT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RT-BUSINESS DEVELOPMENT"
+ },
+ {
+  "cat": "variant",
+  "q": "abu samia",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.184"
+  ],
+  "from": "Abu Samia",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Abu Samia"
+ },
+ {
+  "cat": "variant",
+  "q": "zhuo xinrong",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "33674"
+  ],
+  "from": "ZHUO, Xinrong",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ZHUO, Xinrong"
+ },
+ {
+  "cat": "variant",
+  "q": "saudi arabia isil",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "19889"
+  ],
+  "from": "ISIL-SAUDI ARABIA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ISIL-SAUDI ARABIA"
+ },
+ {
+  "cat": "variant",
+  "q": "djamel mostafa",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0164"
+  ],
+  "from": "Djamel Mostafa",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Mostafa Djamel"
+ },
+ {
+  "cat": "variant",
+  "q": "automation nabbet co mianeh khavar raad",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2537.67"
+  ],
+  "from": "Automation Raad Khavar Mianeh Nabbet Co",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Automation Raad Khavar Mianeh Nabbet Co"
+ },
+ {
+  "cat": "variant",
+  "q": "al (pakistan) haramain foundation",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.994.91"
+  ],
+  "from": "Al-Haramain Foundation (Pakistan)",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN AL-HARAMAIN FOUNDATION (PAKISTAN)"
+ },
+ {
+  "cat": "variant",
+  "q": "hassan daqu muhammad ltd",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0406"
+  ],
+  "from": "Hassan Muhammad DAQU",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Hassan Muhammad DAQU"
+ },
+ {
+  "cat": "variant",
+  "q": "lukashenko dmitry ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "32615"
+  ],
+  "from": "LUKASHENKO, Dmitry",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LUKASHENKO, Dmitry"
+ },
+ {
+  "cat": "variant",
+  "q": "dev sol",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3703.38"
+  ],
+  "from": "Dev Sol",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DEV SOL"
+ },
+ {
+  "cat": "variant",
+  "q": "mohammadi reza azizabadi ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "29831"
+  ],
+  "from": "AZIZABADI, Reza Mohammadi",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AZIZABADI, Reza Mohammadi"
+ },
+ {
+  "cat": "variant",
+  "q": "prisao de qarchak",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9923.91"
+  ],
+  "from": "Prisão de Qarchak",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Prisão de Qarchak"
+ },
+ {
+  "cat": "variant",
+  "q": "mahir al kayna'i yahya",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50079"
+  ],
+  "from": "AL-KAYNA'I, Mahir Yahya",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-KAYNA'I, Mahir Yahya"
+ },
+ {
+  "cat": "variant",
+  "q": "zdriliuk serghiei",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "17301"
+  ],
+  "from": "ZDRILIUK, Serghiei",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ZDRILIUK, Serghiei"
+ },
+ {
+  "cat": "variant",
+  "q": "la establissements industriels (eid) de defense",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0309"
+  ],
+  "from": "Establissements Industriels de la Defense (EID)",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Establissements Industriels de la Defense (EID)"
+ },
+ {
+  "cat": "variant",
+  "q": "fatah tanacs forradalmi",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3502.46"
+  ],
+  "from": "Fatah Forradalmi Tanács",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Fatah Forradalmi Tanács"
+ },
+ {
+  "cat": "variant",
+  "q": "nikolai pavlovits dubovik",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11592.77"
+  ],
+  "from": "Nikolai Pavlovitš DUBOVIK",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Nikolai Pavlovitš DUBOVIK"
+ },
+ {
+  "cat": "variant",
+  "q": "co thinh ltd cuong",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "27688"
+  ],
+  "from": "THINH CUONG CO LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC THINH CUONG COMPANY LIMITED"
+ },
+ {
+  "cat": "variant",
+  "q": "mohammad khalil ibrahim",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "9593"
+  ],
+  "from": "MOHAMMAD, Khalil Ibrahim",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MOHAMMAD, Khalil Ibrahim"
+ },
+ {
+  "cat": "variant",
+  "q": "amir abdullah sahib",
+  "expect": true,
+  "entry": [
+   "UN",
+   "TAi.145"
+  ],
+  "from": "Amir Abdullah Sahib",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ABDULLAH SAHIB, Amir"
+ },
+ {
+  "cat": "variant",
+  "q": "prison qarchak",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28959"
+  ],
+  "from": "QARCHAK PRISON",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC QARCHAK PRISON"
+ },
+ {
+  "cat": "variant",
+  "q": "mohammad kazemi",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "39656"
+  ],
+  "from": "KAZEMI, Mohammad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KAZEMI, Mohammad"
+ },
+ {
+  "cat": "variant",
+  "q": "committee 25 january",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0184"
+  ],
+  "from": "25 January Committee",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK 25 January Committee"
+ },
+ {
+  "cat": "variant",
+  "q": "malek riak reuben rengu",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SSU0004"
+  ],
+  "from": "MALEK REUBEN RIAK RENGU",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RIAK RENGU, Malek Reuben"
+ },
+ {
+  "cat": "variant",
+  "q": "primorye scf",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "45555"
+  ],
+  "from": "SCF PRIMORYE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SCF PRIMORYE"
+ },
+ {
+  "cat": "variant",
+  "q": "company limited shipping elixon ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47804"
+  ],
+  "from": "ELIXON SHIPPING COMPANY LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ELIXON SHIPPING COMPANY LIMITED"
+ },
+ {
+  "cat": "variant",
+  "q": "mihaylavych arkadzyeu uladzimir",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50218"
+  ],
+  "from": "ARKADZYEU, Uladzimir Mihaylavych",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ARKADZYEU, Uladzimir Mihaylavych"
+ },
+ {
+  "cat": "variant",
+  "q": "nelkuli pilota kft. kozpontja megoldasok komplex",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13077.65"
+  ],
+  "from": "Pilóta Nélküli Komplex Megoldások Központja Kft.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Pilóta Nélküli Komplex Megoldások Központja Kft."
+ },
+ {
+  "cat": "variant",
+  "q": "deeb zeitoun mohammed",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0174"
+  ],
+  "from": "Mohammed Deeb Zeitoun",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohammed Deeb Zeitoun"
+ },
+ {
+  "cat": "variant",
+  "q": "anatolyevich surkov mikhail",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3522"
+  ],
+  "from": "Mikhail Anatolyevich SURKOV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mikhail Anatolyevich SURKOV"
+ },
+ {
+  "cat": "variant",
+  "q": "abu yemeni al dhahak ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11380"
+  ],
+  "from": "AL-YEMENI, Abu Dhahak",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-YEMENI, Abu Dhahak"
+ },
+ {
+  "cat": "variant",
+  "q": "jin jang myong ltd",
+  "expect": true,
+  "entry": [
+   "UK",
+   "DPR0200"
+  ],
+  "from": "Jang Myong-Jin",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JANG, Myong-Jin"
+ },
+ {
+  "cat": "variant",
+  "q": "aleksey malyarevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "40572"
+  ],
+  "from": "MALYAREVICH, Aleksey",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MALYAREVICH, Aleksey"
+ },
+ {
+  "cat": "variant",
+  "q": "jose figuera valdez ramon",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52452"
+  ],
+  "from": "FIGUERA VALDEZ, Jose Ramon",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC FIGUERA VALDEZ, Jose Ramon"
+ },
+ {
+  "cat": "variant",
+  "q": "kosha ismail",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9476.82"
+  ],
+  "from": "Ismail KOSHA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Ismail Kosha"
+ },
+ {
+  "cat": "variant",
+  "q": "ooo solid",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "21105"
+  ],
+  "from": "OOO SOLID",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SOLID LTD"
+ },
+ {
+  "cat": "variant",
+  "q": "madatli anar",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS2532"
+  ],
+  "from": "Anar MADATLI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Anar MADATLI"
+ },
+ {
+  "cat": "variant",
+  "q": "rivera jose bastardo alfredo",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "51260"
+  ],
+  "from": "RIVERA BASTARDO, Jose Alfredo",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RIVERA BASTARDO, Jose Alfredo"
+ },
+ {
+  "cat": "variant",
+  "q": "hirzallah fallah muhammad ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47132"
+  ],
+  "from": "HIRZALLAH, Muhammad Fallah",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HIRZALLAH, Muhammad Fallah"
+ },
+ {
+  "cat": "variant",
+  "q": "royal technologies co. king ltd",
+  "expect": true,
+  "entry": [
+   "UK",
+   "MYA0080"
+  ],
+  "from": "King Royal Technologies Co. Ltd",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK King Royal Technologies"
+ },
+ {
+  "cat": "variant",
+  "q": "farah sarkis nadheera",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0190"
+  ],
+  "from": "Nadheera Farah SARKIS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Nadheera Farah SARKIS"
+ },
+ {
+  "cat": "variant",
+  "q": "kompaniya ao metalloinvest holdingovaya ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "42096"
+  ],
+  "from": "HOLDINGOVAYA KOMPANIYA METALLOINVEST AO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HOLDINGOVAYA KOMPANIYA METALLOINVEST AO"
+ },
+ {
+  "cat": "variant",
+  "q": "investgeoservis ao",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "51531"
+  ],
+  "from": "AO INVESTGEOSERVIS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AO INVESTGEOSERVIS"
+ },
+ {
+  "cat": "variant",
+  "q": "milhem kifah",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3990.82"
+  ],
+  "from": "Kifah Milhem",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MILHEM, Kifah"
+ },
+ {
+  "cat": "variant",
+  "q": "ojsc legmash zakład",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13319.82"
+  ],
+  "from": "zakład Legmash OJSC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU zakład Legmash OJSC"
+ },
+ {
+  "cat": "variant",
+  "q": "rahman al dakhil 'abd al ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "24761"
+  ],
+  "from": "AL-DAKHIL, 'Abd al-Rahman",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-DAKHIL, 'Abd al-Rahman"
+ },
+ {
+  "cat": "variant",
+  "q": "rage ali mohamud ltd",
+  "expect": true,
+  "entry": [
+   "UN",
+   "SOi.021"
+  ],
+  "from": "Ali Mohamud Rage",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Ali Mohamud Rage"
+ },
+ {
+  "cat": "variant",
+  "q": "ahmad habil dellosa ltd",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0293"
+  ],
+  "from": "Habil Ahmad Dellosa",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DELLOSA, Habil Ahmad"
+ },
+ {
+  "cat": "variant",
+  "q": "frolova ivanovna tamara",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7144.77"
+  ],
+  "from": "Tamara Ivanovna FROLOVA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC FROLOVA, Tamara Ivanovna"
+ },
+ {
+  "cat": "variant",
+  "q": "llc bolshaia troika ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11012.86"
+  ],
+  "from": "LLC Bolshaia Troika",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Bolshaia Troika Kft."
+ },
+ {
+  "cat": "variant",
+  "q": "ali dawwa",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2564.78"
+  ],
+  "from": "Ali DAWWA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Ali Dawwa"
+ },
+ {
+  "cat": "variant",
+  "q": "souleymane bi sidi ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28980"
+  ],
+  "from": "BI SIDI, Souleymane",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SOULEYMANE, Bi Sidi"
+ },
+ {
+  "cat": "variant",
+  "q": "ahmadi ltd. new",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "13128"
+  ],
+  "from": "NEW AHMADI LTD.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NEW AHMADI LTD."
+ },
+ {
+  "cat": "variant",
+  "q": "jsc innovation technologies weapons",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "48438"
+  ],
+  "from": "JSC INNOVATION WEAPONS TECHNOLOGIES",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JSC INNOVATION WEAPONS TECHNOLOGIES"
+ },
+ {
+  "cat": "variant",
+  "q": "roodsari mohammad shafi’i",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2177.17"
+  ],
+  "from": "Mohammad Shafi’I ROODSARI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Mohammad Shafi’I ROODSARI"
+ },
+ {
+  "cat": "variant",
+  "q": "nikolajevitj michail kusjakov",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7904.79"
+  ],
+  "from": "Michail Nikolajevitj KUSJAKOV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Michail Nikolajevitj KUSJAKOV"
+ },
+ {
+  "cat": "variant",
+  "q": "company“ potash akciova “belarusian spolecnost",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8280.51"
+  ],
+  "from": "Akciová společnost “Belarusian Potash Company“",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Akciová společnost “Belarusian Potash Company“"
+ },
+ {
+  "cat": "variant",
+  "q": "borisovna dmitrijeva jelena ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2822.39"
+  ],
+  "from": "Jelena Borisovna DMITRIJEVA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Jelena Borisovna DMITRIJEVA"
+ },
+ {
+  "cat": "variant",
+  "q": "tsarev mikhailovich mikhail",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11848.59"
+  ],
+  "from": "Mikhail Mikhailovich TSAREV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TSAREV, Mikhail Mikhailovich"
+ },
+ {
+  "cat": "variant",
+  "q": "\"ametist\"\" \"kb ao",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9732.43"
+  ],
+  "from": "AO \"KB \"AMETIST\"\"",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU AO \"KB \"AMETIST\"\""
+ },
+ {
+  "cat": "variant",
+  "q": "v intendanta mjanmaru/burmi glavnega urad",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9602.30"
+  ],
+  "from": "Urad glavnega intendanta v Mjanmaru/Burmi",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Urad glavnega intendanta v Mjanmaru/Burmi"
+ },
+ {
+  "cat": "variant",
+  "q": "bayaskhalanovich zhamsuyev bair",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36893"
+  ],
+  "from": "ZHAMSUYEV, Bair Bayaskhalanovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ZHAMSUYEV, Bair Bayaskhalanovich"
+ },
+ {
+  "cat": "variant",
+  "q": "verbundwerkstoffinstitut iranisches",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2764.8"
+  ],
+  "from": "Iranisches Verbundwerkstoffinstitut",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Iranisches Verbundwerkstoffinstitut"
+ },
+ {
+  "cat": "variant",
+  "q": "mahmoud mowafi al ramzi ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "17366"
+  ],
+  "from": "AL MOWAFI, Ramzi Mahmoud",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL MOWAFI, Ramzi Mahmoud"
+ },
+ {
+  "cat": "variant",
+  "q": "igor aleksandrovich antropenko",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35545"
+  ],
+  "from": "ANTROPENKO, Igor Aleksandrovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ANTROPENKO, Igor Aleksandrovich"
+ },
+ {
+  "cat": "variant",
+  "q": "essa mohammad akhund",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AFG0047"
+  ],
+  "from": "MOHAMMAD ESSA AKHUND",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN MOHAMMAD ESSA AKHUND"
+ },
+ {
+  "cat": "variant",
+  "q": "co. ware peykasa message ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "15547"
+  ],
+  "from": "PEYKASA MESSAGE-WARE CO.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PEYKASA MESSAGE-WARE CO."
+ },
+ {
+  "cat": "variant",
+  "q": "sami issa",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "13423"
+  ],
+  "from": "ISSA, Sami",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ISSA, Sami"
+ },
+ {
+  "cat": "variant",
+  "q": "aliaksey aleksin ivanavich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "32696"
+  ],
+  "from": "ALEKSIN, Aliaksey Ivanavich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALEKSIN, Aliaksey Ivanavich"
+ },
+ {
+  "cat": "variant",
+  "q": "battalion oplot",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0187"
+  ],
+  "from": "Oplot Battalion",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Oplot Battalion"
+ },
+ {
+  "cat": "variant",
+  "q": "corporation development ojsc north of caucasus",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "18270"
+  ],
+  "from": "DEVELOPMENT CORPORATION OF NORTH CAUCASUS OJSC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DEVELOPMENT CORPORATION OF NORTH CAUCASUS OJSC"
+ },
+ {
+  "cat": "variant",
+  "q": "al masraf zirae al",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3380.0"
+  ],
+  "from": "Al Masraf Al Zirae",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Al Masraf Al Zirae"
+ },
+ {
+  "cat": "variant",
+  "q": "institut oceli vyzkumny ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13763.66"
+  ],
+  "from": "Výzkumný institut oceli",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Výzkumný institut oceli"
+ },
+ {
+  "cat": "variant",
+  "q": "investments co. alphaconnect ltd.",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "55566"
+  ],
+  "from": "ALPHACONNECT INVESTMENTS CO. LTD.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALPHACONNECT INVESTMENTS PTE. LTD."
+ },
+ {
+  "cat": "variant",
+  "q": "mujtaba ali raza",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30520"
+  ],
+  "from": "RAZA, Mujtaba Ali",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RAZA, Mujtaba Ali"
+ },
+ {
+  "cat": "variant",
+  "q": "bank jsc kazakhstan vtb",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "18723"
+  ],
+  "from": "BANK VTB KAZAKHSTAN JSC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BANK VTB KAZAKHSTAN JSC"
+ },
+ {
+  "cat": "variant",
+  "q": "bunkering company toplivo",
+  "expect": true,
+  "entry": [
+   "UK",
+   "DPR0290"
+  ],
+  "from": "Toplivo Bunkering Company",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Toplivo Bunkering Company"
+ },
+ {
+  "cat": "variant",
+  "q": "aleksandr vysokinsky gennadyevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36881"
+  ],
+  "from": "VYSOKINSKY, Aleksandr Gennadyevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC VYSOKINSKY, Aleksandr Gennadyevich"
+ },
+ {
+  "cat": "variant",
+  "q": "lugovoi andrei konstantinovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "21184"
+  ],
+  "from": "LUGOVOI, Andrei Konstantinovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LUGOVOI, Andrei Konstantinovich"
+ },
+ {
+  "cat": "variant",
+  "q": "agha janan",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.358.35"
+  ],
+  "from": "Janan Agha",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN JANAN AGHA"
+ },
+ {
+  "cat": "variant",
+  "q": "radioelectronic 2566 plant repair armament",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12832.84"
+  ],
+  "from": "2566 Radioelectronic Armament Repair Plant",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Joint Stock Company 2566 Radioelectronic Armament Repair Plant"
+ },
+ {
+  "cat": "variant",
+  "q": "hadith al",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0046"
+  ],
+  "from": "Al-Hadith",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-HADITH"
+ },
+ {
+  "cat": "variant",
+  "q": "test ostek",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "42867"
+  ],
+  "from": "OSTEK-TEST",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OSTEK-TEST"
+ },
+ {
+  "cat": "variant",
+  "q": "liability polar company construction company limited",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50160"
+  ],
+  "from": "LIMITED LIABILITY COMPANY POLAR CONSTRUCTION COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY POLAR CONSTRUCTION COMPANY"
+ },
+ {
+  "cat": "variant",
+  "q": "al britani hussain umm",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.360"
+  ],
+  "from": "Umm Hussain al-Britani",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Umm Hussain al-Britani"
+ },
+ {
+  "cat": "variant",
+  "q": "intelligence of directorate cuba of",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57733"
+  ],
+  "from": "DIRECTORATE OF INTELLIGENCE OF CUBA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DIRECTORATE OF INTELLIGENCE OF CUBA"
+ },
+ {
+  "cat": "variant",
+  "q": "masoud kavousi ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57145"
+  ],
+  "from": "KAVOUSI, Masoud",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KAVOUSI, Masoud"
+ },
+ {
+  "cat": "variant",
+  "q": "wal katibat jihad tawhid al",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35335"
+  ],
+  "from": "KATIBAT AL TAWHID WAL JIHAD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KATIBAT AL TAWHID WAL JIHAD"
+ },
+ {
+  "cat": "variant",
+  "q": "nickel sa general",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "3749"
+  ],
+  "from": "GENERAL NICKEL SA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GENERAL NICKEL SA"
+ },
+ {
+  "cat": "variant",
+  "q": "azija isil jugovzhodna",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9572.95"
+  ],
+  "from": "ISIL-jugovzhodna Azija",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU ISIL-jugovzhodna Azija"
+ },
+ {
+  "cat": "variant",
+  "q": "n sistems ltd ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11015.83"
+  ],
+  "from": "N-Sistems LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU N-Sistems Zrt."
+ },
+ {
+  "cat": "variant",
+  "q": "seyyed hosseini abbas",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.10233.53"
+  ],
+  "from": "Seyyed Abbas HOSSEINI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HOSSEINI PARSA, Seyyed Abbas"
+ },
+ {
+  "cat": "variant",
+  "q": "s s atiya a ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "51409"
+  ],
+  "from": "ATIYA S A S",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ATIYA S A S"
+ },
+ {
+  "cat": "variant",
+  "q": "corporation rwinkwavu ltd mining",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57941"
+  ],
+  "from": "RWINKWAVU MINING CORPORATION LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RWINKWAVU MINING CORPORATION LTD"
+ },
+ {
+  "cat": "variant",
+  "q": "vitoldovich yuri shuleyko",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7508.39"
+  ],
+  "from": "Yuri Vitoldovich SHULEYKO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Yuri Vitoldovich SHULEYKO"
+ },
+ {
+  "cat": "variant",
+  "q": "al jumah ahmed",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2645.6"
+  ],
+  "from": "Jumah AL-AHMED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Jumah Al Ahmed"
+ },
+ {
+  "cat": "variant",
+  "q": "economic special yelabuga (sez) zone ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11048.84"
+  ],
+  "from": "Yelabuga special economic zone (SEZ)",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Yelabuga special economic zone (SEZ)"
+ },
+ {
+  "cat": "variant",
+  "q": "waliyatul islamiyah mashriq dawlatul ltd",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0378"
+  ],
+  "from": "Dawlatul Islamiyah Waliyatul Mashriq",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Dawlatul Islamiyah Waliyatul Mashriq"
+ },
+ {
+  "cat": "variant",
+  "q": "livadiya kurort ooo ltd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36322"
+  ],
+  "from": "KURORT LIVADIYA OOO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KURORT LIVADIYA OOO"
+ },
+ {
+  "cat": "variant",
+  "q": "meza yanira olivares alma",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "33960"
+  ],
+  "from": "MEZA OLIVARES, Alma Yanira",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MEZA OLIVARES, Alma Yanira"
+ },
+ {
+  "cat": "variant",
+  "q": "ghuma abd'rabbah",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "9596"
+  ],
+  "from": "ABD'RABBAH, Ghuma",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ABD'RABBAH, Ghuma"
+ },
+ {
+  "cat": "variant",
+  "q": "vladimirovitj viktor gulevitj",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7499.41"
+  ],
+  "from": "Viktor Vladimirovitj GULEVITJ",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Viktor Vladimirovitj GULEVITJ"
+ },
+ {
+  "cat": "variant",
+  "q": "savezna sluzba zatvorska federacije ruske ltd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11617.38"
+  ],
+  "from": "Savezna zatvorska služba Ruske Federacije",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Savezna zatvorska služba Ruske Federacije"
+ },
+ {
+  "cat": "variant",
+  "q": "hamadou kouffa ltd",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0364"
+  ],
+  "from": "Hamadou Kouffa",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KOUFFA, Hamadou"
+ },
+ {
+  "cat": "variant",
+  "q": "general reconnaissance bureau",
+  "expect": true,
+  "entry": [
+   "UN",
+   "KPe.031"
+  ],
+  "from": "RECONNAISSANCE GENERAL BUREAU",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RECONNAISSANCE GENERAL BUREAU"
+ },
+ {
+  "cat": "variant",
+  "q": "lopez arnoldo huerta",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11803"
+  ],
+  "from": "LOPEZ HUERTA, Arnoldo",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LOPEZ HUERTA, Arnoldo"
+ },
+ {
+  "cat": "variant",
+  "q": "andrejevitj andrej zadatjin",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.10134.43"
+  ],
+  "from": "Andrej Andrejevitj ZADATJIN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Andrej Andrejevitj ZADATJIN"
+ },
+ {
+  "cat": "variant",
+  "q": "signaltek ao",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "45040"
+  ],
+  "from": "AO SIGNALTEK",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JSC SIGNALTEK"
+ },
+ {
+  "cat": "variant",
+  "q": "s.a. invesments munsa international",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "19941"
+  ],
+  "from": "MUNSA INTERNATIONAL INVESMENTS S.A.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MUNSA INTERNATIONAL INVESMENTS S.A."
+ },
+ {
+  "cat": "variant",
+  "q": "„vagnerio grupe“",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.6778.46"
+  ],
+  "from": "„Vagnerio grupė“",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU „Vagnerio grupė“"
+ },
+ {
+  "cat": "variant",
+  "q": "vorobyova olesia jurievna",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11613.42"
+  ],
+  "from": "Olesia Jurievna VOROBYOVA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Olesia Jurievna VOROBYOVA"
+ },
+ {
+  "cat": "spelling",
+  "q": "usama al kuni",
+  "expect": true,
+  "entry": [
+   "UK",
+   "LIB0075"
+  ],
+  "from": "Osama al Kuni",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL KUNI, Osama"
+ },
+ {
+  "cat": "spelling",
+  "q": "abdel ghani",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0210"
+  ],
+  "from": "Abdul-Ghani",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Abdul-Ghani"
+ },
+ {
+  "cat": "spelling",
+  "q": "khalif idris aly awad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "31952"
+  ],
+  "from": "KHALIF, Idris Ali 'Awad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHALIF, Idris Ali 'Awad"
+ },
+ {
+  "cat": "spelling",
+  "q": "potapov alexander valeryevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "46774"
+  ],
+  "from": "POTAPOV, Aleksandr Valeryevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC POTAPOV, Aleksandr Valeryevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "maulawi ahmad shah",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3706.30"
+  ],
+  "from": "Maulawi Ahmed Shah",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHAH, Maulawi Ahmed"
+ },
+ {
+  "cat": "spelling",
+  "q": "usama al milad",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.6652.8"
+  ],
+  "from": "Osama al-Milad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-MILAD, Osama"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohammed jibril abdurrahman",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0261"
+  ],
+  "from": "Mohammad Jibril Abdurrahman",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ABDURRAHMAN, Mohammad Jibriel"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergey vladimirovich surovikin",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7379.94"
+  ],
+  "from": "Sergei Vladimirovich SUROVIKIN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Sergei Vladimirovich SUROVIKIN"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexander klimovich kan",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3698"
+  ],
+  "from": "Aleksandr Klimovich KAN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Aleksandr Klimovich KAN"
+ },
+ {
+  "cat": "spelling",
+  "q": "murov yevgeniy alekseyevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "16733"
+  ],
+  "from": "MUROV, Evgeniy Alekseyevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MUROV, Evgeniy Alekseyevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "silayev evgeny vladimirovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "58077"
+  ],
+  "from": "SILAYEV, Yevgeniy Vladimirovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SILAYEV, Yevgeniy Vladimirovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergei nikolaevich menshikov",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1748"
+  ],
+  "from": "Sergey Nikolaevich MENSHIKOV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Sergey Nikolaevich MENSHIKOV"
+ },
+ {
+  "cat": "spelling",
+  "q": "andrei mikhailovich tsedrik",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12161.26"
+  ],
+  "from": "Andrey Mikhailovich TSEDRIK",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Andrey Mikhailovich TSEDRIK"
+ },
+ {
+  "cat": "spelling",
+  "q": "kotkin sergei nikolayevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35654"
+  ],
+  "from": "KOTKIN, Sergey Nikolayevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KOTKIN, Sergey Nikolayevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamad yihya moalla",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3037.49"
+  ],
+  "from": "Mohamed Yihya MOALLA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohammad Yahiya Moalla"
+ },
+ {
+  "cat": "spelling",
+  "q": "ibrahim ahmad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "53913"
+  ],
+  "from": "IBRAHIM, Ahmed",
+  "got": true,
+  "ok": true,
+  "right_entry": false,
+  "hit": "OFAC IBRAHIM, Ayman Ahmad"
+ },
+ {
+  "cat": "spelling",
+  "q": "jassem mohammad zakaria",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0107"
+  ],
+  "from": "Jassem Mohamed Zakaria",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Jassem Mohammad Zakaria"
+ },
+ {
+  "cat": "spelling",
+  "q": "michail borisovich piotrovskii",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.14111.60"
+  ],
+  "from": "Mikhail Borisovich PIOTROVSKII",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Mikhail Borisovich PIOTROVSKII"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamed ishaq akhund",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AFG0079"
+  ],
+  "from": "Mohammad Ishaq AKHUND",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Mohammad Ishaq Akhund born in 1963"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamed hameida saleh",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3436.41"
+  ],
+  "from": "Muhammad Hameida Saleh",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SALEH, Mohammed Abdel-Halim Hemaida"
+ },
+ {
+  "cat": "spelling",
+  "q": "usama zawiyah",
+  "expect": true,
+  "entry": [
+   "UN",
+   "LYi.029"
+  ],
+  "from": "Osama Zawiyah",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Osama Zawiyah"
+ },
+ {
+  "cat": "spelling",
+  "q": "polyakov aleksandr alekseevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "37360"
+  ],
+  "from": "POLYAKOV, Alexander Alekseevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC POLYAKOV, Alexander Alekseevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamad yahiya mu la",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3037.49"
+  ],
+  "from": "Mohammed Yahiya MU'LA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohamed Yahia Mu'la"
+ },
+ {
+  "cat": "spelling",
+  "q": "aladnani muhammed jasim mohammadsadeq",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28697"
+  ],
+  "from": "ALADNANI, Mohammad Jasim Mohammadsadeq",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALADNANI, Mohammad Jasim Mohammadsadeq"
+ },
+ {
+  "cat": "spelling",
+  "q": "al mossalem aly said",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "42193"
+  ],
+  "from": "AL-MOSSALEM, Ali Said",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-MOSSALEM, Ali Said"
+ },
+ {
+  "cat": "spelling",
+  "q": "grib michail vyacheslavovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "31831"
+  ],
+  "from": "GRIB, Mikhail Vyacheslavovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GRIB, Mikhail Vyacheslavovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "bodyako aleksander mikhailovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49428"
+  ],
+  "from": "BODYAKO, Aleksandr Mikhailovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BODYAKO, Aleksandr Mikhailovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "aly al hamud",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3433.49"
+  ],
+  "from": "'Ali al-Hamud",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-'ALI, Hamed"
+ },
+ {
+  "cat": "spelling",
+  "q": "pavlichenko dmitriy valeryevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "9768"
+  ],
+  "from": "PAVLICHENKO, Dmitri Valeryevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PAVLIUCHENKO, Dmitri Valeryevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "qannadi mohamed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "29907"
+  ],
+  "from": "QANNADI, Mohammad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC QANNADI, Mohammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "najm hamad al ahmad",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3771.18"
+  ],
+  "from": "Najm Hamad AL-AHMED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Najm Hamad al Ahmad"
+ },
+ {
+  "cat": "spelling",
+  "q": "muhammed yusuf karim saifullah faiz",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.4701.3"
+  ],
+  "from": "Mohamad Yusuf Karim Saifullah Faiz",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Mohamad Yusuf Karim Saifullah Faiz"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohammed arif qasmani",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0146"
+  ],
+  "from": "Muhammad Arif Qasmani",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC QASMANI, Mohammad Arif"
+ },
+ {
+  "cat": "spelling",
+  "q": "nabokov yury alexandrovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47742"
+  ],
+  "from": "NABOKOV, Yuri Alexandrovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NABOKOV, Iurii Aleksandrovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexander petrovitj petrov",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7816.37"
+  ],
+  "from": "Aleksandr Petrovitj PETROV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Aleksandr Petrovitj PETROV"
+ },
+ {
+  "cat": "spelling",
+  "q": "neklyudov dmitri sergeyevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "17176"
+  ],
+  "from": "NEKLYUDOV, Dmitriy Sergeyevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NEKLYUDOV, Dmitry Sergeyevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "muhammed jabir",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2614.38"
+  ],
+  "from": "Mohammad JABIR",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JABIR, Muhammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "khokhlov andrey vladimirovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "38659"
+  ],
+  "from": "KHOKHLOV, Andrei Vladimirovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHOKHLOV, Andrei Vladimirovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohammed saleh jokar",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2786.37"
+  ],
+  "from": "Mohammad Saleh JOKAR",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohammad Salah Jokar"
+ },
+ {
+  "cat": "spelling",
+  "q": "sheibani mohamed reza raouf",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57594"
+  ],
+  "from": "SHEIBANI, Mohammad Reza Raouf",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHEIBANI, Mohammad Reza Raouf"
+ },
+ {
+  "cat": "spelling",
+  "q": "ibrahim salih mohammad al yacub",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3568.36"
+  ],
+  "from": "Ibrahim Salih Mohamed AL-YACUB",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-YACOUB, Ibrahim Salih Mohammed"
+ },
+ {
+  "cat": "spelling",
+  "q": "azhar abdel rauf",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "12404"
+  ],
+  "from": "AZHAR, Abdul Rauf",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AZHAR, Abdul Rauf"
+ },
+ {
+  "cat": "spelling",
+  "q": "suheil hasan",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0224"
+  ],
+  "from": "Suheil Hassan",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Suheil Hasan"
+ },
+ {
+  "cat": "spelling",
+  "q": "rusanov sergey georgievich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36385"
+  ],
+  "from": "RUSANOV, Sergei Georgievich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RUSANOV, Sergey Georgievich"
+ },
+ {
+  "cat": "spelling",
+  "q": "ibrahim hasan tali assiri",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.291"
+  ],
+  "from": "Ibrahim Hassan Tali Assiri",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ASSIRI, Ibrahim Hassan Tali"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksander vladimirovich korotkiy",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1209"
+  ],
+  "from": "Alexander Vladimirovich KOROTKIY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Alexander Vladimirovich KOROTKIY"
+ },
+ {
+  "cat": "spelling",
+  "q": "firas hasan qaddour",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12353.73"
+  ],
+  "from": "Firas Hassan QADDOUR",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Firas Hassan Qaddour"
+ },
+ {
+  "cat": "spelling",
+  "q": "al zahrani faysal ahmed bin ali",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "19450"
+  ],
+  "from": "AL ZAHRANI, Faysal Ahmad Bin Ali",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL ZAHRANI, Faysal Ahmad Bin Ali"
+ },
+ {
+  "cat": "spelling",
+  "q": "abdel patta escalon abubakar",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.4603.89"
+  ],
+  "from": "Abdul Patta Escalon Abubakar",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ABUBAKAR, Abdul Patta Escalon"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergei georgievich levchenko",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0286"
+  ],
+  "from": "Sergey Georgievich LEVCHENKO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LEVCHENKO, Sergey Georgiyevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexander sergejevitj kamysjov",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8011.55"
+  ],
+  "from": "Aleksandr Sergejevitj KAMYSJOV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Aleksandr Sergejevitj KAMYSJOV"
+ },
+ {
+  "cat": "spelling",
+  "q": "vahidi ahmed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "12060"
+  ],
+  "from": "VAHIDI, Ahmad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC VAHIDI, Ahmad"
+ },
+ {
+  "cat": "spelling",
+  "q": "mahmud mohammad ahmed bahaziq",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.266"
+  ],
+  "from": "MAHMOUD MOHAMMAD AHMED BAHAZIQ",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BAHAZIQ, Mahmoud Mohammad Ahmed"
+ },
+ {
+  "cat": "spelling",
+  "q": "othman ahmad othman al ghamdi",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0283"
+  ],
+  "from": "OTHMAN AHMED OTHMAN AL-GHAMDI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-GHAMDI, Uthman Ahmad Uthman"
+ },
+ {
+  "cat": "spelling",
+  "q": "abdel heq",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0103"
+  ],
+  "from": "Abdul Heq",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HAQ, Abdul"
+ },
+ {
+  "cat": "spelling",
+  "q": "timofeyev alexander yuryevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "23582"
+  ],
+  "from": "TIMOFEYEV, Aleksandr Yuryevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TIMOFEEV, Aleksandr Yurievich"
+ },
+ {
+  "cat": "spelling",
+  "q": "haniyah ismail abdel salah",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "23627"
+  ],
+  "from": "HANIYAH, Ismail Abdul Salah",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HANIYAH, Ismail Abdul Salah"
+ },
+ {
+  "cat": "spelling",
+  "q": "youssef suleiman al ahmed",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2906.56"
+  ],
+  "from": "Yousef Suleiman AL-AHMED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Yousef Suleiman al-Ahmad"
+ },
+ {
+  "cat": "spelling",
+  "q": "taeb hasan",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2791.19"
+  ],
+  "from": "Taeb, Hassan",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TAEB, Hassan"
+ },
+ {
+  "cat": "spelling",
+  "q": "umar uthman mohammed",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0271"
+  ],
+  "from": "Omar Uthman Mohammed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC UTHMAN, Omar Mahmoud"
+ },
+ {
+  "cat": "spelling",
+  "q": "mikhail vladimirovitj struk",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8514.0"
+  ],
+  "from": "Michail Vladimirovitj STRUK",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Michail Vladimirovitj STRUK"
+ },
+ {
+  "cat": "spelling",
+  "q": "ahmad jan kuchi",
+  "expect": true,
+  "entry": [
+   "UN",
+   "TAi.159"
+  ],
+  "from": "Ahmed Jan Kuchi",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KUCHI, Ahmed Jan"
+ },
+ {
+  "cat": "spelling",
+  "q": "al zirjawi karim jafar hassan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "15556"
+  ],
+  "from": "AL-ZIRJAWI, Karim Jafar Hasan",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-ZIRJAWI, Karim Jafar Hasan"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexei vasilievich chepa",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7477.8"
+  ],
+  "from": "Alexey Vasilievich CHEPA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CHEPA, Alexey Vasilievich"
+ },
+ {
+  "cat": "spelling",
+  "q": "awad mohamad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11378"
+  ],
+  "from": "AWAD, Muhammad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AWAD, Muhammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "mayorov alexey petrovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36826"
+  ],
+  "from": "MAYOROV, Alexei Petrovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MAYOROV, Aleksey Petrovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "andrei nikolaevich troshev",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0384"
+  ],
+  "from": "Andrey Nikolaevich Troshev",
+  "got": true,
+  "ok": true,
+  "right_entry": false,
+  "hit": "OFAC TROSHEV, Andrei Nikolaevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "emraan aly",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0373"
+  ],
+  "from": "Emraan Ali",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALI, Emraan"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksander sergeyevich banakh",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1229"
+  ],
+  "from": "Alexander Sergeyevich BANAKH",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Alexander Sergeevich BANAKH"
+ },
+ {
+  "cat": "spelling",
+  "q": "al sunaidar mohamed mohamed abdullah",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "54642"
+  ],
+  "from": "AL SUNAIDAR, Mohammed Mohammed Abdullah",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL SUNAIDAR, Mohammed Mohammed Abdullah"
+ },
+ {
+  "cat": "spelling",
+  "q": "muhammed yahiya mala",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0149"
+  ],
+  "from": "Mohammad Yahiya Mala",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohammad Yahiya Moalla"
+ },
+ {
+  "cat": "spelling",
+  "q": "djaafar abou mohammed",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.1985.1"
+  ],
+  "from": "Djaafar Abou Mohamed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Djaafar Abou Mohamed (جعفر ابو محمد)"
+ },
+ {
+  "cat": "spelling",
+  "q": "al qaeda",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3415.74"
+  ],
+  "from": "Al-Qaida στην Αραβική Χερσόνησο",
+  "got": true,
+  "ok": true,
+  "right_entry": false,
+  "hit": "OFAC AL QAEDA"
+ },
+ {
+  "cat": "spelling",
+  "q": "akbar yunus mohammed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "39577"
+  ],
+  "from": "AKBAR, Yunus Mohamad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AKBAR, Yunus Muhammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "abdullah abdullah ahmad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "6915"
+  ],
+  "from": "ABDULLAH, Abdullah Ahmed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ABDULLAH, Abdullah Ahmed"
+ },
+ {
+  "cat": "spelling",
+  "q": "muhammad salem",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.298"
+  ],
+  "from": "Mohamed Salem",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SALAMI, Mohamad"
+ },
+ {
+  "cat": "spelling",
+  "q": "al hamidawi ahmed muhsin faraj",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28571"
+  ],
+  "from": "AL-HAMIDAWI, Ahmad Muhsin Faraj",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-HAMIDAWI, Ahmad Muhsin Faraj"
+ },
+ {
+  "cat": "spelling",
+  "q": "omar mahmud irhayyim al kubaysi",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.412"
+  ],
+  "from": "UMAR MAHMUD IRHAYYIM AL-KUBAYSI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-KUBAYSI ARHAYM, Umar Mahmud"
+ },
+ {
+  "cat": "spelling",
+  "q": "muhammed gedo hamdan ahmed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57017"
+  ],
+  "from": "MOHAMED, Gedo Hamdan Ahmed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MOHAMED, Gedo Hamdan Ahmed"
+ },
+ {
+  "cat": "spelling",
+  "q": "kurchenko sergey",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "18323"
+  ],
+  "from": "KURCHENKO, Sergei",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KURCHENKO, Sergey Vitalievich"
+ },
+ {
+  "cat": "spelling",
+  "q": "turki sheikh hasan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11743"
+  ],
+  "from": "TURKI, Sheikh Hassan",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TURKI, Sheikh Hassan"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksander wiktorowytsch janukovich",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0229"
+  ],
+  "from": "Alexander Wiktorowytsch Janukovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Alexsandr Wiktorowytsch Janukovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "zaldastanov alexander sergeevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "17318"
+  ],
+  "from": "ZALDASTANOV, Aleksandr Sergeevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ZALDOSTANOV, Alexander Sergeyevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "abdul wadoud abou mossab",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "10612"
+  ],
+  "from": "ABDEL WADOUD, Abou Mossab",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ABDEL WADOUD, Abou Moussaab"
+ },
+ {
+  "cat": "spelling",
+  "q": "al qaeda",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.176.58"
+  ],
+  "from": "Al-Qaida",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL QAEDA"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohammed essa akhund",
+  "expect": true,
+  "entry": [
+   "UN",
+   "TAi.060"
+  ],
+  "from": "MOHAMMAD ESSA AKHUND",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN MOHAMMAD ESSA AKHUND"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksey stepanovich bezzubikov",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8461.33"
+  ],
+  "from": "Alexey Stepanovich BEZZUBIKOV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Alexey Stepanovich BEZZUBIKOV"
+ },
+ {
+  "cat": "spelling",
+  "q": "al qaeda in syria",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8214.70"
+  ],
+  "from": "Al-Qaida in Syria",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-QAIDA IN SYRIA"
+ },
+ {
+  "cat": "spelling",
+  "q": "bagheri mohammed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "27850"
+  ],
+  "from": "BAGHERI, Mohammad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BAGHERI, Mohammed"
+ },
+ {
+  "cat": "spelling",
+  "q": "mahmud ibraheem saeed",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3996.66"
+  ],
+  "from": "Mahmoud Ibraheem Saeed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-SAYYID, Muhammad Ibrahim Habib"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexei yurevich kriakvin",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12178.85"
+  ],
+  "from": "Alexey Yurevich KRIAKVIN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Alexey Yurevich KRIAKVIN"
+ },
+ {
+  "cat": "spelling",
+  "q": "zuraik aly hasan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "12116"
+  ],
+  "from": "ZURAIK, Ali Hasan",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ZREIK, Ali Hassan"
+ },
+ {
+  "cat": "spelling",
+  "q": "bin aly abkar al hasan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "21004"
+  ],
+  "from": "BIN-ALI ABKAR, Al-Hasan",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BIN-ALI ABKAR, Al-Hasan"
+ },
+ {
+  "cat": "spelling",
+  "q": "yuriy sivokonenko",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS0136"
+  ],
+  "from": "Yury SIVOKONENKO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Yuriy SIVOKONENKO"
+ },
+ {
+  "cat": "spelling",
+  "q": "yuriy leanidavich sivakau",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2955.96"
+  ],
+  "from": "Yuri Leanidavich SIVAKAU",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Yury Leanidavich Sivakau"
+ },
+ {
+  "cat": "spelling",
+  "q": "montazerul mahdi mohammed saeed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44778"
+  ],
+  "from": "MONTAZERUL-MAHDI, Mohammad Saeed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MONTAZERUL-MAHDI, Mohammad Saeed"
+ },
+ {
+  "cat": "spelling",
+  "q": "yuriy nikolaevich grekhov",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8483.66"
+  ],
+  "from": "Yuri Nikolaevich GREKHOV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Yuri Nikolaevich GREKHOV"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamad pakpour",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.6135.22"
+  ],
+  "from": "Mohammad PAKPOUR",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PAKPOUR, Mohammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "marvi ahmed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30843"
+  ],
+  "from": "MARVI, Ahmad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MARVI, Ahmad"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergei adolfovich dyachkov",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11703.82"
+  ],
+  "from": "Sergey Adolfovich DYACHKOV",
+  "got": true,
+  "ok": true,
+  "right_entry": false,
+  "hit": "OFAC DYACHKOV, Sergei Adolfovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "muhammad yihya muala",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3037.49"
+  ],
+  "from": "Mohamed Yihya MUALA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Muhammad Yihya Muala"
+ },
+ {
+  "cat": "spelling",
+  "q": "ahmad nazem said",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28163"
+  ],
+  "from": "AHMED, Nazem Said",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AHMAD, Nazem Said"
+ },
+ {
+  "cat": "spelling",
+  "q": "musa rifa i ahmed taha",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "6368"
+  ],
+  "from": "MUSA, Rifa'i Ahmad Taha",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MUSA, Rifa'i Ahmad Taha"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergey dmitrevich simonenko",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7502.45"
+  ],
+  "from": "Sergei Dmitrevich SIMONENKO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Sergei Dmitrevich SIMONENKO"
+ },
+ {
+  "cat": "spelling",
+  "q": "belaouar khalid abou el abass",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0249"
+  ],
+  "from": "Belaouar Khaled Abou El Abass",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Belaouar Khaled Abou El Abass"
+ },
+ {
+  "cat": "spelling",
+  "q": "rashid gholam aly",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "27851"
+  ],
+  "from": "RASHID, Gholam Ali",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RASHID, Gholam Ali"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergei achotovich mndoiants",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1322"
+  ],
+  "from": "Sergey Achotovich MNDOIANTS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Serguey Achotovich MNDOIANTS"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergey ivanovich saenko",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1108"
+  ],
+  "from": "Sergei Ivanovich SAENKO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SAYENKO, Sergey Ivanovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "aly mhanna suleiman",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.10039.29"
+  ],
+  "from": "Ali Mhanna SULEIMAN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Ali Mhanna SULEIMAN"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamed khaled zubedi",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.4963.27"
+  ],
+  "from": "Mohammed Khaled Zubedi",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohammed Khaled Bassam Al-Zubedi"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexei konstantinovich kakhidze",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12593.64"
+  ],
+  "from": "Aleksey Konstantinovich KAKHIDZE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Aleksey Konstantinovich KAKHIDZE"
+ },
+ {
+  "cat": "spelling",
+  "q": "ebrahimi mahmud",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57698"
+  ],
+  "from": "EBRAHIMI, Mahmoud",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC IBRAHIM, Muhammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksei vayts",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8575.7"
+  ],
+  "from": "Alexei VAYTS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Alexei VAYTS"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohammed reza movasaghnia",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0030"
+  ],
+  "from": "Mohammad Reza Movasaghnia",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Mohammad Reza Movasaghnia"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksei veleryevich minin",
+  "expect": true,
+  "entry": [
+   "UK",
+   "CYB0005"
+  ],
+  "from": "Alexei Veleryevich MININ",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MININ, Alexey Valerevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "ahmad abdu abdullah",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "34985"
+  ],
+  "from": "AHMED, Abdu Abdullah",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AHMED, Abdu Abdullah"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohammed bara ahmad rushdi al qatirji",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0375"
+  ],
+  "from": "Muhammad Bara Ahmad Rushdi AL-QATIRJI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Muhammad Bara Ahmad Rushdi AL-QATIRJI"
+ },
+ {
+  "cat": "spelling",
+  "q": "hamid hamad hamid al aly",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2727.93"
+  ],
+  "from": "Hamid Hamad Hamid al-'Ali",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-'ALI, Hamid 'Abdallah"
+ },
+ {
+  "cat": "spelling",
+  "q": "majid vahid mohamad naser",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "39436"
+  ],
+  "from": "MAJID, Vahid Mohammad Naser",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MAJID, Vahid Mohammad Naser"
+ },
+ {
+  "cat": "spelling",
+  "q": "hasan muhammad daqou",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0406"
+  ],
+  "from": "Hassan Muhammad DAQOU",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DAQOU, Hassan Muhammed"
+ },
+ {
+  "cat": "spelling",
+  "q": "dubinsky aleksander",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30063"
+  ],
+  "from": "DUBINSKY, Alexander",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC DUBINSKY, Oleksandr"
+ },
+ {
+  "cat": "spelling",
+  "q": "hir zulkifli abdel",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "7933"
+  ],
+  "from": "HIR, Zulkifli Abdul",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HIR, Zulkifli Abdul"
+ },
+ {
+  "cat": "spelling",
+  "q": "khan hafiz said mohamad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "18619"
+  ],
+  "from": "KHAN, Hafiz Said Muhammad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHAN, Hafiz Said Muhammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "shcherbakov aleksander vladimirovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35478"
+  ],
+  "from": "SHCHERBAKOV, Alexander Vladimirovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHCHERBAKOV, Alexander Vladimirovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "sidi mohammad arhali",
+  "expect": true,
+  "entry": [
+   "UK",
+   "AQD0208"
+  ],
+  "from": "Sidi Mohamed Arhali",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Sidi Mohamed Arhali"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexander sokolov",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "41132"
+  ],
+  "from": "ALEKSANDR SOKOLOV",
+  "got": true,
+  "ok": true,
+  "right_entry": false,
+  "hit": "OFAC SOKOLOV, Alexander Valentinovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "bashar sabawi ibrahim hassan al tikriti",
+  "expect": true,
+  "entry": [
+   "UK",
+   "IRQ0146"
+  ],
+  "from": "BASHAR SABAWI IBRAHIM HASAN AL-TIKRITI",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-TIKRITI, Bashar Sabawi Ibrahim Hasan"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamed dib zaytun",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0174"
+  ],
+  "from": "Muhammad Dib Zaytun",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ZAITOUN, Mohammed Dib"
+ },
+ {
+  "cat": "spelling",
+  "q": "jubayr al rawi fawaz mohammad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "21123"
+  ],
+  "from": "JUBAYR AL-RAWI, Fawaz Muhammad",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JABIR AL-RAWI, Fawaz Muhamed"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksandr pavlovich vasiliev",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.5802.96"
+  ],
+  "from": "Alexander Pavlovich VASILIEV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Alexander Pavlovich Vasiliev"
+ },
+ {
+  "cat": "spelling",
+  "q": "mohamad hasan rahmani",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.675.62"
+  ],
+  "from": "Mohammad Hasan Rahmani",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SALIM, 'Abd al-Rahman Ould Muhammad al-Husayn Ould Muhammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "khanani mohamed javed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "19991"
+  ],
+  "from": "KHANANI, Muhammad Javed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHANANI, Javed Muhammad"
+ },
+ {
+  "cat": "spelling",
+  "q": "abu dharr abdel nabi habiballa ahmmed",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SUD0051"
+  ],
+  "from": "Abu Dharr Abdul Nabi Habiballa AHMMED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AHMMED, Abu Dharr Abdul Nabi Habiballa"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergey vladimirovich aleksandrovskiy",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1768"
+  ],
+  "from": "Sergei Vladimirovich Aleksandrovskiy",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Sergey Vladimirovich Aleksandrovsky"
+ },
+ {
+  "cat": "spelling",
+  "q": "sheikh qari mohammed yaqub",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "15417"
+  ],
+  "from": "SHEIKH, Qari Muhammad Yaqub",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHEIKH, Qari Muhammad Yaqoob"
+ },
+ {
+  "cat": "spelling",
+  "q": "yury innokentevich grigoryev",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7119.68"
+  ],
+  "from": "Yuri Innokentevich GRIGORYEV",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GRIGORYEV, Yuri Innokentyevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "markov andrei pavlovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35679"
+  ],
+  "from": "MARKOV, Andrey Pavlovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MARKOV, Andrey Pavlovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "general aly darassa",
+  "expect": true,
+  "entry": [
+   "UN",
+   "CFi.015"
+  ],
+  "from": "Général Ali Darassa",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN Général Ali Darassa"
+ },
+ {
+  "cat": "spelling",
+  "q": "hasan qaddour",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0413"
+  ],
+  "from": "Hassan Qaddour",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Hassan Kaddour"
+ },
+ {
+  "cat": "spelling",
+  "q": "hani yousif al sebai",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDi.198"
+  ],
+  "from": "Hani Yousef Al-Sebai",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC YUSUF, Hani al-Sayid Al-Sibai"
+ },
+ {
+  "cat": "spelling",
+  "q": "sergey mikhaylovich didenko",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8030.91"
+  ],
+  "from": "Sergei Mikhaylovich DIDENKO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Sergei Mikhaylovich DIDENKO"
+ },
+ {
+  "cat": "spelling",
+  "q": "andrei yurevich chikhanchin",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS1771"
+  ],
+  "from": "Andrey Yurevich Chikhanchin",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Andrey Yurevich Chikhanchin"
+ },
+ {
+  "cat": "spelling",
+  "q": "al ayy mohammed kamal",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "27231"
+  ],
+  "from": "AL-AYY, Muhammad Kamal",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-AYY, Muhammad Kamal"
+ },
+ {
+  "cat": "spelling",
+  "q": "alexander jevsejevitj chinsjtejn",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.7473.12"
+  ],
+  "from": "Aleksandr Jevsejevitj CHINSJTEJN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Aleksandr Jevsejevitj CHINSJTEJN"
+ },
+ {
+  "cat": "spelling",
+  "q": "khafajah jamil mohammad",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "53198"
+  ],
+  "from": "KHAFAJAH, Jamil Mohammed",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KHAFAJAH, Jamil Mohammed"
+ },
+ {
+  "cat": "spelling",
+  "q": "omelnitskii sergei sergeevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50663"
+  ],
+  "from": "OMELNITSKII, Sergey Sergeevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OMELNITSKII, Sergey Sergeevich"
+ },
+ {
+  "cat": "spelling",
+  "q": "mira serda alexander khoseluisovich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "53076"
+  ],
+  "from": "MIRA SERDA, Aleksandr Khoseluisovich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MIRA SERDA, Aleksandr Khoseluisovich"
+ },
+ {
+  "cat": "spelling",
+  "q": "organizacao de usama bin laden",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.176.58"
+  ],
+  "from": "Organização de Osama bin Laden",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU organizace Usámy Bin Ládina"
+ },
+ {
+  "cat": "spelling",
+  "q": "aleksandr mikhailovich aliashkevich",
+  "expect": true,
+  "entry": [
+   "UK",
+   "BEL0016"
+  ],
+  "from": "Alexander Mikhailovich ALIASHKEVICH",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Aliaksandr Mikhailavich ALIASHKEVICH"
+ },
+ {
+  "cat": "spelling",
+  "q": "cherevko sergei nikolaevich",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "39215"
+  ],
+  "from": "CHEREVKO, Sergey Nikolaevich",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CHEREVKO, Sergey Nikolaevich"
+ },
+ {
+  "cat": "short_name",
+  "q": "al raya for media production",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "16475"
+  ],
+  "from": "AL-RAYA ESTABLISHMENT FOR MEDIA PRODUCTION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-RAYA ESTABLISHMENT FOR MEDIA PRODUCTION"
+ },
+ {
+  "cat": "short_name",
+  "q": "assa",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13722.94"
+  ],
+  "from": "Assa Company Ltd",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Assa Corporation"
+ },
+ {
+  "cat": "short_name",
+  "q": "timer",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50610"
+  ],
+  "from": "TIMER BANK JOINT-STOCK COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TIMER BANK, AO"
+ },
+ {
+  "cat": "short_name",
+  "q": "forteza",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3794"
+  ],
+  "from": "FORTEZA TRADING DMCC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK FORTEZA TRADING DMCC"
+ },
+ {
+  "cat": "short_name",
+  "q": "siavash nourian",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49669"
+  ],
+  "from": "SIAVASH NOURIAN AND CO. EXCHANGE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NOURIAN, Siavash"
+ },
+ {
+  "cat": "short_name",
+  "q": "technodinamika",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS2921"
+  ],
+  "from": "Joint Stock Company Technodinamika",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK JSC TECHNODINAMIKA"
+ },
+ {
+  "cat": "short_name",
+  "q": "bellosom",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11401"
+  ],
+  "from": "BELLOSOM ENTERPRISE, INC.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BELLOSOM ENTERPRISE, INC."
+ },
+ {
+  "cat": "short_name",
+  "q": "tulun",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "48586"
+  ],
+  "from": "TULUN INTERNATIONAL HOLDING LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TULUN INTERNATIONAL HOLDING LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "ghadir real time development",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "25946"
+  ],
+  "from": "GHADIR REAL-TIME SYSTEMS DEVELOPMENT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GHADIR REAL-TIME SYSTEMS DEVELOPMENT"
+ },
+ {
+  "cat": "short_name",
+  "q": "analytical marketing chemical",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "48665"
+  ],
+  "from": "ANALYTICAL MARKETING CHEMICAL GROUP",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ANALYTICAL MARKETING CHEMICAL GROUP"
+ },
+ {
+  "cat": "short_name",
+  "q": "intervesp m liability",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13277.83"
+  ],
+  "from": "Intervesp-M Limited Liability Company",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY INTERVESP M"
+ },
+ {
+  "cat": "short_name",
+  "q": "mechanical construction",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "13373"
+  ],
+  "from": "MECHANICAL CONSTRUCTION FACTORY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MECHANICAL CONSTRUCTION FACTORY"
+ },
+ {
+  "cat": "short_name",
+  "q": "vb service",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "40211"
+  ],
+  "from": "VB-SERVICE COMPANY LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC VB-SERVICE LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "rossiya",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "16681"
+  ],
+  "from": "BANK ROSSIYA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BANK ROSSIYA"
+ },
+ {
+  "cat": "short_name",
+  "q": "shen zhong",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.4462.80"
+  ],
+  "from": "SHEN ZHONG INTERNATIONAL SHIPPING",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHEN ZHONG INTERNATIONAL SHPG"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability 2050 additive",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47844"
+  ],
+  "from": "LIMITED LIABILITY COMPANY 2050 ADDITIVE TECHNOLOGIES",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY 2050 ADDITIVE TECHNOLOGIES"
+ },
+ {
+  "cat": "short_name",
+  "q": "transkapitalbank",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.14477.89"
+  ],
+  "from": "Public Joint Stock Company Transkapitalbank",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TRANSKAPITALBANK"
+ },
+ {
+  "cat": "short_name",
+  "q": "bm",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "20002"
+  ],
+  "from": "BM BANK PUBLIC JOINT STOCK COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BM BANK JSC"
+ },
+ {
+  "cat": "short_name",
+  "q": "ryonha machinery",
+  "expect": true,
+  "entry": [
+   "UK",
+   "DPR0161"
+  ],
+  "from": "Ryonha Machinery Corporation",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RYONHA MACHINERY JOINT VENTURE CORPORATION"
+ },
+ {
+  "cat": "short_name",
+  "q": "shandong qiwangda petrochemical",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28363"
+  ],
+  "from": "SHANDONG QIWANGDA GROUP PETROCHEMICAL CO., LTD.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHANDONG QIWANGDA GROUP PETROCHEMICAL CO., LTD."
+ },
+ {
+  "cat": "short_name",
+  "q": "melvale doo beograd",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "28122"
+  ],
+  "from": "MELVALE CORPORATION DOO BEOGRAD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MELVALE CORPORATION DOO BEOGRAD"
+ },
+ {
+  "cat": "short_name",
+  "q": "i sphera",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "48492"
+  ],
+  "from": "I SPHERA JOINT STOCK COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC I SPHERA JOINT STOCK COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "ghadir solar electricity",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "25937"
+  ],
+  "from": "GHADIR SOLAR ELECTRICITY AND ENERGY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GHADIR SOLAR ELECTRICITY AND ENERGY"
+ },
+ {
+  "cat": "short_name",
+  "q": "staut",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "43857"
+  ],
+  "from": "STAUT COMPANY LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC STAUT COMPANY LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "cholsan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30082"
+  ],
+  "from": "CHOLSAN TRADING COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CHOLSAN TRADING COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "al haram foreign",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "25063"
+  ],
+  "from": "AL HARAM FOREIGN EXCHANGE CO. LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL HARAM FOREIGN EXCHANGE CO. LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability itk sistema",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52221"
+  ],
+  "from": "LIMITED LIABILITY COMPANY ITK SISTEMA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY ITK SISTEMA"
+ },
+ {
+  "cat": "short_name",
+  "q": "hennesea",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47212"
+  ],
+  "from": "HENNESEA HOLDINGS LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HENNESEA HOLDINGS LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "obshtestvo s ogranichennoy otvetstvennostyu sakhara",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52090"
+  ],
+  "from": "OBSHTESTVO S OGRANICHENNOY OTVETSTVENNOSTYU SAKHARA PETROLEUM",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OBSHTESTVO S OGRANICHENNOY OTVETSTVENNOSTYU SAKHARA PETROLEUM"
+ },
+ {
+  "cat": "short_name",
+  "q": "imen sanat zaman fara",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "40317"
+  ],
+  "from": "IMEN SANAT ZAMAN FARA COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC IMEN SANAT ZAMAN FARA COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "kingston",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49761"
+  ],
+  "from": "KINGSTON HOLDING",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KINGSTON HOLDING"
+ },
+ {
+  "cat": "short_name",
+  "q": "fajr industrial",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0227"
+  ],
+  "from": "FAJR INDUSTRIAL GROUP",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN FAJR INDUSTRIAL GROUP"
+ },
+ {
+  "cat": "short_name",
+  "q": "korea sungrisan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36297"
+  ],
+  "from": "KOREA SUNGRISAN TRADING CORPORATION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KOREA SUNGRISAN TRADING CORPORATION"
+ },
+ {
+  "cat": "short_name",
+  "q": "alsa",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "56702"
+  ],
+  "from": "ALSA COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALSA COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "ego ego",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9372.77"
+  ],
+  "from": "EGO-HOLDING ('HOLDING COMPANY \"EGO-HOLDING\"')",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU EGO-HOLDING ('HOLDING COMPANY \"EGO-HOLDING\"')"
+ },
+ {
+  "cat": "short_name",
+  "q": "front for albanian unity",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "7679"
+  ],
+  "from": "FRONT FOR ALBANIAN NATIONAL UNITY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC FRONT FOR ALBANIAN NATIONAL UNITY"
+ },
+ {
+  "cat": "short_name",
+  "q": "recaz star",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "59112"
+  ],
+  "from": "RECAZ STAR GENERAL TRADING LLC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RECAZ STAR GENERAL TRADING LLC"
+ },
+ {
+  "cat": "short_name",
+  "q": "irkut aircraft",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35352"
+  ],
+  "from": "IRKUT AIRCRAFT FACTORY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC IRKUT AIRCRAFT FACTORY"
+ },
+ {
+  "cat": "short_name",
+  "q": "caspian projects liability",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36047"
+  ],
+  "from": "CASPIAN ENERGY PROJECTS LIMITED LIABILITY COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CASPIAN ENERGY PROJECTS LIMITED LIABILITY COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "settlement depository nsd",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8373.88"
+  ],
+  "from": "National Settlement Depository (NSD)",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU National Settlement Depository (NSD)"
+ },
+ {
+  "cat": "short_name",
+  "q": "wellbred",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "58432"
+  ],
+  "from": "WELLBRED TRADING DMCC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC WELLBRED INTERNATIONAL LLC"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability decisions 7",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "45951"
+  ],
+  "from": "LIMITED LIABILITY COMPANY INVESTMENT DECISIONS 7",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY INVESTMENT DECISIONS 7"
+ },
+ {
+  "cat": "short_name",
+  "q": "sanam industrial production",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0261"
+  ],
+  "from": "SANAM INDUSTRIAL PRODUCTION GROUP",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK SANAM INDUSTRIAL PRODUCTION GROUP"
+ },
+ {
+  "cat": "short_name",
+  "q": "specialized registrar compass",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS2669"
+  ],
+  "from": "Joint-stock company \"Specialized Registrar COMPASS\"",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Joint-stock company \"Specialized Registrar COMPASS\""
+ },
+ {
+  "cat": "short_name",
+  "q": "avia nord",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "16826"
+  ],
+  "from": "AVIA GROUP NORD LLC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AVIA GROUP NORD LLC"
+ },
+ {
+  "cat": "short_name",
+  "q": "marun sepehr ofogh",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "40764"
+  ],
+  "from": "MARUN SEPEHR OFOGH COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MARUN SEPEHR OFOGH COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "ministry defence",
+  "expect": true,
+  "entry": [
+   "UN",
+   "KPe.054"
+  ],
+  "from": "MINISTRY OF NATIONAL DEFENCE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MINISTRY OF DEFENCE OF BURMA"
+ },
+ {
+  "cat": "short_name",
+  "q": "control instruments",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3489"
+  ],
+  "from": "JSC CONTROL SYSTEMS AND INSTRUMENTS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK JSC CONTROL SYSTEMS AND INSTRUMENTS"
+ },
+ {
+  "cat": "short_name",
+  "q": "monde marine",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52938"
+  ],
+  "from": "LE MONDE MARINE SERVICES LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LE MONDE MARINE SERVICES LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "bpt berlin",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "56390"
+  ],
+  "from": "BPT BERLIN PETROLEUM TRADING GMBH",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BPT BERLIN PETROLEUM TRADING GMBH"
+ },
+ {
+  "cat": "short_name",
+  "q": "irisl",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13631.55"
+  ],
+  "from": "IRISL Shipping Company Limited",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC IRISL"
+ },
+ {
+  "cat": "short_name",
+  "q": "ascotec",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "11608"
+  ],
+  "from": "ASCOTEC HOLDING GMBH",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ASCOTEC GMBH"
+ },
+ {
+  "cat": "short_name",
+  "q": "fanavaran sanat ertebatat",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "45719"
+  ],
+  "from": "FANAVARAN SANAT ERTEBATAT COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC FANAVARAN SANAT ERTEBATAT COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability bvk",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49506"
+  ],
+  "from": "LIMITED LIABILITY COMPANY BVK",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY BVK"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability gaan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "46652"
+  ],
+  "from": "LIMITED LIABILITY COMPANY GAAN CORPORATION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY GAAN CORPORATION"
+ },
+ {
+  "cat": "short_name",
+  "q": "nabco money remittance",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47068"
+  ],
+  "from": "NABCO MONEY EXCHANGE AND REMITTANCE CO.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NABCO MONEY EXCHANGE & REMITTANCE CO."
+ },
+ {
+  "cat": "short_name",
+  "q": "liability torgovyy dom keramaks",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52552"
+  ],
+  "from": "LIMITED LIABILITY COMPANY TORGOVYY DOM KERAMAKS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY TORGOVYY DOM KERAMAKS"
+ },
+ {
+  "cat": "short_name",
+  "q": "start",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47968"
+  ],
+  "from": "JOINT STOCK COMPANY START",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JOINT STOCK COMPANY START"
+ },
+ {
+  "cat": "short_name",
+  "q": "minsk wheel tractor",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "34769"
+  ],
+  "from": "MINSK WHEEL TRACTOR PLANT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MINSK WHEEL TRACTOR PLANT"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability production association kirishinefteorgsintez",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "23568"
+  ],
+  "from": "LIMITED LIABILITY COMPANY PRODUCTION ASSOCIATION KIRISHINEFTEORGSINTEZ",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY PRODUCTION ASSOCIATION KIRISHINEFTEORGSINTEZ"
+ },
+ {
+  "cat": "short_name",
+  "q": "e tose e ta avon",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0305"
+  ],
+  "from": "BANK-E TOSE'E TA'AVON",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BANK-E TOSE'E TA'AVON"
+ },
+ {
+  "cat": "short_name",
+  "q": "metkombank",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "51731"
+  ],
+  "from": "PUBLIC JOINT STOCK COMPANY METKOMBANK",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PUBLIC JOINT STOCK COMPANY METKOMBANK"
+ },
+ {
+  "cat": "short_name",
+  "q": "korea unpha",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "23710"
+  ],
+  "from": "KOREA UNPHA SHIPPING & TRADING",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KOREA UNPHA SHIPPING & TRADING"
+ },
+ {
+  "cat": "short_name",
+  "q": "tian fang",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "40209"
+  ],
+  "from": "TIAN FANG HOLDINGS LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TIAN FANG HOLDINGS LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "yekaterinburg machine building",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.11383.89"
+  ],
+  "from": "Yekaterinburg Machine-Building Plant",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Yekaterinburg Machine-Building Plant"
+ },
+ {
+  "cat": "short_name",
+  "q": "nkunda",
+  "expect": true,
+  "entry": [
+   "UN",
+   "CDi.022"
+  ],
+  "from": "General Nkunda",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC NKUNDA, General"
+ },
+ {
+  "cat": "short_name",
+  "q": "zem",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44289"
+  ],
+  "from": "ZEM HOLDINGS LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ZEM HOLDINGS LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "king royal",
+  "expect": true,
+  "entry": [
+   "UK",
+   "MYA0080"
+  ],
+  "from": "King Royal Technologies",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK King Royal Technologies"
+ },
+ {
+  "cat": "short_name",
+  "q": "al aqsa sinabil",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "7643"
+  ],
+  "from": "AL-AQSA SINABIL ESTABLISHMENT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-AQSA SINABIL ESTABLISHMENT"
+ },
+ {
+  "cat": "short_name",
+  "q": "paekho arts",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "39499"
+  ],
+  "from": "PAEKHO ARTS TRADING COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC PAEKHO ARTS TRADING COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "house esko",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50756"
+  ],
+  "from": "TRADING HOUSE ESKO",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TRADING HOUSE ESKO"
+ },
+ {
+  "cat": "short_name",
+  "q": "rastin khadamat parsian",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "25640"
+  ],
+  "from": "RASTIN KHADAMAT PARSIAN COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RASTIN KHADAMAT PARSIAN COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "lule one",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52170"
+  ],
+  "from": "LULE ONE SERVICES INC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LULE ONE SERVICES INC"
+ },
+ {
+  "cat": "short_name",
+  "q": "kangan petro refining",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52691"
+  ],
+  "from": "KANGAN PETRO REFINING COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KANGAN PETRO REFINING"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability tekhspetskomplekt",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50895"
+  ],
+  "from": "LIMITED LIABILITY COMPANY TEKHSPETSKOMPLEKT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY TEKHSPETSKOMPLEKT"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability farvater",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52189"
+  ],
+  "from": "LIMITED LIABILITY COMPANY FARVATER",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY FARVATER"
+ },
+ {
+  "cat": "short_name",
+  "q": "akkumulyatornaya rigel",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "40319"
+  ],
+  "from": "JSC AKKUMULYATORNAYA COMPANY RIGEL",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JSC AKKUMULYATORNAYA COMPANY RIGEL"
+ },
+ {
+  "cat": "short_name",
+  "q": "rt",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "52596"
+  ],
+  "from": "JOINT STOCK COMPANY RT LOGISTICS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RT-CAPITAL LLC"
+ },
+ {
+  "cat": "short_name",
+  "q": "shenyang geumpungri network",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "55062"
+  ],
+  "from": "SHENYANG GEUMPUNGRI NETWORK TECHNOLOGY CO., LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SHENYANG GEUMPUNGRI NETWORK TECHNOLOGY CO., LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "tehran transport",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30384"
+  ],
+  "from": "TEHRAN INTERNATIONAL TRANSPORT COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TEHRAN INTERNATIONAL TRANSPORT CO"
+ },
+ {
+  "cat": "short_name",
+  "q": "iranian baspar puya",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "56023"
+  ],
+  "from": "IRANIAN BASPAR PUYA COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC IRANIAN BASPAR PUYA COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability elgaugol",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49433"
+  ],
+  "from": "LIMITED LIABILITY COMPANY ELGAUGOL",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY ELGAUGOL"
+ },
+ {
+  "cat": "short_name",
+  "q": "alstone",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "38536"
+  ],
+  "from": "ALSTONE INVESTMENT AG",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALSTONE INVESTMENT AG"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability carbontex",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49170"
+  ],
+  "from": "LIMITED LIABILITY COMPANY CARBONTEX",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY CARBONTEX"
+ },
+ {
+  "cat": "short_name",
+  "q": "bonum cyprus",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "38055"
+  ],
+  "from": "BONUM CAPITAL CYPRUS LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BONUM CAPITAL CYPRUS LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "regional center for laser cjsc",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49181"
+  ],
+  "from": "REGIONAL CENTER FOR LASER TECHNOLOGIES CJSC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC REGIONAL CENTER FOR LASER TECHNOLOGIES CJSC"
+ },
+ {
+  "cat": "short_name",
+  "q": "radioavionika",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "38758"
+  ],
+  "from": "OPEN JOINT STOCK COMPANY RADIOAVIONIKA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC OAO RADIOAVIONIKA"
+ },
+ {
+  "cat": "short_name",
+  "q": "cargo link",
+  "expect": true,
+  "entry": [
+   "UK",
+   "MYA0062"
+  ],
+  "from": "Cargo Link Company Limited",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CARGO LINK PETROLEUM LOGISTICS CO. LTD."
+ },
+ {
+  "cat": "short_name",
+  "q": "kimia part sivan",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.10866.11"
+  ],
+  "from": "Kimia Part Sivan Company",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KIMIA PART SIVAN"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability lukoil perm",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "53647"
+  ],
+  "from": "LIMITED LIABILITY COMPANY LUKOIL PERM",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY LUKOIL PERM"
+ },
+ {
+  "cat": "short_name",
+  "q": "myanmar directorate defense",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.9603.29"
+  ],
+  "from": "Myanmar Directorate of Defense Industries",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Myanmar Directorate of Defense Industries"
+ },
+ {
+  "cat": "short_name",
+  "q": "grodno tobacco neman",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "32678"
+  ],
+  "from": "OJSC GRODNO TOBACCO FACTORY NEMAN",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GRODNO TOBACCO FACTORY NEMAN"
+ },
+ {
+  "cat": "short_name",
+  "q": "korea hyoksin",
+  "expect": true,
+  "entry": [
+   "UK",
+   "DPR0151"
+  ],
+  "from": "KOREA HYOKSIN TRADING CORPORATION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KOREA HYOKSIN TRADING CORPORATION"
+ },
+ {
+  "cat": "short_name",
+  "q": "ceres",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "51354"
+  ],
+  "from": "CERES SHIPPING LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CERES SHIPPING LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "independent insurance",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8393.26"
+  ],
+  "from": "INDEPENDENT INSURANCE GROUP",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC INDEPENDENT INSURANCE GROUP LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability advanta m spb",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50810"
+  ],
+  "from": "LIMITED LIABILITY COMPANY ADVANTA M SPB",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY ADVANTA M SPB"
+ },
+ {
+  "cat": "short_name",
+  "q": "skiathos maritime",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "55640"
+  ],
+  "from": "SKIATHOS MARITIME AND TRADING SA",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SKIATHOS MARITIME AND TRADING SA"
+ },
+ {
+  "cat": "short_name",
+  "q": "alpa l l c",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "55457"
+  ],
+  "from": "ALPA INVESTMENT L.L.C",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALPA INVESTMENT L.L.C"
+ },
+ {
+  "cat": "short_name",
+  "q": "organization for engineering",
+  "expect": true,
+  "entry": [
+   "UK",
+   "SYR0306"
+  ],
+  "from": "(GENERAL) ORGANIZATION FOR ENGINEERING INDUSTRIES",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ORGANIZATION FOR ENGINEERING INDUSTRIES"
+ },
+ {
+  "cat": "short_name",
+  "q": "midax",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3397"
+  ],
+  "from": "MIDAX GROUP LLC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK MIDAX GROUP"
+ },
+ {
+  "cat": "short_name",
+  "q": "iran liquefied natural",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13535.42"
+  ],
+  "from": "Iran Liquefied Natural Gas Co.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Iran Liquefied Natural Gas Co."
+ },
+ {
+  "cat": "short_name",
+  "q": "blanc",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.14624.71"
+  ],
+  "from": "Blanc bank LLC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BLANC BANK LLC"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability firdaws",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36464"
+  ],
+  "from": "LIMITED LIABILITY COMPANY FIRDAWS",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY FIRDAWS"
+ },
+ {
+  "cat": "short_name",
+  "q": "alomqy bros for money",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "20820"
+  ],
+  "from": "ALOMQY & BROS. FOR MONEY EXCHANGE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALOMQY & BROS. FOR MONEY EXCHANGE"
+ },
+ {
+  "cat": "short_name",
+  "q": "korea ryenha machinery j v",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "9527"
+  ],
+  "from": "KOREA RYENHA MACHINERY J/V CORPORATION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KOREA RYENHA MACHINERY J/V CORPORATION"
+ },
+ {
+  "cat": "short_name",
+  "q": "sberbank leasing",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "18709"
+  ],
+  "from": "JOINT STOCK COMPANY SBERBANK LEASING",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CJSC SBERBANK LEASING"
+ },
+ {
+  "cat": "short_name",
+  "q": "al bashair",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "8211"
+  ],
+  "from": "AL-BASHAIR TRADING COMPANY, LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-BASHAIR TRADING COMPANY, LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability nornikel technical",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50162"
+  ],
+  "from": "LIMITED LIABILITY COMPANY NORNIKEL TECHNICAL SERVICES",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY NORNIKEL TECHNICAL SERVICES"
+ },
+ {
+  "cat": "short_name",
+  "q": "realist",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3712"
+  ],
+  "from": "Joint-Stock Company \"Realist Bank\"",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK JSC \"REALIST BANK\""
+ },
+ {
+  "cat": "short_name",
+  "q": "post iran",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13608.44"
+  ],
+  "from": "Post Bank of Iran",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC POST BANK OF IRAN"
+ },
+ {
+  "cat": "short_name",
+  "q": "kugel liability",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "49965"
+  ],
+  "from": "KUGEL LIMITED LIABILITY COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KUGEL LIMITED LIABILITY COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability yup 2",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "46039"
+  ],
+  "from": "LIMITED LIABILITY COMPANY YUP 2",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY YUP 2"
+ },
+ {
+  "cat": "short_name",
+  "q": "al sham al darwish",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.5521.8"
+  ],
+  "from": "Al-Sham and Al-Darwish Company",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL-SHAM AND AL-DARWISH COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "iran shargh leasing",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "16021"
+  ],
+  "from": "IRAN & SHARGH LEASING COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC IRAN & SHARGH LEASING COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "etemad amin invest mobin",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0062"
+  ],
+  "from": "Etemad Amin Invest Company Mobin",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Etemad Amin Invest Co Mobin"
+ },
+ {
+  "cat": "short_name",
+  "q": "karamaad management",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "25903"
+  ],
+  "from": "KARAMAAD SYSTEMS MANAGEMENT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC KARAMAAD SYSTEMS MANAGEMENT"
+ },
+ {
+  "cat": "short_name",
+  "q": "wolf",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "22554"
+  ],
+  "from": "WOLF HOLDING COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC WOLF HOLDING COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "sina development",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "30366"
+  ],
+  "from": "SINA ENERGY DEVELOPMENT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SINA ENERGY DEVELOPMENT"
+ },
+ {
+  "cat": "short_name",
+  "q": "tariq gidar afridi",
+  "expect": true,
+  "entry": [
+   "UN",
+   "QDe.160"
+  ],
+  "from": "TARIQ GIDAR AFRIDI GROUP",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC TARIQ GIDAR AFRIDI GROUP"
+ },
+ {
+  "cat": "short_name",
+  "q": "rafort liability",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "48988"
+  ],
+  "from": "RAFORT LIMITED LIABILITY COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC RAFORT LIMITED LIABILITY COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "liability kismet consulting",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "46728"
+  ],
+  "from": "LIMITED LIABILITY COMPANY KISMET CONSULTING",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC LIMITED LIABILITY COMPANY KISMET CONSULTING"
+ },
+ {
+  "cat": "short_name",
+  "q": "alfa",
+  "expect": true,
+  "entry": [
+   "UK",
+   "IRQ0059"
+  ],
+  "from": "ALFA INVESTMENT AND INTERNATIONAL TRADING",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ALFA-BANK"
+ },
+ {
+  "cat": "short_name",
+  "q": "sahand aluminum parts industrial",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.3976.64"
+  ],
+  "from": "Sahand Aluminum Parts Industrial Company",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SAHAND ALUMINUM PARTS INDUSTRIAL COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "green",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "27165"
+  ],
+  "from": "GREEN INDUSTRIES, LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC GREEN INDUSTRIES, LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "globatek",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47360"
+  ],
+  "from": "JOINT STOCK COMPANY GLOBATEK GROUP",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AO GLOBATEK"
+ },
+ {
+  "cat": "short_name",
+  "q": "swaid sons for",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "32179"
+  ],
+  "from": "SWAID AND SONS FOR EXCHANGE CO.",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SWAID AND SONS FOR EXCHANGE CO."
+ },
+ {
+  "cat": "short_name",
+  "q": "pejman industrial",
+  "expect": true,
+  "entry": [
+   "UK",
+   "INU0404"
+  ],
+  "from": "Pejman Industrial Services Corporation",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UN PEJMAN INDUSTRIAL SERVICES CORPORATION"
+ },
+ {
+  "cat": "short_name",
+  "q": "mirim",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "19576"
+  ],
+  "from": "MIRIM SHIPPING CO LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MIRIM SHIPPING CO LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "a7 agent liability",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3659"
+  ],
+  "from": "\"A7-AGENT\" LIMITED LIABILITY COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC A7 AGENT LIMITED LIABILITY COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "aifory liability",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3611"
+  ],
+  "from": "AIFORY LIMITED LIABILITY COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK AIFORY LIMITED LIABILITY COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "nizhnekamsk all steel tyre",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.8297.13"
+  ],
+  "from": "Nizhnekamsk All-Steel Tyre Plant LLC",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Nizhnekamsk All-Steel Tyre Plant LLC"
+ },
+ {
+  "cat": "short_name",
+  "q": "haegu mgang",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "20574"
+  ],
+  "from": "HAEGU'MGANG TRADING COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HAEGU'MGANG TRADING COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "sayehban sepehre delijan",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "36005"
+  ],
+  "from": "SAYEHBAN SEPEHRE DELIJAN COMPANY",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC SAYEHBAN SEPEHRE DELIJAN COMPANY"
+ },
+ {
+  "cat": "short_name",
+  "q": "ascent",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44249"
+  ],
+  "from": "ASCENT HOLDINGS LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC ASCENT HOLDINGS LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "beijing timingtron",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50426"
+  ],
+  "from": "BEIJING TIMINGTRON CORPORATION",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BEIJING TIMINGTRON CORPORATION"
+ },
+ {
+  "cat": "short_name",
+  "q": "poly science",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13119.64"
+  ],
+  "from": "Poly Science and Technology Corporation",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Poly Science and Technology Corporation"
+ },
+ {
+  "cat": "short_name",
+  "q": "kazan powder",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS2144"
+  ],
+  "from": "Kazan Powder Plant",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "UK Kazan Powder Plant"
+ },
+ {
+  "cat": "short_name",
+  "q": "extensive",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57441"
+  ],
+  "from": "EXTENSIVE SHIPPING LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC EXTENSIVE SHIPPING LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "bs sal offshore",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "26884"
+  ],
+  "from": "BS COMPANY SAL OFFSHORE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC BS COMPANY SAL OFFSHORE"
+ },
+ {
+  "cat": "short_name",
+  "q": "sberbank",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "18744"
+  ],
+  "from": "SBERBANK-FINANCE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JSC SBERBANK"
+ },
+ {
+  "cat": "short_name",
+  "q": "herzallah for money",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "47128"
+  ],
+  "from": "HERZALLAH COMPANY FOR MONEY - EXCHANGE",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HERZALLAH COMPANY FOR MONEY"
+ },
+ {
+  "cat": "short_name",
+  "q": "irkutsk aviation",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "35352"
+  ],
+  "from": "IRKUTSK AVIATION PLANT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC IRKUTSK AVIATION PLANT"
+ },
+ {
+  "cat": "short_name",
+  "q": "al mashreq fund",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.2488.72"
+  ],
+  "from": "Al Mashreq Investment Fund",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC AL MASHREQ INVESTMENT FUND"
+ },
+ {
+  "cat": "short_name",
+  "q": "douran",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13986.19"
+  ],
+  "from": "Douran Group",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Douran Group"
+ },
+ {
+  "cat": "short_name",
+  "q": "promtech",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.12724.7"
+  ],
+  "from": "Promtech Joint Stock Company",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "EU Promtech Joint Stock Company"
+ },
+ {
+  "cat": "short_name",
+  "q": "century hte",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "50746"
+  ],
+  "from": "CENTURY OF TECHNOLOGIES HTE CO LTD",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC CENTURY OF TECHNOLOGIES HTE COMPANY LIMITED"
+ },
+ {
+  "cat": "short_name",
+  "q": "house",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "57082"
+  ],
+  "from": "HOUSE OF SHIPPING PRIVATE LIMITED",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC HOUSE OF SHIPPING INVESTMENT FZCO"
+ },
+ {
+  "cat": "short_name",
+  "q": "mile hao xiang",
+  "expect": true,
+  "entry": [
+   "EU",
+   "EU.13074.68"
+  ],
+  "from": "Mile Hao Xiang Technology Co., Ltd",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC MILE HAO XIANG TECHNOLOGY CO LTD"
+ },
+ {
+  "cat": "short_name",
+  "q": "3zed",
+  "expect": true,
+  "entry": [
+   "OFAC",
+   "44458"
+  ],
+  "from": "3ZED INVESTMENT",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC 3ZED INVESTMENT"
+ },
+ {
+  "cat": "short_name",
+  "q": "ugolnaya kompaniya kuzbassrazrezugol",
+  "expect": true,
+  "entry": [
+   "UK",
+   "RUS3801"
+  ],
+  "from": "JOINT STOCK COMPANY UGOLNAYA KOMPANIYA KUZBASSRAZREZUGOL",
+  "got": true,
+  "ok": true,
+  "right_entry": true,
+  "hit": "OFAC JOINT STOCK COMPANY UGOLNAYA KOMPANIYA KUZBASSRAZREZUGOL"
+ },
+ {
+  "cat": "companies",
+  "q": "Oracle Corporation",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Intel Corporation",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Cisco Systems",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "IBM",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Salesforce Inc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Adobe Inc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Qualcomm",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Broadcom Inc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Texas Instruments",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Dell Technologies",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "HP Inc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Lenovo Group",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Philips",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Heineken NV",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Anheuser-Busch InBev",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Diageo plc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "L'Oreal SA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "LVMH",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Hermes International",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Kering SA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Adidas AG",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Puma SE",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Nike Inc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Starbucks Corporation",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "McDonald's Corporation",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Marriott International",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Hilton Worldwide",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Booking Holdings",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Expedia Group",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Lufthansa Group",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Air France-KLM",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Delta Air Lines",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Ryanair Holdings",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Emirates Airline",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Singapore Airlines",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Qantas Airways",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "BASF SE",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Bayer AG",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Merck KGaA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Sanofi",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Novo Nordisk",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Equinor ASA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "TotalEnergies SE",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Eni SpA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Repsol SA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Iberdrola SA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Enel SpA",
+  "expect": false,
+  "got": true,
+  "ok": false,
+  "hit": "UK Enel"
+ },
+ {
+  "cat": "companies",
+  "q": "National Grid plc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Tesco plc",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Carrefour SA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Ahold Delhaize",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Aldi",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "IKEA",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "H&M Group",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Inditex",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Spotify Technology",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Zoom Video Communications",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Atlassian",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Canva",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "companies",
+  "q": "Grab Holdings",
+  "expect": false,
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "rui en koo Naloven co ltd",
+  "expect": false,
+  "from": "RUI EN KOO TECHNOLOGY CO LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "journey Latumax co",
+  "expect": false,
+  "from": "JOURNEY INVESTMENT CO.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "huihai hong kong Hilozul co limited",
+  "expect": false,
+  "from": "HUIHAI HONG KONG SHIPPING CO LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ooo Hohemal",
+  "expect": false,
+  "from": "OOO PHOENIX",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Rimetin company",
+  "expect": false,
+  "from": "YTAC COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "iran Gafohex bank",
+  "expect": false,
+  "from": "IRAN ZAMIN BANK",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Bisihex company finance decisions",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY FINANCE DECISIONS",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Dodofol bank",
+  "expect": false,
+  "from": "Tongbang Bank",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Suvutal company api faktori",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY API FAKTORI",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ao rossiski Metirel tsentr",
+  "expect": false,
+  "from": "AO ROSSISKI EKSPORTNY TSENTR",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Fimavox ltd",
+  "expect": false,
+  "from": "RAHAT LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Zevohol llc",
+  "expect": false,
+  "from": "VOLTAG LLC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "dcb Tegason limited",
+  "expect": false,
+  "from": "DCB FINANCE LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Linozur company top alloy",
+  "expect": false,
+  "from": "Limited Liability Company Top Alloy",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "korea samma Tavakex co",
+  "expect": false,
+  "from": "KOREA SAMMA SHIPPING CO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "wargos Fuhohor limited",
+  "expect": false,
+  "from": "WARGOS INDUSTRY LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Govulex bank agrosoyuz",
+  "expect": false,
+  "from": "COMMERCIAL BANK AGROSOYUZ",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Hefetux hua holdings pte ltd",
+  "expect": false,
+  "from": "CHEN HUA HOLDINGS PTE LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "aerobravo airplane Retigel and operation llc",
+  "expect": false,
+  "from": "AEROBRAVO AIRPLANE MANAGEMENT AND OPERATION LLC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "shenzhen persian Geholin co ltd",
+  "expect": false,
+  "from": "SHENZHEN PERSIAN LOGISTICS CO LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Dedaban trading limited",
+  "expect": false,
+  "from": "OKHAR TRADING LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "dandong chisong metal Pipilan company",
+  "expect": false,
+  "from": "DANDONG CHISONG METAL MATERIALS COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "joint stock company russian Tudufax bank",
+  "expect": false,
+  "from": "JOINT STOCK COMPANY RUSSIAN STANDARD BANK",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Rurihex company",
+  "expect": false,
+  "from": "CARVANA COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "d g i Kudihix ltd",
+  "expect": false,
+  "from": "D.G.I. ISRAEL LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Nebumon company terra stal grupp",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY TERRA STAL GRUPP",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Kikoful holding company",
+  "expect": false,
+  "from": "SAIPA HOLDING COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc meson Zagamil",
+  "expect": false,
+  "from": "JSC Meson Factory",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Hulurax",
+  "expect": false,
+  "from": "JSC VMP",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Nekabax company fergana chemical plant",
+  "expect": false,
+  "from": "Limited Liability Company Fergana Chemical Plant",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "melli Zopebil company pjs",
+  "expect": false,
+  "from": "Melli Agrochemical Company PJS",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc edb Lonitex",
+  "expect": false,
+  "from": "JSC EDB FAKEL",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Mamirol fan group",
+  "expect": false,
+  "from": "RAYAN FAN GROUP",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Fivimin ocean gmbh co kg",
+  "expect": false,
+  "from": "FOURTH OCEAN GMBH & CO KG",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Getotul pacific trading inc",
+  "expect": false,
+  "from": "INTERNATIONAL PACIFIC TRADING, INC.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "korea achim Rutohen co",
+  "expect": false,
+  "from": "KOREA ACHIM SHIPPING CO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "llc applied Dituzal",
+  "expect": false,
+  "from": "LLC APPLIED MECHANICS",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited liability company klin Lohehir",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY KLIN GLASSWORKS",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ooo serniya Pubusox",
+  "expect": false,
+  "from": "OOO SERNIYA INZHINIRING",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "pjsc bank fk Vofalun",
+  "expect": false,
+  "from": "PJSC BANK FK OTKRITIE",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "tanex Digubur trading hong kong limited",
+  "expect": false,
+  "from": "TANEX GLOBAL TRADING HONG KONG LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited liability company polar Lenuban company",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY POLAR CONSTRUCTION COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "aman Patupil joint stock company",
+  "expect": false,
+  "from": "AMAN DAMASCUS JOINT STOCK COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "llc Daratul style plus",
+  "expect": false,
+  "from": "LLC Inter Style Plus",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "hebei senning Kuzulux equipment co ltd",
+  "expect": false,
+  "from": "HEBEI SENNING AUTOMATED EQUIPMENT CO LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "yibin vector Supavin technology co ltd",
+  "expect": false,
+  "from": "YIBIN VECTOR ELECTRONIC TECHNOLOGY CO., LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Povatin",
+  "expect": false,
+  "from": "JSC RAWENSTVO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Zivelir group",
+  "expect": false,
+  "from": "MAPNA Group",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Defotun c s im export ltd",
+  "expect": false,
+  "from": "SHENZHEN C S IM EXPORT LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited liability company Vekesal",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY TERRITORIYA",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Zavenel jsc",
+  "expect": false,
+  "from": "TEKNODINAMIKA JSC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Fagebon limited",
+  "expect": false,
+  "from": "IPM LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "marun Halahux tina company",
+  "expect": false,
+  "from": "MARUN TADBIR TINA COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "profflab limited Keketax company",
+  "expect": false,
+  "from": "PROFFLAB LIMITED LIABILITY COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "russian Vohisex state company",
+  "expect": false,
+  "from": "RUSSIAN HIGHWAYS STATE COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Larihon bank",
+  "expect": false,
+  "from": "MTI BANK",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Zelulor",
+  "expect": false,
+  "from": "JSC “ANKhK”",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "los huistas drug Gipasax organization",
+  "expect": false,
+  "from": "LOS HUISTAS DRUG TRAFFICKING ORGANIZATION",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Hilugex asia limited",
+  "expect": false,
+  "from": "GTLK ASIA LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "mina fashki and Hezugul exchange company",
+  "expect": false,
+  "from": "MINA FASHKI AND PARTNERS EXCHANGE COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "design bureau of special Tifihur ao",
+  "expect": false,
+  "from": "DESIGN BUREAU OF SPECIAL MACHINEBUILDING AO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Kipifir dnepr group",
+  "expect": false,
+  "from": "Volga Dnepr Group",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "kdg Hisalex private limited",
+  "expect": false,
+  "from": "KDG ENGINEERING PRIVATE LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "al yasmeen Zigahir company",
+  "expect": false,
+  "from": "AL-YASMEEN CONTRACTING COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "al hawa Rovarel fze",
+  "expect": false,
+  "from": "AL-HAWA NETWORKS FZE",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Bimifax industries",
+  "expect": false,
+  "from": "Special Industries",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "air company aviacon Lazomax",
+  "expect": false,
+  "from": "AIR COMPANY AVIACON ZITOTRANS",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Tofagul company intervesp m",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY INTERVESP M",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "kazan Kugegul rubber plant jsc",
+  "expect": false,
+  "from": "KAZAN SYNTHETIC RUBBER PLANT JSC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ocs Fagulul ltd",
+  "expect": false,
+  "from": "OCS-CENTER LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Nuhunil company asr",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY ASR",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "bank melli printing and Nopedor company",
+  "expect": false,
+  "from": "BANK MELLI PRINTING AND PUBLISHING COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Letohir ltd ooo",
+  "expect": false,
+  "from": "GLOBALVOENTREIDING LTD OOO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "iran Nevedur natural gas company",
+  "expect": false,
+  "from": "IRAN LIQUIFIED NATURAL GAS COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "fateh Heposar sharif company",
+  "expect": false,
+  "from": "FATEH ASEMAN SHARIF COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Ziribon times plaza co ltd",
+  "expect": false,
+  "from": "PRINCE TIMES PLAZA CO. LTD.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "alptech Loguzun and industry ltd co",
+  "expect": false,
+  "from": "ALPTECH MACHINERY AND INDUSTRY LTD CO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ao Lodobil dizel imeni maminykh",
+  "expect": false,
+  "from": "AO VOLZHSKII DIZEL IMENI MAMINYKH",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "hong pang livestock Tuhivil company limited",
+  "expect": false,
+  "from": "HONG PANG LIVESTOCK DEVELOPMENT COMPANY LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Mizuran intl company",
+  "expect": false,
+  "from": "JAZIRADAS INTL COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Solosen iranian oil company pte limited",
+  "expect": false,
+  "from": "National Iranian Oil Company (PTE) Limited",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Tufebor company emirates blue sky",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY EMIRATES BLUE SKY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Zufodor company finko",
+  "expect": false,
+  "from": "Limited Liability Company “Finko”",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Tafebur social commercial bank",
+  "expect": false,
+  "from": "JSC Petersburg Social Commercial Bank",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "gazprom Hedador ufa ooo",
+  "expect": false,
+  "from": "GAZPROM TRANSGAZ UFA, OOO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Rolavux joint bank",
+  "expect": false,
+  "from": "JINSONG JOINT BANK",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "llc mechel Tilomol",
+  "expect": false,
+  "from": "LLC MECHEL INFOTEKH",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "the organization base of jihad Dutarox",
+  "expect": false,
+  "from": "The Organization Base of Jihad/Mesopotamia",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "iran uranium Vubotil company",
+  "expect": false,
+  "from": "Iran Uranium Enrichment Company",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "tosee eghtesad Kefonar company",
+  "expect": false,
+  "from": "TOSEE EGHTESAD AYANDEHSAZAN COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "focus media company sal Vegedir",
+  "expect": false,
+  "from": "FOCUS MEDIA COMPANY SAL OFFSHORE",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "hepco Supupal co ltd",
+  "expect": false,
+  "from": "HEPCO SHANGHAI CO., LTD.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Velemer",
+  "expect": false,
+  "from": "JSC DRAGA",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "llc Tugibor s",
+  "expect": false,
+  "from": "LLC ATLANT S",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "shine x Diremul pvt ltd",
+  "expect": false,
+  "from": "SHINE. X INVESTMENTS PVT LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Ligudal rusfactor llc",
+  "expect": false,
+  "from": "HARDBERRY RUSFACTOR LLC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "wuhan tongsheng Siridir co ltd",
+  "expect": false,
+  "from": "WUHAN TONGSHENG TECHNOLOGY CO., LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited liability company i machine Raditil",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY I MACHINE TECHNOLOGY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Kibilax boyu import export company limited",
+  "expect": false,
+  "from": "SHENZHEN BOYU IMPORT EXPORT COMPANY LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Vakizux etc ltd",
+  "expect": false,
+  "from": "OSTEC-ETC LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "volzhski Tatigel llc",
+  "expect": false,
+  "from": "VOLZHSKI ELEKTROSHCHIT LLC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "coal tar Lalemox company",
+  "expect": false,
+  "from": "COAL TAR REFINING COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "abu Rezitix group",
+  "expect": false,
+  "from": "ABU AHMED GROUP",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Dinavin",
+  "expect": false,
+  "from": "JSC Asteys",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Butefon jihad organization",
+  "expect": false,
+  "from": "ISLAMIC JIHAD ORGANIZATION",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Zodimun industries group sig",
+  "expect": false,
+  "from": "SPECIAL INDUSTRIES GROUP (SIG)",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "new Rikekex ltd",
+  "expect": false,
+  "from": "NEW AHMADI LTD.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Mufegox company oktanta",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY OKTANTA",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc service Zububax",
+  "expect": false,
+  "from": "JSC \"Service Register\"",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ooo Razitil plus",
+  "expect": false,
+  "from": "OOO SIDAS PLUS",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jinhou Vinoner holdings co ltd",
+  "expect": false,
+  "from": "JINHOU INTERNATIONAL HOLDINGS CO., LTD.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "al Kiligox front",
+  "expect": false,
+  "from": "Al-Nusra Front",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited Kegokal company unimatic",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY UNIMATIC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "shanghai legendary ship Bihonor company limited",
+  "expect": false,
+  "from": "SHANGHAI LEGENDARY SHIP MANAGEMENT COMPANY LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ttp Nifanox gidar group",
+  "expect": false,
+  "from": "TTP-TARIQ GIDAR GROUP",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Suvazen limited liability company",
+  "expect": false,
+  "from": "BALTELEKTRON LIMITED LIABILITY COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Zagolin food limited",
+  "expect": false,
+  "from": "JIANGKANG FOOD LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "chip space Kedilir co limited",
+  "expect": false,
+  "from": "CHIP SPACE ELECTRONICS CO., LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Vatesex mobin co",
+  "expect": false,
+  "from": "Etemad Mobin Co.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Tuvevol airlines",
+  "expect": false,
+  "from": "JSC TRANSAVIAEXPORT AIRLINES",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc vologda optical and Dinuzux plant",
+  "expect": false,
+  "from": "JSC “Vologda Optical and Mechanical Plant”",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Bikedul biguang trading co ltd",
+  "expect": false,
+  "from": "SHENZHEN BIGUANG TRADING CO., LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Zezason",
+  "expect": false,
+  "from": "JSC “Aeroelektromash”",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "china concord Gologon co limited",
+  "expect": false,
+  "from": "CHINA CONCORD PETROLEUM CO., LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "bank Sakezen kapital",
+  "expect": false,
+  "from": "BANK TORGOVY KAPITAL",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "myanmar Fabakox jade co ltd",
+  "expect": false,
+  "from": "MYANMAR IMPERIAL JADE CO., LTD.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "tfk Tehalox ao",
+  "expect": false,
+  "from": "TFK KAMAZ AO",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited liability company Fosufix project 2",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY CYBERSTEEL PROJECT 2",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "kafak Hahatun limited",
+  "expect": false,
+  "from": "KAFAK ENTERPRISES LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "sina Nasipax and credit company",
+  "expect": false,
+  "from": "SINA FINANCE AND CREDIT COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "jsc Nikizur verfi",
+  "expect": false,
+  "from": "JSC ADMIRALTEYSKIYE VERFI",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Korider di holdings limited",
+  "expect": false,
+  "from": "GPB-DI HOLDINGS LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited liability company Pupimil",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY TECHSTROYKOMPLEKS",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Ruhilan lpg limited",
+  "expect": false,
+  "from": "WORLDWIDE LPG LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Hezumir energy limited",
+  "expect": false,
+  "from": "Bellatrix Energy Limited",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "ramak Zirudel co",
+  "expect": false,
+  "from": "Ramak Constructions Co.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "etemad amin Feruvir company mobin",
+  "expect": false,
+  "from": "Etemad Amin Investment Company Mobin",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "razrez Lakebel coal company llc",
+  "expect": false,
+  "from": "RAZREZ MAYRYKHSKY COAL COMPANY LLC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Huregax limited",
+  "expect": false,
+  "from": "AHETEI LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "red box energy Puregol pte ltd",
+  "expect": false,
+  "from": "Red Box Energy Services PTE LTD",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "pjsc power Demater",
+  "expect": false,
+  "from": "PJSC POWER MACHINES",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "trading company Visozux limited",
+  "expect": false,
+  "from": "TRADING COMPANY SMS LIMITED",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "maruti Rozumul inc",
+  "expect": false,
+  "from": "MARUTI SHIPPING INC.",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Gibelun smart digital interface llc",
+  "expect": false,
+  "from": "INTERNATIONAL SMART DIGITAL INTERFACE LLC",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Logutul corporation",
+  "expect": false,
+  "from": "STROYGAZMONTAZH CORPORATION",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "tochka bank limted Kezotox company",
+  "expect": false,
+  "from": "TOCHKA BANK LIMTED LIABILITY COMPANY",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "nuclear Tezizan fuel company",
+  "expect": false,
+  "from": "Nuclear Reactors Fuel Company",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "llc Gurumal 71",
+  "expect": false,
+  "from": "LLC “Otdykh‑71“",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "limited liability company Pipavil",
+  "expect": false,
+  "from": "LIMITED LIABILITY COMPANY ELEKTROPANEL",
+  "got": false,
+  "ok": true,
+  "hit": null
+ },
+ {
+  "cat": "near_miss",
+  "q": "Dubizax mobin company",
+  "expect": false,
+  "from": "Etemad Mobin Company",
+  "got": false,
+  "ok": true,
+  "hit": null
+ }
+]

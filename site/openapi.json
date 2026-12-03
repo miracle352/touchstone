@@ -3,7 +3,7 @@
   "info": {
     "title": "Touchstone Check",
     "version": "1.0.0",
-    "description": "Free checks against the official source, for agents that move money: OFAC sanctions screening of names and crypto wallets, Ethereum validator balances from the beacon chain, and CVE severity from NVD. Each result also names the Telegraph miner that returns a paid, source-checked answer for the same question. No key needed."
+    "description": "Free checks against the official source, for agents that move money: sanctions screening of names (OFAC, UN, UK and EU lists) and crypto wallets (OFAC), Ethereum validator balances from the beacon chain, and CVE severity from NVD. Each result also names the Telegraph miner that returns a paid, source-checked answer for the same question. No key needed."
   },
   "servers": [
     {
@@ -14,8 +14,8 @@
     "/api/check/sanctions": {
       "get": {
         "operationId": "checkSanctions",
-        "summary": "Is this person or company on OFAC's sanctions lists?",
-        "description": "Screens a person or company name against the OFAC SDN, alias and consolidated lists. Returns LISTED or NOT LISTED with the matching entries. Use before paying or onboarding a counterparty.",
+        "summary": "Is this person or company on a sanctions list (OFAC, UN, UK, EU)?",
+        "description": "Screens a person or company name against the OFAC SDN/alias/consolidated lists, the UN Security Council Consolidated List, the UK Sanctions List and the EU consolidated list. Returns LISTED, POSSIBLE MATCH (spelling variant of a listed person's name) or NOT LISTED, with the matching entries, which lists matched, and each list's publication date. Use before paying or onboarding a counterparty.",
         "parameters": [
           {
             "name": "q",

@@ -107,7 +107,7 @@ def test_no_checkable_upstream_answer_falls_back_to_ofac_itself():
     with network(Fake({first: {"matched": None}, **{m: {"matched": False} for m in rest}})):
         out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})  # listed: every "no match" is wrong
     # never the upstream's wrong "clean": the answer comes from OFAC's own list, marked as such
-    assert out["matched"] is True and out["touchstone"]["source"] == "ofac-direct"
+    assert out["matched"] is True and out["touchstone"]["source"] == "lists-direct"
     assert out["touchstone"]["bought_from"] is None and "OFAC" in out["touchstone"]["picked_because"]
 
 
@@ -115,7 +115,7 @@ def test_all_upstreams_down_still_answers_from_ofac():
     with network(Fake({})) as f:  # every upstream returns http 500
         out = core.answer(core.SANCTIONS, {"name": "Lagos Harbour Logistics Ltd"})
         wal = core.answer(core.SANCTIONS, {"name": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81"})
-    assert out["matched"] is False and out["touchstone"]["source"] == "ofac-direct" and f.asked
+    assert out["matched"] is False and out["touchstone"]["source"] == "lists-direct" and f.asked
     assert wal["matched"] is True and "entry" in wal["touchstone"]["check_detail"]
 
 
@@ -136,7 +136,7 @@ def test_escrow_floor_stops_purchases():
     with network(Fake({"cachet-sanctions": {"matched": True}}, balance=0.51)) as f:
         out = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
     # nothing is bought below the floor; the answer comes free from OFAC's own list
-    assert f.asked == [] and out["touchstone"]["source"] == "ofac-direct" and "floor" in out["touchstone"]["picked_because"]
+    assert f.asked == [] and out["touchstone"]["source"] == "lists-direct" and "floor" in out["touchstone"]["picked_because"]
 
 
 def test_daily_cap_stops_purchases():
@@ -288,10 +288,44 @@ if __name__ == "__main__":
 
 
 def test_deadline_stops_buying_before_the_node_gives_up(monkeypatch):
-    # with too little time left there is no purchase at all; the answer comes back null, fast
+    # with too little time left there is no purchase at all; the answer comes straight from the lists we hold, fast
     monkeypatch.setenv("TOUCHSTONE_DEADLINE_S", "5")
     with network(Fake({"cachet-sanctions": {"matched": True}})) as f:
         out = core.answer(core.SANCTIONS, {"name": "Viktor Bout"})
     assert f.asked == []
-    assert out["matched"] is None and "out of time" in out["touchstone"]["reason"]
+    assert out["touchstone"]["source"] == "lists-direct" and "out of time" in out["touchstone"]["picked_because"]
     assert core._deadline is None
+
+
+# ---------------------------------------------------------------- four lists + measured name matching (3 Dec)
+def test_screen_reads_un_uk_eu_not_just_ofac():
+    found = core.screen("Wagner Group")
+    assert {"OFAC", "UK", "EU"} <= set(found)
+    assert "UN" in core.screen("Al-Qaida")
+    assert [c["list"] for c in core.lists_checked()] == ["OFAC", "UN", "UK", "EU"]
+
+
+def test_one_word_of_a_longer_listed_name_is_not_a_match():
+    assert core.screen("Apple Inc") == {}  # OFAC lists "Oriental Apple Company", not Apple
+    assert core.screen("Visa Inc") == {}
+    assert "EU" in core.screen("Structura")  # generic words do not count: "Structura National Technologies"
+
+
+def test_spelling_variants_are_possible_matches_but_not_for_companies():
+    found, how = core.screen_detail("Mohammed Ghanbari")
+    assert how == "spelling" and found
+    assert core.screen_detail("Sony Group Corporation") == ({}, None)
+
+
+def test_accents_are_ignored():
+    assert core.screen("Andreas Martin Müller") == core.screen("Andreas Martin Muller") != {}
+
+
+def test_upstream_match_on_a_non_ofac_list_counts_as_correct():
+    # matched=True is right if any list holds the name; matched=False is judged on OFAC, and the answer says
+    # which other lists hold it so a listed name never reads clean
+    eu_only = next(n for n in ("Andreas Martin Müller",) if "OFAC" not in core.screen(n))
+    assert core.check(core.SANCTIONS, {"name": eu_only}, {"matched": True})[0] == "correct"
+    assert core.check(core.SANCTIONS, {"name": eu_only}, {"matched": False})[0] == "correct"
+    out = core.shape(core.SANCTIONS, {"name": eu_only}, {"matched": False}, "checked", {"source": "x"})
+    assert out["touchstone"]["also_listed"]

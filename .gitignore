@@ -6,3 +6,6 @@ results/pairs/
 node_modules
 package-lock.json
 *.keypair.json
+results/truth/un.xml
+results/truth/uk.xml
+results/truth/eu.xml
