@@ -33,8 +33,8 @@ dependency update) and writes the record.
 > Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
 > Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
 >
-> **What was submitted vs. what came after.** The repo as it stood at the deadline (1 Dec, 23:59 UTC) is tagged
-> [`h2-submission`](https://github.com/miracle352/touchstone/tree/h2-submission). Work after that is listed under
+> **What was submitted vs. what came after.** The repo as it stood at the deadline (1 Dec, 23:59 UTC) is commit
+> [`37149b5`](https://github.com/miracle352/touchstone/tree/37149b5c0df63c21c6f2ebc39905f03ed0f0cb3c). Work after that is listed under
 > [After the deadline](#after-the-deadline) and is not part of the Season II entry.
 
 Tracks: **Miners** (Touchstone Checked, reg 6256; Touchstone Validators, reg 6307; Touchstone CVE, reg 6310) and **Apps & Agents** (Touchstone
@@ -653,7 +653,7 @@ works step by step, reproducing every number offline, the evidence files, and tr
 
 ## After the deadline
 
-Added after 1 Dec 23:59 UTC, so not part of the Season II entry (compare with the `h2-submission` tag):
+Added after 1 Dec 23:59 UTC, so not part of the Season II entry (compare with commit `37149b5`):
 
 - 2 Dec: Touchstone CVE miner validated (reg 6310); wallet screening reads OFAC's full SDN.XML (1,065 addresses)
 - 2 Dec: free check API (`/api/check/{sanctions,wallet,validator,cve}`), OpenAPI spec, the Coze plugin and agent
