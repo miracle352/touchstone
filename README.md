@@ -600,8 +600,12 @@ Tests with real upstream buys (30 Nov):
 Touchstone has to pay for its own checking. How that works today, and what isn't built yet:
 
 - **Live now: the miner's margin.** `touchstone-checked` sells at $0.02 and buys the upstream answer for about
-  $0.01. The difference pays for the check (OFAC and NVD lookups are free; the cost is the upstream ask) and for
+  $0.01. The difference pays for the check (sanctions lists and NVD are free to read; the cost is the upstream ask) and for
   the cache that lets repeat questions be answered without buying again.
+- **Sanctions lists stay current, live now.** A GitHub workflow ([refresh-lists.yml](.github/workflows/refresh-lists.yml))
+  downloads OFAC, UN, UK and EU every day at 05:17 UTC, rebuilds the index, runs the tests, and commits only if a
+  list changed; the site then redeploys. Every answer carries each list's publication date, so a stale list is
+  visible rather than silent.
 - **Free tier, live now.** `/api/pick`, `pick` in the CLI and MCP, and the testbench cost nothing to use.
 - **Not built yet: rechecks.** The accuracy table is from our 29 Nov benchmark plus later runs. Keeping it fresh
   needs a recheck budget: roughly one ask in twenty bought again from other miners and checked against the source.
