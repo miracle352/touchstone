@@ -611,7 +611,9 @@ Touchstone has to pay for its own checking. How that works today, and what isn't
   needs a recheck budget: roughly one ask in twenty bought again from other miners and checked against the source.
   The plan is to fund that from the miner's margin; it isn't automated today.
 - **Possible: evaluation rewards.** Labelled right-vs-not-right pairs are what Telegraph's evaluation pools need,
-  and evaluator contributions can earn protocol rewards. 54 of ours have been admitted, and by epoch 94 they had earned $0.24 USDC in evaluator rewards (unclaimed).
+  and evaluator contributions can earn protocol rewards. 54 of ours have been admitted, and by epoch 106 they had earned $0.66 USDC in evaluator rewards (up from $0.24 at
+  epoch 94). The three miners had earned $0.12 from other builders' calls by then: touchstone-validators $0.064,
+  touchstone-checked $0.048, touchstone-cve $0.008.
 
 The numbers that decide whether this works: cost per *right* answer, and how often a recheck changes the pick.
 In our checks every ask cost $0.01, so a right answer cost about $0.01 from the best-checked miner, about $0.018
