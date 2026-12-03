@@ -68,7 +68,10 @@ points to the paid, cross-checked Telegraph miner for agents that need a receipt
 **In Coze.** That spec is imported as the Coze plugin `Touchstone_Check` (four tools, published), and the
 Coze agent *Touchstone Payment Checker* uses it: paste a wallet, payee, validator number or CVE before you pay,
 stake or patch. First test run, asked about a wallet, validator 12 and CVE-2024-3094 in one message: NOT LISTED,
-FUNDED, CRITICAL, each with its source, in 7.3 s. Submitted to the Coze Agent Store on 2 Dec (in review).
+FUNDED, CRITICAL, each with its source, in 7.3 s. Second run (3 Dec, plugin v0.0.2 with the four lists): an invoice
+paying a listed wallet to a payee written "Mohammed Ghanbari" (the UK lists "Mohammad Ghanbari"): wallet LISTED, payee
+POSSIBLE MATCH, hold the payment, 9.8 s ([screenshot](docs/img/coze_hold.jpg)). Submitted to the Coze Agent Store on
+2 Dec (in review).
 
 ## Name matching accuracy
 
