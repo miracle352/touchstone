@@ -32,6 +32,10 @@ dependency update) and writes the record.
 
 > Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
 > Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
+>
+> **What was submitted vs. what came after.** The repo as it stood at the deadline (1 Dec, 23:59 UTC) is tagged
+> [`h2-submission`](https://github.com/miracle352/touchstone/tree/h2-submission). Work after that is listed under
+> [After the deadline](#after-the-deadline) and is not part of the Season II entry.
 
 Tracks: **Miners** (Touchstone Checked, reg 6256; Touchstone Validators, reg 6307; Touchstone CVE, reg 6310) and **Apps & Agents** (Touchstone
 Ask and Guard). Evaluation work alongside: 54 cases admitted to the evaluation pools (8 of them on 1 Dec, for
@@ -211,44 +215,28 @@ than one checked miner per Intent so a pick never rests on a single source.
 
 ## Who has used it
 
-Honest status on 1 Dec: **no one outside the project has made a paid call yet.** Every paid request so far,
-including our own tests of the miner, came from our own escrow. The only other calls to the miner were the network's
-validation questions.
+Kept apart on purpose, because only the first kind is adoption.
 
-What the network has paid so far (Anjoman rewards page, epoch 94, unclaimed): **$0.24 USDC in evaluator rewards**
-for our evaluation material, which means rankings used our cases; and $0.08 in miner rewards to
-touchstone-checked across periods 86, 89 and 93 ($0.032 claimable), which we read as validation traffic and our own
-tests rather than outside demand. By epoch 106 (3 Dec): $0.66 in evaluator rewards and $0.12 across the three
-miners (validators $0.064, checked $0.048, cve $0.008), after the outside calls listed below. Invitations are open on
-[#198](https://github.com/telegraphprotocol/bounties/issues/198) and
-[#189](https://github.com/telegraphprotocol/bounties/issues/189).
-
-**First outside use (2 Dec).** a2taka, another Season II builder, used Touchstone's free pick data to change his
-own buyer app: Escalation Ledger (Track 3, Mission 05) now pins FACT_CHECK_GENERAL to livecert, the miner our list
+**Organic use (1 builder).** a2taka, another Season II builder, used Touchstone's free pick data to change his own
+buyer app: Escalation Ledger (Track 3, Mission 05) now pins FACT_CHECK_GENERAL to livecert, the miner our list
 ranks first (18/19 right against the source), with automatic fallback, instead of the leaderboard's rank 1
-(factwire-fact-check, 0/18 in our checks). He verified livecert live on epoch 100 (receipt
-`0x30138a9c…dcafa`, from his post on the hackathon Discord). His first pinned test of touchstone-checked the same
-morning failed with the upstream-timeout bug described below. After the fix he called it again:
-`POST /engine/v1/ask/touchstone-checked {"name": "Garantex Europe"}` → HTTP 200, `matched: true, GARANTEX EUROPE OU,
-OFAC SDN, match_score 1`, 26.0 s, $0.02 test USDC, epoch 100, receipt `0x8e600cc2…eb29c`. **That is the first paid
-call to a Touchstone miner from outside the project.**
+(factwire-fact-check, 0/18 in our checks). He verified livecert live on epoch 100 (receipt `0x30138a9c…dcafa`, from
+his post on the hackathon Discord). He then called touchstone-checked directly. The first try hit an upstream-timeout
+bug; after the fix: `POST /engine/v1/ask/touchstone-checked {"name": "Garantex Europe"}` → HTTP 200, `matched: true,
+GARANTEX EUROPE OU, OFAC SDN, match_score 1`, 26.0 s, $0.02 test USDC, epoch 100, receipt `0x8e600cc2…eb29c`. Nobody
+asked him to and nothing was traded for it.
 
-Second, the same morning: onchaindc (Nightshift team, 18+ active miners) pinned **touchstone-validators** from
-his team's own Nightshift terminal (validator index 12). Answered by Touchstone Validators: effective balance
-`32,000,000,000` gwei (32 ETH), $0.02 test USDC; activity record `terminal-0xf0494eb8…8e44` on
-nightshift-telegraph.vercel.app (completed 2 Dec, $0.02 spent). Checked against the beacon chain's finalized state:
-validator 12 is `active_ongoing` with 32,000,000,000 gwei, so the answer is right.
+**Reciprocal cross-tests (2 builders, not counted as adoption).** On 2 Dec I asked on the hackathon Discord for
+builders to test each other's miners. Two of those calls reached Touchstone, and I paid for theirs in return, so
+read them as tests, not demand:
 
-Third: Chrysolite494, as the return leg of a reciprocal test: **touchstone-validators**
-`{"validator_index": 500000}` → `effective_balance 0` in 5.9 s, $0.02, receipt `0xb29cffde…536db`. He checked it
-independently on beaconcha.in (validator 500000: withdrawn, 0 ETH) and posted "the answer matches the chain".
+- onchaindc (Nightshift team) called **touchstone-validators** (validator 12) from his team's Nightshift terminal:
+  `32,000,000,000` gwei (32 ETH), $0.02, activity record `terminal-0xf0494eb8…8e44`. The beacon chain agrees:
+  validator 12 is `active_ongoing` with 32 ETH.
+- Chrysolite494 called **touchstone-validators** `{"validator_index": 500000}` → `effective_balance 0` in 5.9 s,
+  $0.02, receipt `0xb29cffde…536db`, and checked it himself on beaconcha.in (withdrawn, 0 ETH).
 
-**2 Dec, cross-tests with other builders.** We asked on the hackathon Discord for reciprocal tests. Three builders
-answered. Two tried our miners but asked by intent, so the network routed them to the top-ranked miner (ChainSight)
-instead; a miner is only reached directly from its own page ("Ask this miner") or `POST /engine/ask/<slug>`.
-Status after the fix: three confirmed outside paid calls from three different builders (a2taka on
-touchstone-checked; onchaindc and Chrysolite494 on touchstone-validators, the last one independently verified). Our side of the swap, paid and on the ledger
-(`results/asks.jsonl`, tag `crosstest`):
+My side of those swaps, paid and logged (`results/asks.jsonl`, tag `crosstest`):
 
 | Their miner | Asked | Answer | Check |
 |---|---|---|---|
@@ -256,11 +244,23 @@ touchstone-checked; onchaindc and Chrysolite494 on touchstone-validators, the la
 | chrysolite-border-aware-route-eta | Paris → Berlin | 38,825 s (~10.8 h), 5.2 s | plausible for road freight |
 | chrysolite-telegraph-provider | NYC, 07:00 UTC | $41.59/MWh NYISO day-ahead zonal, 1.3 s | first try without `interval_start` was rejected (not billed) |
 
-All three Touchstone miners are now approved by network validation: Checked (6256, sanctions), Validators (6307)
-and CVE (6310: 5 asked, 4 passed, approved overnight 1–2 Dec). The Season II submission form closed at 1 Dec
-23:59 GMT, before 6310 could be added to the entry.
+Two other builders tried our miners but asked by intent, so the network routed them to the top-ranked miner
+(ChainSight) instead. A miner is only reached directly from its own page ("Ask this miner") or
+`POST /engine/ask/<slug>`.
 
-If you try it, the fastest ways are the [try box](https://touchstone-main.vercel.app/#try) (no key),
+**Self-tests.** Every other paid call to the miners came from my own escrow, or was the network's validation
+questions. They are labelled as self-tests wherever they appear.
+
+**Network rewards.** At epoch 94 (1 Dec) the Anjoman rewards page showed $0.24 in evaluator rewards for our
+evaluation material (rankings used our cases) and $0.08 in miner rewards. By epoch 106 (3 Dec): $0.66 evaluator
+rewards and $0.12 across the three miners (validators $0.064, checked $0.048, cve $0.008). The miner figure includes
+the calls above, so it is not outside demand on its own.
+
+All three Touchstone miners are approved by network validation: Checked (6256, sanctions), Validators (6307) and
+CVE (6310: 5 asked, 4 passed, approved overnight 1–2 Dec). The submission form closed at 1 Dec 23:59 GMT before 6310
+could be added to the entry.
+
+If you try it: the [try box](https://touchstone-main.vercel.app/#try) (no key),
 `curl https://touchstone-main.vercel.app/api/pick?intent=SANCTIONS_SCREENING_MATCH_GENERAL` (no key), or one
 `POST /engine/ask/touchstone-checked` from your own Anjoman key. Tell me what happened in an
 [issue](https://github.com/miracle352/touchstone/issues) and I'll list it here, with your permission.
@@ -650,6 +650,15 @@ Telegraph docs: https://anjoman.ai/docs · Bounties and missions: https://github
 
 [docs/DETAILS.md](docs/DETAILS.md) has the rest: running the testbench on your own adapter, how the benchmark
 works step by step, reproducing every number offline, the evidence files, and troubleshooting.
+
+## After the deadline
+
+Added after 1 Dec 23:59 UTC, so not part of the Season II entry (compare with the `h2-submission` tag):
+
+- 2 Dec: Touchstone CVE miner validated (reg 6310); wallet screening reads OFAC's full SDN.XML (1,065 addresses)
+- 2 Dec: free check API (`/api/check/{sanctions,wallet,validator,cve}`), OpenAPI spec, the Coze plugin and agent
+- 2 Dec: the outside and cross-test calls in [Who has used it](#who-has-used-it)
+- 3 Dec: names screened against OFAC, UN, UK and EU; the name-matching benchmark; daily list refresh
 
 ## License
 
