@@ -61,6 +61,18 @@ form had closed, so it is live but not in the form. Missions: Exchange (#189) an
 findings were sent privately to the Telegraph team on 30 Nov; the full write-up and data are available to judges on
 request.
 
+## Which of the open opportunities this covers
+
+From the final-day list on the hackathon Discord. Each line points to working evidence in this repo.
+
+| Opportunity | What Touchstone does today | Evidence |
+|---|---|---|
+| **#34 Commercial Agent Integration** (reusable Coze integration) | Coze plugin `Touchstone_Check` (four tools, published from [/openapi.json](https://touchstone-main.vercel.app/openapi.json)) and the Coze agent *Touchstone Payment Checker*: wallet, payee, validator or CVE before you pay, stake or patch. Submitted to the Coze Agent Store on 2 Dec | [In Coze](#use-it), [screenshot](docs/img/coze_hold.jpg) |
+| **#47 Validator Reliability & Incident Intelligence** | Bought from all 16 validator miners on 5 validators in different states, checked on the beacon chain. Ranks 3 and 6 said a fully withdrawn validator still held 32 ETH: a desk falling back to them routes stake to an empty validator. Touchstone Validators (reg 6307) only answers what the beacon chain confirms; Guard turns it into ALLOW / HOLD | [P2P section](#p2porg-which-validator-data-can-a-staking-desk-trust-1-dec), `results/guard/*validators*` |
+| **#33 Security Operations Intelligence** | CVE gate: buys a CVSS score, confirms it on NVD, blocks a dependency update at 7.0 or above; GitHub Action reads pip-audit / npm audit / osv-scanner output. Real run: Log4Shell + CVE-2024-3400 → BLOCK | [Guard](#touchstone-guard-buy-check-then-act), `action.yml` |
+| **#56 Recurring intelligence business with costs and margins** | Miner sells at $0.02; sanctions now answered from the lists at no upstream cost, CVE and validators buy at about $0.01. Worked costs for a payout desk (1,000 screens ≈ $20 a month) and a CI pipeline ($0.50 to $1 a month) | [Two buyers](#two-buyers-worked-through), [Keeping it running](#keeping-it-running) |
+| **#55 Funded workflows between independent agents** | Solana devnet agent pays an invoice only after two checked screens clear; a2taka's Escalation Ledger routes on Touchstone's pick data | [Solana](#wallet-addresses-not-just-names-added-1-dec), [Who has used it](#who-has-used-it) |
+
 ## Use it
 
 Three Telegraph miners, all approved by network validation, $0.02 a call on testnet. **Call them by slug**: if
