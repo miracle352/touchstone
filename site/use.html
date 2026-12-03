@@ -82,11 +82,14 @@ curl -X POST $TG/<span class="y">touchstone-checked</span> \
   -H "Authorization: Bearer $ANJOMAN_KEY" \
   -H "Content-Type: application/json" \
   -d '{"intent":"SANCTIONS_SCREENING_MATCH_GENERAL",
-       "params":{"name":"Garantex Europe"}}'</pre></div>
-      <div><p class="lbl">What came back (2 Dec, receipt 0x70d035…1a6c)</p><pre>{"name": "Garantex Europe",
+       "params":{"name":"Structura National Technologies"}}'</pre></div>
+      <div><p class="lbl">What came back (3 Dec, receipt 0x83479e…515a)</p><pre>{"name": "Structura National Technologies",
  "matched": true,
- "matches": ["GARANTEX EUROPE OU"],
- "lists": ["OFAC SDN"],
+ "matches": [
+  "STRUCTURA NATIONAL TECHNOLOGIES | OFAC entry 45231",
+  "Structura National Technologies | UK entry RUS2293",
+  "Structura National Technologies | EU entry EU.10500.79"],
+ "lists": ["OFAC", "UK", "EU"],
  "match_score": 1}</pre></div>
     </div>
     <a class="btn" href="https://anjoman.ai/dashboard/explore/miners/6256">Ask this miner on Anjoman →</a>
