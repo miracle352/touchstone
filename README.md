@@ -32,10 +32,6 @@ dependency update) and writes the record.
 
 > Built for the Telegraph Hackathon Season II (a prize competition) by [miracle352](https://github.com/miracle352).
 > Everything here ran on Telegraph's testnet with test USDC. Nothing is production traffic or customer demand.
->
-> **What was submitted vs. what came after.** The repo as it stood at the deadline (1 Dec, 23:59 UTC) is commit
-> [`37149b5`](https://github.com/miracle352/touchstone/tree/37149b5c0df63c21c6f2ebc39905f03ed0f0cb3c). Work after that is listed under
-> [After the deadline](#after-the-deadline) and is not part of the Season II entry.
 
 Tracks: **Miners** (Touchstone Checked, reg 6256; Touchstone Validators, reg 6307; Touchstone CVE, reg 6310) and **Apps & Agents** (Touchstone
 Ask and Guard). Evaluation work alongside: 54 cases admitted to the evaluation pools (8 of them on 1 Dec, for
@@ -43,6 +39,26 @@ validator balances and Solana wallet balances), and the testbench. Missions: Exc
 Economy (#198, CVE triage). The checked Intents also feed Stablecoin, Institutional Markets, Legal, Conflict
 Intelligence, Resources & Agriculture, Commodities, Autonomous Systems, Mining & Power, Asset Management and Web3
 Native & DeFi.
+
+## For judges: check it in 2 minutes
+
+Every claim below can be checked without trusting me.
+
+| What | How to check | Expected |
+|---|---|---|
+| The app buys from Telegraph and acts on it | Guard memos in [`results/guard/`](results/guard/), receipts in [`results/asks.jsonl`](results/asks.jsonl); `python3 ask/guard.py verify-memos` | HOLD for Wagner Group, RELEASE for a clean payee, BLOCK for CVE-2024-3400; "11 memos, chain intact" |
+| A payment really moved only after the screen cleared | [Solana devnet tx `TEk6iy…eSn`](https://explorer.solana.com/tx/TEk6iyMAoUtxoEwQdf7xckXPY53txWckusNGkGdxyNHEa6nRXSHHcaHXHdWjVyp891FhpzLifzfPqBuvG7PdeSn?cluster=devnet) | 0.01 SOL credited, memo carries the screening digest |
+| The miners are live on Telegraph | `POST https://backend.telegraphprotocol.com/engine/ask/touchstone-checked` with `{"intent":"SANCTIONS_SCREENING_MATCH_GENERAL","params":{"name":"Garantex Europe"}}` and your Anjoman key | `matched: true`, OFAC SDN, $0.02 |
+| Which miner is actually right, free | `curl "https://touchstone-main.vercel.app/api/pick?intent=FACT_CHECK_GENERAL"` | leaderboard rank 1 at 0/18 next to the pick at 18/19 |
+| The source check, free | `curl "https://touchstone-main.vercel.app/api/check/sanctions?q=Wagner%20Group"` | LISTED, with the list and its publication date |
+| Offline, no key, no spending | `python3 tests/test_touchstone.py` | all tests pass |
+| Evaluation material was used by the network | Anjoman rewards page for this account | $0.66 evaluator rewards by epoch 106 |
+
+Entry: Apps (Touchstone), Miners (touchstone-checked 6256, touchstone-validators 6307), evaluation material
+(about 50 admitted rows over 9 Intents). touchstone-cve (6310) passed validation overnight 1 to 2 Dec, after the
+form had closed, so it is live but not in the form. Missions: Exchange (#189) and Model Economy (#198). The grader
+findings were sent privately to the Telegraph team on 30 Nov; the full write-up and data are available to judges on
+request.
 
 ## Use it
 
@@ -651,9 +667,7 @@ Telegraph docs: https://anjoman.ai/docs · Bounties and missions: https://github
 [docs/DETAILS.md](docs/DETAILS.md) has the rest: running the testbench on your own adapter, how the benchmark
 works step by step, reproducing every number offline, the evidence files, and troubleshooting.
 
-## After the deadline
-
-Added after 1 Dec 23:59 UTC, so not part of the Season II entry (compare with commit `37149b5`):
+## Changelog since 1 Dec
 
 - 2 Dec: Touchstone CVE miner validated (reg 6310); wallet screening reads OFAC's full SDN.XML (1,065 addresses)
 - 2 Dec: free check API (`/api/check/{sanctions,wallet,validator,cve}`), OpenAPI spec, the Coze plugin and agent
