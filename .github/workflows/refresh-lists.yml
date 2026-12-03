@@ -1,0 +1,28 @@
+# Daily: download the OFAC, UN, UK and EU sanctions lists, rebuild the indexes the miner and the free API read,
+# run the tests, and commit the indexes if a list changed (Vercel then redeploys). Raw list files are not committed.
+name: refresh sanctions lists
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python bench/fetch_lists.py
+      - run: python site/build.py
+      - run: python -m pytest -q tests
+      - name: commit changed indexes
+        run: |
+          git add site/api/_touchstone/ofac_index.json site/api/_touchstone/lists_index.json results/truth/lists_meta.json
+          if git diff --cached --quiet -- site/api/_touchstone; then echo "no list changed"; exit 0; fi
+          git -c user.name=miracle352 -c user.email=miracle352@users.noreply.github.com \
+            commit -m "Refresh sanctions lists ($(date -u +%F))"
+          git push
