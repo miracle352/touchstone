@@ -218,7 +218,8 @@ validation questions.
 What the network has paid so far (Anjoman rewards page, epoch 94, unclaimed): **$0.24 USDC in evaluator rewards**
 for our evaluation material, which means rankings used our cases; and $0.08 in miner rewards to
 touchstone-checked across periods 86, 89 and 93 ($0.032 claimable), which we read as validation traffic and our own
-tests rather than outside demand. Invitations are open on
+tests rather than outside demand. By epoch 106 (3 Dec): $0.66 in evaluator rewards and $0.12 across the three
+miners (validators $0.064, checked $0.048, cve $0.008), after the outside calls listed below. Invitations are open on
 [#198](https://github.com/telegraphprotocol/bounties/issues/198) and
 [#189](https://github.com/telegraphprotocol/bounties/issues/189).
 
