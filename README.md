@@ -18,7 +18,8 @@ been right once in 18 tries. Rankings move every epoch. The record above is what
 **Touchstone Checked** (Telegraph miner `touchstone-checked`, registration 6256) sells that check on Telegraph
 itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERAL` it buys the answer from the miner
 that has actually been right, checks it against the sanctions lists (OFAC, UN, UK, EU) or NVD, and only answers if
-it matches. $0.02 a call.
+it matches. $0.02 a call. Since 4 Dec, sanctions screens are answered straight from the four official lists
+instead (about 0.4 s instead of about 26 s, no upstream purchase, source `lists-direct` with each list's date).
 **Approved by the network's own validation for sanctions screening** (3 of 4 passed, 30 Nov). Any Telegraph app can
 buy from it like any other miner. **Touchstone Guard** turns the checked answer into a decision (RELEASE / HOLD /
 REVIEW a payout, pay or refuse to pay on Solana devnet, clear or hold a batch of wallets or validators, ALLOW / BLOCK a
@@ -673,6 +674,7 @@ works step by step, reproducing every number offline, the evidence files, and tr
 - 2 Dec: free check API (`/api/check/{sanctions,wallet,validator,cve}`), OpenAPI spec, the Coze plugin and agent
 - 2 Dec: the outside and cross-test calls in [Who has used it](#who-has-used-it)
 - 3 Dec: names screened against OFAC, UN, UK and EU; the name-matching benchmark; daily list refresh
+- 4 Dec: touchstone-checked answers sanctions screens straight from the lists (about 0.4 s, was about 26 s); set `TOUCHSTONE_SANCTIONS_MODE=upstream` to go back to buy-and-check
 
 ## License
 

@@ -14,6 +14,7 @@ import core  # noqa: E402
 
 os.environ["TELEGRAPH_API_KEY"] = "test-key-not-real"
 os.environ["TOUCHSTONE_MINER_KEY"] = "secret-for-tests"
+os.environ["TOUCHSTONE_SANCTIONS_MODE"] = "upstream"  # most tests below cover the buy-and-check path
 
 
 class Fake:
@@ -274,19 +275,6 @@ def test_slow_node_is_an_upstream_failure_not_a_crash():
         urllib.request.urlopen = real
 
 
-if __name__ == "__main__":
-    failed = 0
-    for name, fn in [(k, v) for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]:
-        try:
-            fn()
-            print(f"ok    {name}")
-        except Exception as e:  # noqa: BLE001
-            failed += 1
-            print(f"FAIL  {name}: {type(e).__name__}: {e}")
-    print(f"\n{'all passed' if not failed else f'{failed} failed'}")
-    sys.exit(1 if failed else 0)
-
-
 def test_deadline_stops_buying_before_the_node_gives_up(monkeypatch):
     # with too little time left there is no purchase at all; the answer comes straight from the lists we hold, fast
     monkeypatch.setenv("TOUCHSTONE_DEADLINE_S", "5")
@@ -329,3 +317,33 @@ def test_upstream_match_on_a_non_ofac_list_counts_as_correct():
     assert core.check(core.SANCTIONS, {"name": eu_only}, {"matched": False})[0] == "correct"
     out = core.shape(core.SANCTIONS, {"name": eu_only}, {"matched": False}, "checked", {"source": "x"})
     assert out["touchstone"]["also_listed"]
+
+
+def test_direct_mode_answers_sanctions_from_the_lists_without_buying():
+    os.environ["TOUCHSTONE_SANCTIONS_MODE"] = "direct"
+    try:
+        with network(Fake({"cachet-sanctions": {"matched": False}})) as f:
+            listed = core.answer(core.SANCTIONS, {"name": "Wagner Group"})
+            clean = core.answer(core.SANCTIONS, {"name": "Lagos Harbour Logistics Ltd"})
+            wal = core.answer(core.SANCTIONS, {"name": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81"})
+    finally:
+        os.environ["TOUCHSTONE_SANCTIONS_MODE"] = "upstream"
+    assert f.asked == []  # nothing bought
+    assert listed["matched"] is True and listed["touchstone"]["source"] == "lists-direct"
+    assert "OFAC" in listed["lists"] and listed["touchstone"]["upstream_cost_usd"] == 0.0
+    assert clean["matched"] is False and clean["touchstone"]["status"] == "checked"
+    assert wal["matched"] is True
+
+
+
+if __name__ == "__main__":
+    failed = 0
+    for name, fn in [(k, v) for k, v in dict(globals()).items() if k.startswith("test_") and callable(v) and not v.__code__.co_argcount]:  # pytest-fixture tests run under pytest
+        try:
+            fn()
+            print(f"ok    {name}")
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            print(f"FAIL  {name}: {type(e).__name__}: {e}")
+    print(f"\n{'all passed' if not failed else f'{failed} failed'}")
+    sys.exit(1 if failed else 0)

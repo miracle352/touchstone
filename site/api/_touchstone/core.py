@@ -516,8 +516,20 @@ def _ofac_direct(params, tried, why):
         "upstream_receipt": None, "upstream_cost_usd": 0.0, "tried": tried, "cached": False})
 
 
+def sanctions_direct():
+    """Sanctions screens answer from the official lists first (fast, no purchase). Set
+    TOUCHSTONE_SANCTIONS_MODE=upstream to go back to buying from another miner and checking it."""
+    return (os.environ.get("TOUCHSTONE_SANCTIONS_MODE") or "direct").strip().lower() != "upstream"
+
+
 def _answer_fresh(intent, params, ckey, max_tries):
     tried, last_reason = [], "no candidate miner"
+    if intent == SANCTIONS and sanctions_direct():
+        out = _ofac_direct(params, tried, "answered from the official sanctions lists directly; no upstream purchase")
+        if out:
+            _cache[ckey] = {"at": time.time(), "out": out}
+            return out
+        last_reason = "official lists could not be read"  # fall through to the checked upstream path
     nvd = None
     if intent == VULN and params.get("cve_id"):
         nvd = prefetch_nvd(params["cve_id"])
@@ -608,9 +620,10 @@ def shape(intent, params, ans, status, block):
     return {"cvss_base_score": (ans or {}).get("cvss_base_score") if ans else None, "touchstone": block}
 
 
-DISCLOSURE = ("Aggregator run by the Touchstone team: buys this answer from another Telegraph miner, checks it against "
-              "a public source, and returns it only if the check passes. For CVEs, if no miner gives a checkable score "
-              "in time, it returns NVD's own score and marks the source as nvd-direct. https://touchstone-main.vercel.app")
+DISCLOSURE = ("Run by the Touchstone team. Sanctions screens are answered straight from the OFAC, UN, UK and EU lists "
+              "(source lists-direct, each list's publication date included). CVE scores and validator balances are bought "
+              "from another Telegraph miner, checked against NVD or the beacon chain, and returned only if they match; for "
+              "CVEs with no checkable upstream score it returns NVD's own score as nvd-direct. https://touchstone-main.vercel.app")
 
 
 # ------------------------------------------------------------------ HTTP glue (shared by the route files)
