@@ -161,7 +161,7 @@ def build_other_lists(t, d, meta):
                                 ("UK", "uk.xml", "UK Sanctions List (FCDO)", "https://www.gov.uk/government/publications/the-uk-sanctions-list"),
                                 ("EU", "eu.xml", "EU Financial Sanctions consolidated list", "https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions")):
         m = meta.get(fn) or {}
-        lists[lst] = {"name": label, "published": m.get("published"), "fetched_at": m.get("fetched_at"),
+        lists[lst] = {"name": label, "published": m.get("published"),
                       "sha256": m.get("sha256"), "about": url,
                       "entries": len({e for l_, e, _ in out if l_ == lst}), "names": sum(1 for r in out if r[0] == lst)}
     json.dump({"lists": lists, "names": out}, open(os.path.join(d, "lists_index.json"), "w"), separators=(",", ":"))
