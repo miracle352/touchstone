@@ -1,34 +1,28 @@
 {
- "updated": "2026-12-04T20:41:24Z",
- "runs": 1,
+ "updated": "2026-12-04T20:45:31Z",
+ "runs": 2,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 252,
- "validator_checks": 252,
- "incident_checks": 1,
+ "validator_checks": 504,
+ "incident_checks": 2,
  "uptime_pct": 99.603,
  "latest": {
-  "ts": "2026-12-04T20:41:24Z",
-  "checked_epoch": 493729,
+  "ts": "2026-12-04T20:45:31Z",
+  "checked_epoch": 493730,
   "counts": {
-   "HEALTHY": 242,
-   "DEGRADED": 2,
-   "MISSED": 1,
-   "EXITING": 7
+   "HEALTHY": 243,
+   "OFFLINE": 1,
+   "EXITING": 7,
+   "DEGRADED": 1
   },
   "eth_on_validators_with_incidents": 255.0,
   "estimated_cost_per_day_eth": 0.003097,
   "incidents": [
    {
-    "validator_index": 634662,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2109 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 854242,
-    "verdict": "MISSED",
-    "why": "missed its attestation (source -2054, target -3815 gwei) but was seen live: late or on a fork",
+    "verdict": "OFFLINE",
+    "why": "missed its attestation (source -2054, target -3815 gwei) and was not seen live",
     "effective_balance_eth": 31.0
    },
    {
@@ -62,7 +56,7 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1642158,
+    "validator_index": 1673438,
     "verdict": "DEGRADED",
     "why": "attested, but the head vote earned 0 of 2109 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
@@ -81,20 +75,21 @@
    }
   ]
  },
- "repeat_offenders": [],
- "one_off_incidents": [
+ "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 1,
-   "incidents": 1,
+   "checks": 2,
+   "incidents": 2,
    "degraded": 0,
-   "last_verdict": "MISSED",
-   "last_seen": "2026-12-04T20:41:24Z",
+   "last_verdict": "OFFLINE",
+   "last_seen": "2026-12-04T20:45:31Z",
    "incident_runs": [
-    "2026-12-04T20:41:24Z"
+    "2026-12-04T20:41:24Z",
+    "2026-12-04T20:45:31Z"
    ]
   }
  ],
+ "one_off_incidents": [],
  "method": "Every hour: beacon-chain incident report (status, slashing, attestation rewards vs ideal, liveness) for each watched validator. An incident is a missed attestation, offline or slashed. Repeat offender: incidents in two or more runs. Source: public beacon API. Code: bench/validator_watch.py",
  "watchlist": "https://github.com/miracle352/touchstone/blob/main/bench/validator_watchlist.txt"
 }
