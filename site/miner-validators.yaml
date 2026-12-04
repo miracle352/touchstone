@@ -5,13 +5,13 @@ slug: touchstone-validators
 protocol: generic
 name: Touchstone Validators
 description: >
-  Aggregator run by the Touchstone team (https://touchstone-main.vercel.app). It does not have its
-  own data. For each request it buys a validator's effective balance from another Telegraph miner,
-  picked by Touchstone's public accuracy benchmark (all 16 active miners on this Intent checked
-  against the beacon chain), confirms it against the Ethereum beacon chain's finalized state and
-  returns it only if it matches. If no bought answer matches, it returns null with a reason and the
-  call counts as failed. Every answer carries a touchstone block naming the upstream miner, the
-  upstream receipt and the check. It never routes to itself. Same team as Touchstone Checked.
+  Run by the Touchstone team (https://touchstone-main.vercel.app). Answers from the Ethereum beacon
+  chain itself through the public beacon API: effective balance (gwei) plus a performance block with
+  the validator's status, slashing, the attestation it made in the latest epoch (source, target and
+  head reward against the ideal), liveness, any block proposal this epoch, and the estimated cost of an
+  offline day. If the beacon chain can't be read, it falls back to buying the balance from the most
+  accurate other miner and checking it. Every answer carries a touchstone block naming its source.
+  It never routes to itself. Same team as Touchstone Checked.
 base_url: https://touchstone-main.vercel.app
 
 auth:
@@ -28,9 +28,9 @@ endpoints:
     external_path: /api/miner/validator
     method: POST
     description: >
-      What is this Ethereum validator's effective balance? Buys the answer from another miner and
-      checks it against the beacon chain (finalized state) before returning it, in gwei. Send one
-      beacon-chain validator index in 'validator_index'.
+      How is this Ethereum validator doing? Effective balance in gwei plus status, slashing, latest
+      attestation, liveness and offline cost, read from the beacon chain. Send one beacon-chain
+      validator index in 'validator_index'.
     intents: [VALIDATOR_PERFORMANCE_VERIFY_GENERAL]
     params:
       body:

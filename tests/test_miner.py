@@ -15,6 +15,7 @@ import core  # noqa: E402
 os.environ["TELEGRAPH_API_KEY"] = "test-key-not-real"
 os.environ["TOUCHSTONE_MINER_KEY"] = "secret-for-tests"
 os.environ["TOUCHSTONE_SANCTIONS_MODE"] = "upstream"  # most tests below cover the buy-and-check path
+os.environ["TOUCHSTONE_VALIDATOR_MODE"] = "upstream"  # and the buy-and-check path for validators
 
 
 class Fake:

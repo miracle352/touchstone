@@ -466,7 +466,8 @@ def answer(intent, params, max_tries=3):
     """The miner's whole job: cached? -> pick -> buy -> check -> return only a checked answer."""
     ckey = f"{intent}|{json.dumps(params, sort_keys=True).lower()}"
     hit = _cache.get(ckey)
-    if hit and time.time() - hit["at"] < CACHE_TTL:
+    ttl = 300 if intent == VALIDATOR else CACHE_TTL  # validator health changes every epoch
+    if hit and time.time() - hit["at"] < ttl:
         out = json.loads(json.dumps(hit["out"]))
         out["touchstone"]["cached"] = True
         out["touchstone"]["cached_age_s"] = int(time.time() - hit["at"])
@@ -522,8 +523,40 @@ def sanctions_direct():
     return (os.environ.get("TOUCHSTONE_SANCTIONS_MODE") or "direct").strip().lower() != "upstream"
 
 
+def validator_direct():
+    """Validator questions answer from the beacon chain itself first (status, balances, attestation in the latest
+    epoch, liveness). Set TOUCHSTONE_VALIDATOR_MODE=upstream to go back to buying and checking."""
+    return (os.environ.get("TOUCHSTONE_VALIDATOR_MODE") or "direct").strip().lower() != "upstream"
+
+
+def _beacon_direct(params, tried, why):
+    try:
+        import validators as vreport
+        r = vreport.report([int(params["validator_index"])])
+        row = r["validators"][0]
+    except Exception:  # noqa: BLE001
+        return None
+    if row["verdict"] == "NOT FOUND":
+        return None
+    perf = {k: row.get(k) for k in ("verdict", "why", "status", "slashed", "balance_eth", "live_last_epoch",
+                                     "attestation", "proposes_this_epoch_at_slot", "offline_cost_per_day_eth")}
+    perf["checked_epoch"] = r["checked_epoch"]
+    ans = {"effective_balance": int(round(row["effective_balance_eth"] * 1e9)), "performance": perf}
+    return shape(VALIDATOR, params, ans, status="checked", block={
+        "bought_from": None, "source": "beacon-direct", "picked_because": why,
+        "checked_against": "Ethereum beacon chain (public beacon API): head state, attestation rewards, liveness",
+        "check_label": "source", "check_detail": row["why"], "upstream_receipt": None, "upstream_cost_usd": 0.0,
+        "tried": tried, "cached": False})
+
+
 def _answer_fresh(intent, params, ckey, max_tries):
     tried, last_reason = [], "no candidate miner"
+    if intent == VALIDATOR and validator_direct():
+        out = _beacon_direct(params, tried, "answered from the beacon chain directly; no upstream purchase")
+        if out:
+            _cache[ckey] = {"at": time.time(), "out": out}
+            return out
+        last_reason = "beacon chain could not be read directly"  # fall through to the checked upstream path
     if intent == SANCTIONS and sanctions_direct():
         out = _ofac_direct(params, tried, "answered from the official sanctions lists directly; no upstream purchase")
         if out:
@@ -616,13 +649,17 @@ def shape(intent, params, ans, status, block):
         v = (ans or {}).get("effective_balance") if ans else None
         if v is not None and float(v) < 1e5 and float(v) > 0:
             v = float(v) * 1e9  # an upstream answer in ETH (the schema's alias): return gwei, the declared unit
-        return {"validator_index": params.get("validator_index"), "effective_balance": v, "touchstone": block}
+        out = {"validator_index": params.get("validator_index"), "effective_balance": v, "touchstone": block}
+        if ans and isinstance(ans.get("performance"), dict):
+            out["performance"] = ans["performance"]
+        return out
     return {"cvss_base_score": (ans or {}).get("cvss_base_score") if ans else None, "touchstone": block}
 
 
 DISCLOSURE = ("Run by the Touchstone team. Sanctions screens are answered straight from the OFAC, UN, UK and EU lists "
-              "(source lists-direct, each list's publication date included). CVE scores and validator balances are bought "
-              "from another Telegraph miner, checked against NVD or the beacon chain, and returned only if they match; for "
+              "(source lists-direct, each list's publication date included). Validator questions are answered from the beacon "
+              "chain itself: status, slashing, balances, the latest attestation and liveness (beacon-direct). CVE scores are "
+              "bought from another Telegraph miner, checked against NVD, and returned only if they match; for "
               "CVEs with no checkable upstream score it returns NVD's own score as nvd-direct. https://touchstone-main.vercel.app")
 
 

@@ -21,6 +21,13 @@ Two workflows, each one paid Telegraph ask per input, each ending in a decision,
             python ask/guard.py validators --index 2000000 --index 500000 --min-eth 32
             -> ALLOW | HOLD (some under-funded) | REVIEW (some unchecked)
 
+  incidents (staking desk / operator on-call) incident report for a validator set, straight from the beacon chain:
+            slashed, exited, offline, missed attestations, ETH on the validators with a problem and what an offline
+            day costs them. Free (no Telegraph purchase); the same report is what touchstone-validators sells.
+            python ask/guard.py incidents --index 12 --index 854242 --index 500000
+            python ask/guard.py incidents --from validators.txt
+            -> ALLOW (all healthy) | HOLD (incidents: take them out of routing, page the operator) | REVIEW
+
   cve-gate  (Mission 10 Model Economy) gate a dependency update on the CVEs it brings in.
             python ask/guard.py cve-gate --cve CVE-2024-3400 --cve CVE-2021-44228 --threshold 7.0
             python ask/guard.py cve-gate --from audit.json        # pip-audit / npm audit / osv-scanner output
@@ -50,6 +57,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "ask"))
 sys.path.insert(0, os.path.join(ROOT, "bench"))
+sys.path.insert(0, os.path.join(ROOT, "site", "api", "_touchstone"))
 import touchstone_ask as ts  # noqa: E402
 
 GUARD_DIR = os.path.join(ROOT, "results", "guard")
@@ -376,6 +384,33 @@ def run_validators(indices: list[int], min_eth: float, run_cap: float, asker=Non
     return memo
 
 
+# ---------------------------------------------------------------- validator incidents
+def indices_from_file(path: str) -> list[int]:
+    txt = open(path).read()
+    return [int(x) for x in re.findall(r"\b\d{1,9}\b", txt)]
+
+
+def run_incidents(indices: list[int], report=None) -> dict:
+    """Incident report for a validator set, sealed as a memo. Reads the beacon chain directly; nothing is bought."""
+    import validators as vreport
+    t0 = time.time()
+    r = (report or vreport.report)(indices)
+    rows = [{"validator_index": x["validator_index"], "status": x["verdict"], "why": x["why"]} for x in r["validators"]]
+    act = {"ALLOW": "all validators healthy: keep routing delegations to them",
+           "HOLD": "validators with incidents taken out of the routing set; operator paged with this memo",
+           "REVIEW": "routing unchanged; a human looks at the degraded or unknown validators"}[r["decision"]]
+    memo = seal({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "workflow": "incidents",
+                 "subject": f"{len(rows)} validators, epoch {r['checked_epoch']}", "decision": r["decision"],
+                 "reason": (f"{r['summary']}; {r['eth_on_validators_with_incidents']:g} ETH on validators with incidents; "
+                            f"about {r['estimated_cost_per_day_if_incidents_continue_eth']:g} ETH a day if the offline or missing "
+                            f"ones stay down"),
+                 "action": act, "per_validator": rows, "evidence": [], "report": r,
+                 "paid_asks": 0, "total_cost_usd": 0.0, "latency_s": round(time.time() - t0, 1),
+                 "network": "Reads Ethereum mainnet beacon data through the public beacon API; nothing bought, no funds move."})
+    memo["memo_md"] = write_md(memo)
+    return memo
+
+
 # ---------------------------------------------------------------- cve gate
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.I)
 
@@ -455,6 +490,8 @@ def main():
     v = s.add_parser("validators", help="check validators are funded before routing delegations or paying fees")
     v.add_argument("--index", type=int, action="append", required=True); v.add_argument("--min-eth", type=float, default=32)
     v.add_argument("--run-cap", type=float, default=0.25)
+    n = s.add_parser("incidents", help="incident report for a validator set, straight from the beacon chain")
+    n.add_argument("--index", type=int, action="append", default=[]); n.add_argument("--from", dest="src")
     g = s.add_parser("cve-gate", help="allow or block a dependency update on its CVEs")
     g.add_argument("--cve", action="append", default=[]); g.add_argument("--from", dest="src")
     g.add_argument("--threshold", type=float, default=7.0); g.add_argument("--max-cves", type=int, default=5)
@@ -473,6 +510,12 @@ def main():
         m = run_validators(a.index, a.min_eth, a.run_cap)
         print(json.dumps({k: m.get(k) for k in ("decision", "reason", "action", "per_validator", "total_cost_usd",
                                                 "latency_s", "memo_hash", "memo_md")}, indent=1))
+        sys.exit({"ALLOW": 0, "HOLD": 1, "REVIEW": 2}[m["decision"]])
+    if a.cmd == "incidents":
+        idx = a.index + (indices_from_file(a.src) if a.src else [])
+        m = run_incidents(idx)
+        print(json.dumps({k: m.get(k) for k in ("decision", "reason", "action", "per_validator", "latency_s",
+                                                "memo_hash", "memo_md")}, indent=1))
         sys.exit({"ALLOW": 0, "HOLD": 1, "REVIEW": 2}[m["decision"]])
     if a.cmd == "wallets":
         ws = a.wallet + (wallets_from_file(a.src) if a.src else [])

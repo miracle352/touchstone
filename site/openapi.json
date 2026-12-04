@@ -1,202 +1,236 @@
 {
-  "openapi": "3.0.1",
-  "info": {
-    "title": "Touchstone Check",
-    "version": "1.0.0",
-    "description": "Free checks against the official source, for agents that move money: sanctions screening of names (OFAC, UN, UK and EU lists) and crypto wallets (OFAC), Ethereum validator balances from the beacon chain, and CVE severity from NVD. Each result also names the Telegraph miner that returns a paid, source-checked answer for the same question. No key needed."
-  },
-  "servers": [
-    {
-      "url": "https://touchstone-main.vercel.app"
-    }
-  ],
-  "paths": {
-    "/api/check/sanctions": {
-      "get": {
-        "operationId": "checkSanctions",
-        "summary": "Is this person or company on a sanctions list (OFAC, UN, UK, EU)?",
-        "description": "Screens a person or company name against the OFAC SDN/alias/consolidated lists, the UN Security Council Consolidated List, the UK Sanctions List and the EU consolidated list. Returns LISTED, POSSIBLE MATCH (spelling variant of a listed person's name) or NOT LISTED, with the matching entries, which lists matched, and each list's publication date. Use before paying or onboarding a counterparty.",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "description": "Person or company name",
-            "schema": {
-              "type": "string"
-            },
-            "example": "Garantex Europe"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Checked result from the official source",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Result"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad input"
-          }
-        }
-      }
-    },
-    "/api/check/wallet": {
-      "get": {
-        "operationId": "checkWallet",
-        "summary": "Is this crypto wallet sanctioned by OFAC?",
-        "description": "Exact match of a crypto address (Ethereum, Solana, Tron, Bitcoin and more) against the 1,065 digital currency addresses OFAC publishes. Use before sending funds to an address.",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "description": "Crypto wallet address",
-            "schema": {
-              "type": "string"
-            },
-            "example": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Checked result from the official source",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Result"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad input"
-          }
-        }
-      }
-    },
-    "/api/check/validator": {
-      "get": {
-        "operationId": "checkValidator",
-        "summary": "Is this Ethereum validator funded?",
-        "description": "Reads the validator's effective balance and status from the beacon chain's finalized state. Returns FUNDED, UNDER 32 ETH or EMPTY. Use before routing stake to a validator or paying its operator.",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "description": "Beacon-chain validator index (a whole number)",
-            "schema": {
-              "type": "string"
-            },
-            "example": "500000"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Checked result from the official source",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Result"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad input"
-          }
-        }
-      }
-    },
-    "/api/check/cve": {
-      "get": {
-        "operationId": "checkCve",
-        "summary": "How severe is this CVE?",
-        "description": "Returns the CVE's CVSS base score from NVD (v3.x, else v4.0, else v2.0) and a severity band. Use before shipping a dependency update.",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "description": "CVE identifier",
-            "schema": {
-              "type": "string"
-            },
-            "example": "CVE-2024-3400"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Checked result from the official source",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Result"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad input"
-          }
-        }
-      }
-    }
-  },
-  "components": {
-    "schemas": {
-      "Result": {
-        "type": "object",
-        "properties": {
-          "verdict": {
-            "type": "string",
-            "description": "LISTED / NOT LISTED, FUNDED / UNDER 32 ETH / EMPTY, or CRITICAL / HIGH / MEDIUM / LOW / UNSCORED"
-          },
-          "listed": {
-            "type": "boolean"
-          },
-          "entries": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "effective_balance_eth": {
-            "type": "number"
-          },
-          "status": {
-            "type": "string"
-          },
-          "cvss_base_score": {
-            "type": "number"
-          },
-          "cvss_version": {
-            "type": "string"
-          },
-          "source": {
-            "type": "string",
-            "description": "The official source the answer came from"
-          },
-          "note": {
-            "type": "string"
-          },
-          "paid_checked_answer": {
-            "type": "object",
-            "description": "The Telegraph miner that sells a source-checked answer to the same question"
-          },
-          "query": {
-            "type": "string"
-          },
-          "checked_at": {
-            "type": "string"
-          }
-        }
-      }
-    }
+ "openapi": "3.0.1",
+ "info": {
+  "title": "Touchstone Check",
+  "version": "1.0.0",
+  "description": "Free checks against the official source, for agents that move money: sanctions screening of names (OFAC, UN, UK and EU lists) and crypto wallets (OFAC), Ethereum validator balances from the beacon chain, and CVE severity from NVD. Each result also names the Telegraph miner that returns a paid, source-checked answer for the same question. No key needed."
+ },
+ "servers": [
+  {
+   "url": "https://touchstone-main.vercel.app"
   }
+ ],
+ "paths": {
+  "/api/check/sanctions": {
+   "get": {
+    "operationId": "checkSanctions",
+    "summary": "Is this person or company on a sanctions list (OFAC, UN, UK, EU)?",
+    "description": "Screens a person or company name against the OFAC SDN/alias/consolidated lists, the UN Security Council Consolidated List, the UK Sanctions List and the EU consolidated list. Returns LISTED, POSSIBLE MATCH (spelling variant of a listed person's name) or NOT LISTED, with the matching entries, which lists matched, and each list's publication date. Use before paying or onboarding a counterparty.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "description": "Person or company name",
+      "schema": {
+       "type": "string"
+      },
+      "example": "Garantex Europe"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Checked result from the official source",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Result"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad input"
+     }
+    }
+   }
+  },
+  "/api/check/wallet": {
+   "get": {
+    "operationId": "checkWallet",
+    "summary": "Is this crypto wallet sanctioned by OFAC?",
+    "description": "Exact match of a crypto address (Ethereum, Solana, Tron, Bitcoin and more) against the 1,065 digital currency addresses OFAC publishes. Use before sending funds to an address.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "description": "Crypto wallet address",
+      "schema": {
+       "type": "string"
+      },
+      "example": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Checked result from the official source",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Result"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad input"
+     }
+    }
+   }
+  },
+  "/api/check/validator": {
+   "get": {
+    "operationId": "checkValidator",
+    "summary": "Is this Ethereum validator funded?",
+    "description": "Reads the validator's effective balance and status from the beacon chain's finalized state. Returns FUNDED, UNDER 32 ETH or EMPTY. Use before routing stake to a validator or paying its operator.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "description": "Beacon-chain validator index (a whole number)",
+      "schema": {
+       "type": "string"
+      },
+      "example": "500000"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Checked result from the official source",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Result"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad input"
+     }
+    }
+   }
+  },
+  "/api/check/cve": {
+   "get": {
+    "operationId": "checkCve",
+    "summary": "How severe is this CVE?",
+    "description": "Returns the CVE's CVSS base score from NVD (v3.x, else v4.0, else v2.0) and a severity band. Use before shipping a dependency update.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "description": "CVE identifier",
+      "schema": {
+       "type": "string"
+      },
+      "example": "CVE-2024-3400"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Checked result from the official source",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Result"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad input"
+     }
+    }
+   }
+  },
+  "/api/check/validators": {
+   "get": {
+    "operationId": "checkValidatorIncidents",
+    "summary": "Incident report for a set of Ethereum validators",
+    "description": "Reads the beacon chain for up to 100 validators: slashed, exited, offline, missed or late attestations in the latest epoch, liveness, ETH on validators with incidents and the estimated cost per day if they stay down. Returns ALLOW (all healthy), HOLD (incidents) or REVIEW. Use before routing stake, paying an operator, or as an on-call check.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "description": "Validator indices separated by commas, e.g. 12,854242,500000 (at most 100)",
+      "schema": {
+       "type": "string"
+      },
+      "example": "12,854242,500000"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Checked result from the official source",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Result"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad input"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Result": {
+    "type": "object",
+    "properties": {
+     "verdict": {
+      "type": "string",
+      "description": "LISTED / NOT LISTED, FUNDED / UNDER 32 ETH / EMPTY, or CRITICAL / HIGH / MEDIUM / LOW / UNSCORED"
+     },
+     "listed": {
+      "type": "boolean"
+     },
+     "entries": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "effective_balance_eth": {
+      "type": "number"
+     },
+     "status": {
+      "type": "string"
+     },
+     "cvss_base_score": {
+      "type": "number"
+     },
+     "cvss_version": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "description": "The official source the answer came from"
+     },
+     "note": {
+      "type": "string"
+     },
+     "paid_checked_answer": {
+      "type": "object",
+      "description": "The Telegraph miner that sells a source-checked answer to the same question"
+     },
+     "query": {
+      "type": "string"
+     },
+     "checked_at": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
 }

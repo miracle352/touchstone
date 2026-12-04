@@ -1,0 +1,100 @@
+{
+ "updated": "2026-12-04T20:41:24Z",
+ "runs": 1,
+ "first_run": "2026-12-04T20:41:24Z",
+ "validators_watched": 252,
+ "active_validators": 252,
+ "validator_checks": 252,
+ "incident_checks": 1,
+ "uptime_pct": 99.603,
+ "latest": {
+  "ts": "2026-12-04T20:41:24Z",
+  "checked_epoch": 493729,
+  "counts": {
+   "HEALTHY": 242,
+   "DEGRADED": 2,
+   "MISSED": 1,
+   "EXITING": 7
+  },
+  "eth_on_validators_with_incidents": 255.0,
+  "estimated_cost_per_day_eth": 0.003097,
+  "incidents": [
+   {
+    "validator_index": 634662,
+    "verdict": "DEGRADED",
+    "why": "attested, but the head vote earned 0 of 2109 gwei (wrong or late head)",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 854242,
+    "verdict": "MISSED",
+    "why": "missed its attestation (source -2054, target -3815 gwei) but was seen live: late or on a fork",
+    "effective_balance_eth": 31.0
+   },
+   {
+    "validator_index": 921018,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 927284,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 967777,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 1319217,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 1510558,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 1642158,
+    "verdict": "DEGRADED",
+    "why": "attested, but the head vote earned 0 of 2109 gwei (wrong or late head)",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 1752570,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 1993570,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   }
+  ]
+ },
+ "repeat_offenders": [],
+ "one_off_incidents": [
+  {
+   "validator_index": 854242,
+   "checks": 1,
+   "incidents": 1,
+   "degraded": 0,
+   "last_verdict": "MISSED",
+   "last_seen": "2026-12-04T20:41:24Z",
+   "incident_runs": [
+    "2026-12-04T20:41:24Z"
+   ]
+  }
+ ],
+ "method": "Every hour: beacon-chain incident report (status, slashing, attestation rewards vs ideal, liveness) for each watched validator. An incident is a missed attestation, offline or slashed. Repeat offender: incidents in two or more runs. Source: public beacon API. Code: bench/validator_watch.py",
+ "watchlist": "https://github.com/miracle352/touchstone/blob/main/bench/validator_watchlist.txt"
+}

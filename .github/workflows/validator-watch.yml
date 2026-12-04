@@ -1,0 +1,31 @@
+# Hourly: incident report over bench/validator_watchlist.txt straight from the beacon chain, kept in
+# results/validator_watch/ and served at /data/validator_watch.json. Public beacon nodes keep only the last few
+# epochs, so this is how uptime history and repeat offenders get collected.
+name: validator watch
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: validator-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tests/test_validators.py
+      - run: python bench/validator_watch.py
+      - name: commit what it saw
+        run: |
+          git add results/validator_watch site/data/validator_watch.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=miracle352 -c user.email=miracle352@users.noreply.github.com \
+            commit -m "Validator watch ($(date -u +%FT%H:%MZ))"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

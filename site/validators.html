@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validator Incidents</title>
+<meta name="description" content="Incident report for Ethereum validators straight from the beacon chain: slashed, exited, offline, missed attestations, ETH at risk and what an offline day costs. Free, no key.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#1a1a1c,#f3f3ee);--muted:light-dark(rgba(26,26,28,.6),rgba(243,243,238,.62));
+--line:light-dark(rgba(26,26,28,.12),rgba(243,243,238,.14));--paper:light-dark(#f8f8f3,#141416);--tag:light-dark(#ebe9d2,#2a291c);
+--lime:#fffe54;--lime-ink:#1a1a1c;--good:light-dark(#3f7d20,#c9f26b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit}
+.top{background:#000;color:#fff}
+.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
+.logo{display:flex;align-items:center;gap:10px;font:500 20px "Inter Tight",Inter,sans-serif;text-decoration:none;color:#fff}
+.nav a.back{font-size:15px;color:rgba(255,255,255,.75);text-decoration:none}
+.hero{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
+.hero h1{font-size:clamp(36px,6vw,64px)}.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:rgba(255,255,255,.75);max-width:60ch;margin-top:16px;font-size:17px}
+.wrap{max-width:1100px;margin:0 auto;padding:48px 20px}
+.tag{display:inline-block;background:var(--tag);font-size:13px;padding:4px 12px;border-radius:8px;margin-bottom:14px}
+.warn{background:var(--paper);border-left:4px solid var(--lime);border-radius:12px;padding:16px 20px;margin-bottom:36px}
+.warn b{font-weight:500}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 48px}
+.way{border:1px solid var(--line);border-radius:18px;padding:18px}
+.way h3{font-size:19px;margin-bottom:6px}.way p{color:var(--muted);font-size:15px;margin:0}
+.miner{border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:18px}
+.mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.mh h2{font-size:28px}.meta{font-size:14px;color:var(--muted)}
+.ok{color:var(--good);font-weight:500}
+.miner > p{color:var(--muted);margin:10px 0 16px;max-width:70ch}
+code{overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0b0c;color:#f3f3ee;border-radius:14px;padding:16px 18px;overflow-x:auto;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;margin:0 0 10px}
+pre .c{color:rgba(243,243,238,.5)}pre .y{color:var(--lime)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lbl{font-size:13px;color:var(--muted);margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--lime-ink);border-radius:999px;padding:9px 18px;text-decoration:none;font-size:15px;margin-top:6px}
+.free{border-top:1px solid var(--line);margin-top:40px;padding-top:36px}
+.free pre{margin-top:12px}
+.foot{color:var(--muted);font-size:14px;margin-top:40px}
+@media(max-width:820px){.ways,.row{grid-template-columns:1fr}}
+
+.box{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.box input{flex:1 1 320px;font:15px "JetBrains Mono",ui-monospace,monospace;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:#141416;color:#f3f3ee}
+.box button{background:var(--lime);color:var(--lime-ink);border:0;border-radius:999px;padding:12px 22px;font:500 15px Inter,sans-serif;cursor:pointer}
+.box button:disabled{opacity:.6;cursor:wait}
+.chips{margin-top:10px;font-size:14px;color:rgba(255,255,255,.6)}.chips a{color:rgba(255,255,255,.85);cursor:pointer;margin-right:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:14px 16px}.stat b{display:block;font:400 26px "Inter Tight",Inter,sans-serif}
+.stat span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:13px}td.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+.v{display:inline-block;border-radius:8px;padding:2px 9px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.v-HEALTHY{background:light-dark(#e3f1d6,#1f3313);color:var(--good)}
+.v-DEGRADED,.v-EXITING,.v-UNKNOWN{background:var(--tag)}
+.v-MISSED,.v-OFFLINE,.v-SLASHED,.v-NOT{background:light-dark(#f6d9d4,#3a1a16);color:light-dark(#9b2a1b,#ff9d8c)}
+.decision{font:400 30px "Inter Tight",Inter,sans-serif;margin:6px 0 4px}
+.muted{color:var(--muted)}.err{color:light-dark(#9b2a1b,#ff9d8c)}
+.tablewrap{overflow-x:auto}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <nav class="nav">
+    <a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="24" height="20" rx="7" fill="#fff"/><path d="M8 18 L14 12 L17 15 L22 10" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="10" r="2.6" fill="#fffe54" stroke="#000" stroke-width="1.4"/></svg>Touchstone</a>
+    <a class="back" href="/">← Back to the site</a>
+  </nav>
+    <div class="hero">
+    <span class="tag" style="background:#2a291c;color:#fffe54">Free, no key · Ethereum mainnet</span>
+    <h1>Which of your validators<br>has a <em>problem right now?</em></h1>
+    <p>Paste validator indices. Touchstone reads the beacon chain and tells you which are slashed, exited, offline or missing attestations, how much ETH sits on them, and what an offline day costs. For staking desks before routing stake, and for operators on call.</p>
+    <form class="box" id="f"><input id="q" value="12,854242,500000,1988512" aria-label="Validator indices" autocomplete="off"><button id="go">Check</button></form>
+    <div class="chips">Try: <a data-q="12,854242,500000,1988512">a mixed set</a><a data-q="1,2,3,4,5,6,7,8,9,10">the first ten</a></div>
+  </div>
+</div>
+<main class="wrap">
+  <section id="out" aria-live="polite"></section>
+  <section style="margin-top:44px">
+    <span class="tag">Watched every hour</span>
+    <h2 style="font-size:34px">252 mainnet validators, checked every hour</h2>
+    <p class="muted" style="max-width:70ch;margin-top:10px">Public beacon nodes keep only the last few epochs, so history has to be collected as it happens. A GitHub Action runs the same report over a fixed random sample of active validators every hour and keeps what it saw. A validator with incidents in two or more runs is a repeat offender: the one to move stake away from before the next outage.</p>
+    <div id="watch" class="muted" style="margin-top:18px">Loading the watch…</div>
+  </section>
+  <section class="free">
+    <span class="tag">Paid, on Telegraph</span>
+    <h2 style="font-size:28px">The same answer for an agent: touchstone-validators</h2>
+    <p class="muted" style="max-width:70ch;margin-top:10px">Registered on Telegraph for <code>VALIDATOR_PERFORMANCE_VERIFY_GENERAL</code>. It answers from the beacon chain itself (no upstream purchase), returns the effective balance plus the performance block above, and costs $0.02 on testnet.</p>
+<pre><span class="c"># one validator, through Telegraph (your Anjoman key)</span>
+curl -X POST https://backend.telegraphprotocol.com/engine/ask/touchstone-validators \
+  -H "Authorization: Bearer $ANJOMAN_KEY" -H "Content-Type: application/json" \
+  -d '{"intent":"VALIDATOR_PERFORMANCE_VERIFY_GENERAL","params":{"validator_index":854242}}'
+
+<span class="c"># a whole set, free</span>
+curl "https://touchstone-main.vercel.app/api/check/validators?q=12,854242,500000"
+
+<span class="c"># as a gate with a sealed memo (exit 0 ALLOW, 1 HOLD, 2 REVIEW)</span>
+python3 ask/guard.py incidents --from my_validators.txt</pre>
+    <p class="foot">How it decides: status and slashing from the head state; the attestation from the epoch's rewards (a negative source or target reward is a miss); liveness from the last epoch. Offline cost = (ideal reward + source/target penalty) × 225 epochs a day, an estimate that ignores inactivity leaks and sync committees. Code: <a href="https://github.com/miracle352/touchstone/blob/main/site/api/_touchstone/validators.py">validators.py</a>.</p>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badge=v=>`<span class="v v-${esc(String(v).split(" ")[0])}">${esc(v)}</span>`;
+const eth=x=>x==null?"–":(+x).toLocaleString(undefined,{maximumFractionDigits:4});
+async function check(q){
+  const b=$("#go");b.disabled=true;$("#out").innerHTML='<p class="muted">Reading the beacon chain…</p>';
+  try{
+    const r=await fetch("/api/check/validators?q="+encodeURIComponent(q));const d=await r.json();
+    if(!r.ok){$("#out").innerHTML=`<p class="err">${esc(d.error||"Something went wrong")}</p>`;return}
+    $("#out").innerHTML=`<span class="tag">Epoch ${d.checked_epoch} · ${esc(d.checked_at)}</span>
+      <div class="decision">${esc(d.decision)} <span class="muted" style="font-size:18px">${esc(d.summary)}</span></div>
+      <div class="stats"><div class="stat"><b>${d.validators.length}</b><span>validators checked</span></div>
+      <div class="stat"><b>${eth(d.eth_on_validators_with_incidents)}</b><span>ETH on validators with incidents</span></div>
+      <div class="stat"><b>${eth(d.estimated_cost_per_day_if_incidents_continue_eth)}</b><span>ETH a day if the down ones stay down</span></div>
+      <div class="stat"><b>${d.latency_s}s</b><span>from the beacon chain</span></div></div>
+      <div class="tablewrap"><table><thead><tr><th>Validator</th><th>Verdict</th><th>Why</th><th>Balance</th><th>Offline cost / day</th></tr></thead><tbody>
+      ${d.validators.map(v=>`<tr><td class="n"><a href="https://beaconcha.in/validator/${v.validator_index}">${v.validator_index}</a></td><td>${badge(v.verdict)}</td><td>${esc(v.why)}</td><td class="n">${v.balance_eth!=null?eth(v.balance_eth)+" ETH":"–"}</td><td class="n">${v.offline_cost_per_day_eth!=null?eth(v.offline_cost_per_day_eth)+" ETH":"–"}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }catch(e){$("#out").innerHTML='<p class="err">The beacon API did not answer. Try again in a moment.</p>'}
+  finally{b.disabled=false}
+}
+$("#f").addEventListener("submit",e=>{e.preventDefault();check($("#q").value)});
+document.querySelectorAll(".chips a").forEach(a=>a.addEventListener("click",()=>{$("#q").value=a.dataset.q;check(a.dataset.q)}));
+fetch("/data/validator_watch.json").then(r=>r.json()).then(s=>{
+  const l=s.latest||{};const rep=s.repeat_offenders||[];
+  $("#watch").innerHTML=`<div class="stats"><div class="stat"><b>${s.runs}</b><span>hourly runs since ${esc((s.first_run||"").slice(0,16).replace("T"," "))} UTC</span></div>
+    <div class="stat"><b>${s.uptime_pct}%</b><span>attestations made, all checks</span></div>
+    <div class="stat"><b>${rep.length}</b><span>repeat offenders</span></div>
+    <div class="stat"><b>${(l.incidents||[]).filter(x=>["MISSED","OFFLINE","SLASHED"].includes(x.verdict)).length}</b><span>down in the latest run (epoch ${l.checked_epoch})</span></div></div>
+    <div class="tablewrap"><table><thead><tr><th>Validator</th><th>Incidents</th><th>Checks</th><th>Last verdict</th></tr></thead><tbody>
+    ${[...rep,...(s.one_off_incidents||[])].slice(0,20).map(p=>`<tr><td class="n"><a href="https://beaconcha.in/validator/${p.validator_index}">${p.validator_index}</a></td><td>${p.incidents}${p.incidents>=2?" · repeat":""}</td><td>${p.checks}</td><td>${badge(p.last_verdict)}</td></tr>`).join("")||'<tr><td colspan="4" class="muted">No incidents yet.</td></tr>'}
+    </tbody></table></div><p class="foot">Updated ${esc(s.updated)} · <a href="/data/validator_watch.json">raw data</a> · <a href="${esc(s.watchlist)}">the watchlist</a></p>`;
+}).catch(()=>{$("#watch").textContent="The watch data is not available right now."});
+check($("#q").value);
+</script>
+</body>
+</html>

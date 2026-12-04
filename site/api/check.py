@@ -2,6 +2,7 @@
    GET /api/check?kind=wallet&q=TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81
    GET /api/check?kind=validator&q=500000
    GET /api/check?kind=cve&q=CVE-2024-3400
+   GET /api/check?kind=validators&q=12,854242,500000   (incident report for up to 100 validators)
 
 Free, no key. Answers straight from the official source (OFAC, UN, UK and EU sanctions lists and the crypto
 addresses OFAC publishes, the Ethereum beacon chain's finalized state, the NVD CVE API), and names the Telegraph
@@ -18,10 +19,12 @@ from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_touchstone"))
 import core  # noqa: E402
+import validators as vreport  # noqa: E402
 
 PAID = {"sanctions": ("touchstone-checked", core.SANCTIONS), "wallet": ("touchstone-checked", core.SANCTIONS),
         "validator": ("touchstone-validators", "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"),
-        "cve": ("touchstone-cve", core.VULN)}
+        "cve": ("touchstone-cve", core.VULN),
+        "validators": ("touchstone-validators", "VALIDATOR_PERFORMANCE_VERIFY_GENERAL")}
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,7}$", re.I)
 
 
@@ -59,6 +62,14 @@ def check(kind, q):
         out = {"verdict": "FUNDED" if gwei >= 32_000_000_000 else ("EMPTY" if gwei == 0 else "UNDER 32 ETH"),
                "validator_index": int(q), "effective_balance_gwei": gwei, "effective_balance_eth": gwei / 1e9,
                "status": status, "source": "Ethereum beacon chain, finalized state (public beacon API)"}
+    elif kind == "validators":
+        parts = [p for p in re.split(r"[\s,;]+", q) if p]
+        if not parts or not all(p.isdigit() and len(p) <= 9 for p in parts):
+            return 400, {"error": "q must be validator indices separated by commas, e.g. 12,854242,500000"}
+        if len(parts) > vreport.MAX_VALIDATORS:
+            return 400, {"error": f"at most {vreport.MAX_VALIDATORS} validators per call"}
+        out = vreport.report([int(p) for p in parts])
+        out["verdict"] = out["decision"]
     elif kind == "cve":
         if not CVE_RE.match(q):
             return 400, {"error": "q must look like CVE-2024-3400"}
@@ -69,7 +80,7 @@ def check(kind, q):
                "cve_id": q.upper(), "cvss_base_score": top, "cvss_version": core.nvd_version(q),
                "source": "NVD CVE API (NIST)"}
     else:
-        return 400, {"error": "kind must be sanctions, wallet, validator or cve"}
+        return 400, {"error": "kind must be sanctions, wallet, validator, validators or cve"}
     slug, intent = PAID[kind]
     out["paid_checked_answer"] = {"telegraph_miner": slug, "intent": intent, "price_usd": 0.02,
                                   "how": f"POST https://backend.telegraphprotocol.com/engine/ask/{slug}",
@@ -96,14 +107,15 @@ class handler(BaseHTTPRequestHandler):
         q = (qs.get("q") or [""])[0].strip()
         if not kind or not q:
             return self._send(200, {"what": "Touchstone Check: free official-source checks for agents",
-                                    "use": "GET /api/check?kind=sanctions|wallet|validator|cve&q=...",
+                                    "use": "GET /api/check?kind=sanctions|wallet|validator|validators|cve&q=...",
                                     "examples": ["/api/check?kind=sanctions&q=Garantex%20Europe",
                                                  "/api/check?kind=wallet&q=TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81",
                                                  "/api/check?kind=validator&q=500000",
+                                                 "/api/check?kind=validators&q=12,854242,500000",
                                                  "/api/check?kind=cve&q=CVE-2024-3400"],
                                     "openapi": "https://touchstone-main.vercel.app/openapi.json"})
-        if len(q) > 120:
-            return self._send(400, {"error": "q too long (max 120 characters)"})
+        if len(q) > (1100 if kind == "validators" else 120):
+            return self._send(400, {"error": "q too long"})
         core._deadline = time.time() + 20
         try:
             code, out = check(kind, q)
