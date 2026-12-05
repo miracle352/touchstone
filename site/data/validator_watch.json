@@ -1,23 +1,36 @@
 {
- "updated": "2026-12-05T12:17:04Z",
- "runs": 4,
+ "updated": "2026-12-05T20:42:59Z",
+ "runs": 5,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
- "active_validators": 252,
- "validator_checks": 1008,
- "incident_checks": 4,
- "uptime_pct": 99.603,
+ "active_validators": 251,
+ "validator_checks": 1255,
+ "incident_checks": 5,
+ "uptime_pct": 99.602,
  "latest": {
-  "ts": "2026-12-05T12:17:04Z",
-  "checked_epoch": 493875,
+  "ts": "2026-12-05T20:42:59Z",
+  "checked_epoch": 493954,
   "counts": {
-   "HEALTHY": 244,
+   "HEALTHY": 242,
+   "EXITING": 8,
    "OFFLINE": 1,
-   "EXITING": 7
+   "NOT ACTIVE": 1
   },
-  "eth_on_validators_with_incidents": 255.0,
-  "estimated_cost_per_day_eth": 0.003098,
+  "eth_on_validators_with_incidents": 319.0,
+  "estimated_cost_per_day_eth": 0.003099,
   "incidents": [
+   {
+    "validator_index": 574309,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 682812,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
    {
     "validator_index": 854242,
     "verdict": "OFFLINE",
@@ -32,8 +45,8 @@
    },
    {
     "validator_index": 927284,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
+    "verdict": "NOT ACTIVE",
+    "why": "status exited_unslashed: not attesting, earns nothing",
     "effective_balance_eth": 32.0
    },
    {
@@ -71,16 +84,17 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 4,
-   "incidents": 4,
+   "checks": 5,
+   "incidents": 5,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-05T12:17:04Z",
+   "last_seen": "2026-12-05T20:42:59Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
     "2026-12-05T02:57:32Z",
-    "2026-12-05T12:17:04Z"
+    "2026-12-05T12:17:04Z",
+    "2026-12-05T20:42:59Z"
    ]
   }
  ],
