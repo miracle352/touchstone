@@ -69,7 +69,7 @@ From the final-day list on the hackathon Discord. Each line points to working ev
 | Opportunity | What Touchstone does today | Evidence |
 |---|---|---|
 | **#34 Commercial Agent Integration** (reusable Coze integration) | Coze plugin `Touchstone_Check` (four tools, published from [/openapi.json](https://touchstone-main.vercel.app/openapi.json)) and the Coze agent *Touchstone Payment Checker*: wallet, payee, validator or CVE before you pay, stake or patch. Submitted to the Coze Agent Store on 2 Dec | [In Coze](#use-it), [screenshot](docs/img/coze_hold.jpg) |
-| **#47 Validator Reliability & Incident Intelligence** | Incident report for any set of validators, straight from the beacon chain: slashed, exited, offline, missed or late attestations, ETH on the validators with incidents and what an offline day costs. Free at [/validators](https://touchstone-main.vercel.app/validators) and `/api/check/validators`, sold through touchstone-validators (reg 6307, now answered from the chain, no upstream buy), as a Guard gate with a sealed memo, and watched every hour over 252 mainnet validators to find repeat offenders. Earlier: ranks 3 and 6 of 16 validator miners said a withdrawn validator still held 32 ETH | [Validator incidents](#validator-incidents-which-validators-have-a-problem-right-now-4-dec), [`results/validator_watch/`](results/validator_watch/) |
+| **#47 Validator Reliability & Incident Intelligence** | Incident report for any set of validators, straight from the beacon chain: slashed, exited, offline, missed or late attestations, ETH on the validators with incidents and what an offline day costs. Free at [/validators](https://touchstone-main.vercel.app/validators) and `/api/check/validators`, sold through touchstone-validators (reg 6307, now answered from the chain, no upstream buy), as a Guard gate with a sealed memo, and watched on a schedule over 252 mainnet validators to find repeat offenders (854242 is the first: incidents in 2+ runs). Earlier: ranks 3 and 6 of 16 validator miners said a withdrawn validator still held 32 ETH | [Validator incidents](#validator-incidents-which-validators-have-a-problem-right-now-4-dec), [`results/validator_watch/`](results/validator_watch/) |
 | **#33 Security Operations Intelligence** | CVE gate: buys a CVSS score, confirms it on NVD, blocks a dependency update at 7.0 or above; GitHub Action reads pip-audit / npm audit / osv-scanner output. Real run: Log4Shell + CVE-2024-3400 → BLOCK | [Guard](#touchstone-guard-buy-check-then-act), `action.yml` |
 | **#56 Recurring intelligence business with costs and margins** | Miner sells at $0.02; sanctions now answered from the lists at no upstream cost, CVE and validators buy at about $0.01. Worked costs for a payout desk (1,000 screens ≈ $20 a month) and a CI pipeline ($0.50 to $1 a month) | [Two buyers](#two-buyers-worked-through), [Keeping it running](#keeping-it-running) |
 | **#55 Funded workflows between independent agents** | Solana devnet agent pays an invoice only after two checked screens clear; a2taka's Escalation Ledger routes on Touchstone's pick data | [Solana](#wallet-addresses-not-just-names-added-1-dec), [Who has used it](#who-has-used-it) |
@@ -611,9 +611,9 @@ routing to an empty validator; 12 and 1988512 (a consolidated 1,969 ETH validato
 A sweep of 1,000 random indices found 252 active: 242 healthy, 7 exiting, 2 with a wrong head vote and 1 offline.
 Those 252 are now the [watchlist](bench/validator_watchlist.txt).
 
-**Watched every hour.** Public beacon nodes keep only the last few epochs, so history has to be collected as it
-happens. [`validator-watch.yml`](.github/workflows/validator-watch.yml) runs the report over the watchlist every
-hour and keeps what it saw in [`results/validator_watch/`](results/validator_watch/) (served at
+**Watched on a schedule.** Public beacon nodes keep only the last few epochs, so history has to be collected as it
+happens. [`validator-watch.yml`](.github/workflows/validator-watch.yml) runs the report over the watchlist on an
+hourly schedule (GitHub runs scheduled jobs when it has capacity: 5 runs in the first 24 hours) and keeps what it saw in [`results/validator_watch/`](results/validator_watch/) (served at
 [/data/validator_watch.json](https://touchstone-main.vercel.app/data/validator_watch.json)): uptime across all checks,
 and repeat offenders, validators with incidents in two or more runs. Those are the ones to move stake away from before
 the next outage. Tests: `python3 tests/test_validators.py` (no network).
@@ -735,7 +735,7 @@ works step by step, reproducing every number offline, the evidence files, and tr
 - 2 Dec: the outside and cross-test calls in [Who has used it](#who-has-used-it)
 - 3 Dec: names screened against OFAC, UN, UK and EU; the name-matching benchmark; daily list refresh
 - 4 Dec: touchstone-checked answers sanctions screens straight from the lists (about 0.4 s, was about 26 s); set `TOUCHSTONE_SANCTIONS_MODE=upstream` to go back to buy-and-check
-- 4 Dec: validator incident reports (free page, free API, Guard `incidents`, hourly watch of 252 mainnet validators); touchstone-validators answers from the beacon chain (`beacon-direct`)
+- 4 Dec: validator incident reports (free page, free API, Guard `incidents`, scheduled watch of 252 mainnet validators); touchstone-validators answers from the beacon chain (`beacon-direct`)
 
 ## License
 

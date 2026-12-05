@@ -87,9 +87,9 @@ th{font-weight:500;color:var(--muted);font-size:13px}td.n{font-family:"JetBrains
 <main class="wrap">
   <section id="out" aria-live="polite"></section>
   <section style="margin-top:44px">
-    <span class="tag">Watched every hour</span>
-    <h2 style="font-size:34px">252 mainnet validators, checked every hour</h2>
-    <p class="muted" style="max-width:70ch;margin-top:10px">Public beacon nodes keep only the last few epochs, so history has to be collected as it happens. A GitHub Action runs the same report over a fixed random sample of active validators every hour and keeps what it saw. A validator with incidents in two or more runs is a repeat offender: the one to move stake away from before the next outage.</p>
+    <span class="tag">Watched on a schedule</span>
+    <h2 style="font-size:34px">252 mainnet validators, checked again and again</h2>
+    <p class="muted" style="max-width:70ch;margin-top:10px">Public beacon nodes keep only the last few epochs, so history has to be collected as it happens. A GitHub Action runs the same report over a fixed random sample of active validators on an hourly schedule (GitHub runs scheduled jobs when it has capacity, so in practice every few hours) and keeps what it saw. A validator with incidents in two or more runs is a repeat offender: the one to move stake away from before the next outage.</p>
     <div id="watch" class="muted" style="margin-top:18px">Loading the watch…</div>
   </section>
   <section class="free">
@@ -135,7 +135,7 @@ $("#f").addEventListener("submit",e=>{e.preventDefault();check($("#q").value)});
 document.querySelectorAll(".chips a").forEach(a=>a.addEventListener("click",()=>{$("#q").value=a.dataset.q;check(a.dataset.q)}));
 fetch("/data/validator_watch.json").then(r=>r.json()).then(s=>{
   const l=s.latest||{};const rep=s.repeat_offenders||[];
-  $("#watch").innerHTML=`<div class="stats"><div class="stat"><b>${s.runs}</b><span>hourly runs since ${esc((s.first_run||"").slice(0,16).replace("T"," "))} UTC</span></div>
+  $("#watch").innerHTML=`<div class="stats"><div class="stat"><b>${s.runs}</b><span>runs since ${esc((s.first_run||"").slice(0,16).replace("T"," "))} UTC</span></div>
     <div class="stat"><b>${s.uptime_pct}%</b><span>attestations made, all checks</span></div>
     <div class="stat"><b>${rep.length}</b><span>repeat offenders</span></div>
     <div class="stat"><b>${(l.incidents||[]).filter(x=>["MISSED","OFFLINE","SLASHED"].includes(x.verdict)).length}</b><span>down in the latest run (epoch ${l.checked_epoch})</span></div></div>
