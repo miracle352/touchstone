@@ -1,23 +1,22 @@
 {
- "updated": "2026-12-04T20:45:31Z",
- "runs": 2,
+ "updated": "2026-12-05T02:57:32Z",
+ "runs": 3,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 252,
- "validator_checks": 504,
- "incident_checks": 2,
+ "validator_checks": 756,
+ "incident_checks": 3,
  "uptime_pct": 99.603,
  "latest": {
-  "ts": "2026-12-04T20:45:31Z",
-  "checked_epoch": 493730,
+  "ts": "2026-12-05T02:57:32Z",
+  "checked_epoch": 493788,
   "counts": {
-   "HEALTHY": 243,
+   "HEALTHY": 244,
    "OFFLINE": 1,
-   "EXITING": 7,
-   "DEGRADED": 1
+   "EXITING": 7
   },
   "eth_on_validators_with_incidents": 255.0,
-  "estimated_cost_per_day_eth": 0.003097,
+  "estimated_cost_per_day_eth": 0.003098,
   "incidents": [
    {
     "validator_index": 854242,
@@ -56,12 +55,6 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1673438,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2109 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 1752570,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
@@ -78,14 +71,15 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 2,
-   "incidents": 2,
+   "checks": 3,
+   "incidents": 3,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-04T20:45:31Z",
+   "last_seen": "2026-12-05T02:57:32Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
-    "2026-12-04T20:45:31Z"
+    "2026-12-04T20:45:31Z",
+    "2026-12-05T02:57:32Z"
    ]
   }
  ],
