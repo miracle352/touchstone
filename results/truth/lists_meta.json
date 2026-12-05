@@ -1,51 +1,51 @@
 {
  "eu.xml": {
   "bytes": 26057792,
-  "fetched_at": "2026-12-04T14:02:43Z",
+  "fetched_at": "2026-12-05T14:28:26Z",
   "published": "2026-11-27",
   "sha256": "f12da5aeef57e6df3c80cf1f16aede5a70641d279f53553810bdb545820e7938",
   "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw"
  },
  "ofac_alt.csv": {
   "bytes": 1066862,
-  "fetched_at": "2026-12-04T14:02:23Z",
+  "fetched_at": "2026-12-05T14:28:06Z",
   "published": null,
   "sha256": "006a629ea4195a80e11a883745129fba643a85f9994a37da1ca09092cbeb9cee",
   "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV"
  },
  "ofac_cons.csv": {
   "bytes": 268568,
-  "fetched_at": "2026-12-04T14:02:24Z",
+  "fetched_at": "2026-12-05T14:28:06Z",
   "published": null,
   "sha256": "4fe4f7faf8c5c329bb9f7cd5e145794aa267b21ec2ee5df82bacdd1d60a20545",
   "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_PRIM.CSV"
  },
  "ofac_sdn.csv": {
   "bytes": 5855533,
-  "fetched_at": "2026-12-04T14:02:22Z",
+  "fetched_at": "2026-12-05T14:28:04Z",
   "published": null,
   "sha256": "f97466c0c602c0924a403d139887fd76aa636c352ad9863f45e5823e47ad8a08",
   "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV"
  },
  "ofac_sdn.xml": {
   "bytes": 29659526,
-  "fetched_at": "2026-12-04T14:02:21Z",
+  "fetched_at": "2026-12-05T14:28:03Z",
   "published": "2026-12-02",
   "sha256": "9f16afc9ae4af5bd81f984ceccc81774dbd3218def62bcd553dfd1e3aea87274",
   "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML"
  },
  "uk.xml": {
   "bytes": 22294404,
-  "fetched_at": "2026-12-04T14:02:25Z",
+  "fetched_at": "2026-12-05T14:28:08Z",
   "published": "2026-12-02",
   "sha256": "af8acf7d5babcc80b02c86bc699d09817b45e6c78ef025c22ec005ab8c4321a4",
   "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
  },
  "un.xml": {
   "bytes": 2182296,
-  "fetched_at": "2026-12-04T14:02:24Z",
-  "published": "2026-12-04",
-  "sha256": "ce275873bc170041186751b0c6bd9cc493754fa69674cee4714cde2d8ee137c0",
+  "fetched_at": "2026-12-05T14:28:07Z",
+  "published": "2026-12-05",
+  "sha256": "11f53a423b9c23aabd6c4ffaa64539978de7f644cece2640e00df5b264d1e294",
   "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml"
  }
 }
