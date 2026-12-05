@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-05T02:57:32Z",
- "runs": 3,
+ "updated": "2026-12-05T12:17:04Z",
+ "runs": 4,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 252,
- "validator_checks": 756,
- "incident_checks": 3,
+ "validator_checks": 1008,
+ "incident_checks": 4,
  "uptime_pct": 99.603,
  "latest": {
-  "ts": "2026-12-05T02:57:32Z",
-  "checked_epoch": 493788,
+  "ts": "2026-12-05T12:17:04Z",
+  "checked_epoch": 493875,
   "counts": {
    "HEALTHY": 244,
    "OFFLINE": 1,
@@ -71,15 +71,16 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 3,
-   "incidents": 3,
+   "checks": 4,
+   "incidents": 4,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-05T02:57:32Z",
+   "last_seen": "2026-12-05T12:17:04Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
-    "2026-12-05T02:57:32Z"
+    "2026-12-05T02:57:32Z",
+    "2026-12-05T12:17:04Z"
    ]
   }
  ],
