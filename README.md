@@ -608,6 +608,13 @@ and about 0.0031 ETH a day at stake if it stays down; 500000 is `withdrawal_done
 routing to an empty validator; 12 and 1988512 (a consolidated 1,969 ETH validator) attested on time. Memo:
 `results/guard/2026-12-04T204038Z_incidents.md`.
 
+Paid through Telegraph after the switch (6 Dec, epoch 127): `POST /engine/ask/touchstone-validators
+{"validator_index": 854242}` → `effective_balance: 31000000000` (31 ETH, matching the beacon chain), 1.98 s,
+$0.02, signal `0x7fc96147…0ae750` (re-check: `GET https://devnode.telegraphprotocol.com/engine/v1/signal/<hash>`),
+receipt `0x52836af2…937110`. The network returns the registered `effective_balance` field; the performance block is
+in the miner's own response and on the free API. Through the watch, 854242 has been offline in 5 of 5 runs, the first
+repeat offender.
+
 A sweep of 1,000 random indices found 252 active: 242 healthy, 7 exiting, 2 with a wrong head vote and 1 offline.
 Those 252 are now the [watchlist](bench/validator_watchlist.txt).
 
