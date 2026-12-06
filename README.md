@@ -20,6 +20,10 @@ itself. For `SANCTIONS_SCREENING_MATCH_GENERAL` and `VULNERABILITY_TRIAGE_GENERA
 that has actually been right, checks it against the sanctions lists (OFAC, UN, UK, EU) or NVD, and only answers if
 it matches. $0.02 a call. Since 4 Dec, sanctions screens are answered straight from the four official lists
 instead (about 0.4 s instead of about 26 s, no upstream purchase, source `lists-direct` with each list's date).
+Paid through Telegraph after the switch (6 Dec, epoch 127): `{"name": "Garantex Europe"}` → `matched: true`,
+GARANTEX EUROPE OU on OFAC (entry 36025) and UK (RUS1421), `match_score 1`, 1.75 s, $0.02, signal
+`0x95b2f307…84973e`, receipt `0xe710c16e…ebdd756`. The network's own validator spot check of the sanctions intent
+scored it 1.000 in epoch 125, after the switch.
 **Approved by the network's own validation for sanctions screening** (3 of 4 passed, 30 Nov). Any Telegraph app can
 buy from it like any other miner. **Touchstone Guard** turns the checked answer into a decision (RELEASE / HOLD /
 REVIEW a payout, pay or refuse to pay on Solana devnet, clear or hold a batch of wallets or validators, ALLOW / BLOCK a
