@@ -1,41 +1,28 @@
 {
- "updated": "2026-12-06T12:14:55Z",
- "runs": 7,
+ "updated": "2026-12-06T20:44:08Z",
+ "runs": 8,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 249,
- "validator_checks": 1743,
- "incident_checks": 7,
+ "validator_checks": 1992,
+ "incident_checks": 8,
  "uptime_pct": 99.598,
  "latest": {
-  "ts": "2026-12-06T12:14:55Z",
-  "checked_epoch": 494100,
+  "ts": "2026-12-06T20:44:08Z",
+  "checked_epoch": 494179,
   "counts": {
-   "HEALTHY": 229,
-   "DEGRADED": 11,
+   "HEALTHY": 240,
    "NOT ACTIVE": 3,
    "EXITING": 8,
    "OFFLINE": 1
   },
   "eth_on_validators_with_incidents": 383.0,
-  "estimated_cost_per_day_eth": 0.003078,
+  "estimated_cost_per_day_eth": 0.003099,
   "incidents": [
-   {
-    "validator_index": 94347,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
    {
     "validator_index": 574309,
     "verdict": "NOT ACTIVE",
     "why": "status exited_unslashed: not attesting, earns nothing",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 575183,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    },
    {
@@ -51,12 +38,6 @@
     "effective_balance_eth": 31.0
    },
    {
-    "validator_index": 892463,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 921018,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
@@ -65,7 +46,7 @@
    {
     "validator_index": 927284,
     "verdict": "NOT ACTIVE",
-    "why": "status exited_unslashed: not attesting, earns nothing",
+    "why": "status withdrawal_possible: not attesting, earns nothing",
     "effective_balance_eth": 32.0
    },
    {
@@ -75,51 +56,15 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1079010,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 1319217,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1368760,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 1510558,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 1527319,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 1527770,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 1535884,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 1621160,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    },
    {
@@ -141,21 +86,9 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 2007485,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 2019653,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 2099688,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2044 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    }
   ]
@@ -163,11 +96,11 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 7,
-   "incidents": 7,
+   "checks": 8,
+   "incidents": 8,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-06T12:14:55Z",
+   "last_seen": "2026-12-06T20:44:08Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
@@ -175,7 +108,8 @@
     "2026-12-05T12:17:04Z",
     "2026-12-05T20:42:59Z",
     "2026-12-06T02:28:09Z",
-    "2026-12-06T12:14:55Z"
+    "2026-12-06T12:14:55Z",
+    "2026-12-06T20:44:08Z"
    ]
   }
  ],
