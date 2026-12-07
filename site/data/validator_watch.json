@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-06T20:44:08Z",
- "runs": 8,
+ "updated": "2026-12-07T02:41:58Z",
+ "runs": 9,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
- "active_validators": 249,
- "validator_checks": 1992,
- "incident_checks": 8,
- "uptime_pct": 99.598,
+ "active_validators": 248,
+ "validator_checks": 2232,
+ "incident_checks": 9,
+ "uptime_pct": 99.597,
  "latest": {
-  "ts": "2026-12-06T20:44:08Z",
-  "checked_epoch": 494179,
+  "ts": "2026-12-07T02:41:58Z",
+  "checked_epoch": 494235,
   "counts": {
-   "HEALTHY": 240,
-   "NOT ACTIVE": 3,
+   "HEALTHY": 239,
+   "NOT ACTIVE": 4,
    "EXITING": 8,
    "OFFLINE": 1
   },
@@ -22,8 +22,8 @@
    {
     "validator_index": 574309,
     "verdict": "NOT ACTIVE",
-    "why": "status exited_unslashed: not attesting, earns nothing",
-    "effective_balance_eth": 32.0
+    "why": "status withdrawal_done: not attesting, earns nothing",
+    "effective_balance_eth": 0.0
    },
    {
     "validator_index": 682812,
@@ -51,8 +51,8 @@
    },
    {
     "validator_index": 967777,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
+    "verdict": "NOT ACTIVE",
+    "why": "status exited_unslashed: not attesting, earns nothing",
     "effective_balance_eth": 32.0
    },
    {
@@ -69,6 +69,12 @@
    },
    {
     "validator_index": 1752570,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 1800382,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
     "effective_balance_eth": 32.0
@@ -96,11 +102,11 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 8,
-   "incidents": 8,
+   "checks": 9,
+   "incidents": 9,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-06T20:44:08Z",
+   "last_seen": "2026-12-07T02:41:58Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
@@ -109,7 +115,8 @@
     "2026-12-05T20:42:59Z",
     "2026-12-06T02:28:09Z",
     "2026-12-06T12:14:55Z",
-    "2026-12-06T20:44:08Z"
+    "2026-12-06T20:44:08Z",
+    "2026-12-07T02:41:58Z"
    ]
   }
  ],
