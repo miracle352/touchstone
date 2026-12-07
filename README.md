@@ -722,6 +722,13 @@ measuring their own); investor567768, LiveCert and OathCast (truth sources); Tak
 is different in one way: it checks the ranking the network actually routes on, using answers bought from the
 network, against sources outside it.
 
+**Cachet** ([`cachet-sanctions`](https://sanctions.ajkadri.dev), registration 6209, by @Web3AJ_) is the sanctions
+miner Touchstone chose on measured accuracy: 16/16 right against the official lists while it sat at rank 3, so
+Touchstone Guard's payout and wallet gates bought their screens from it (38 paid asks, 29 Nov to 1 Dec, receipts
+in `results/asks.jsonl`), and `/api/pick` lists it first for sanctions. Cachet also screens against the US
+Consolidated Screening List, which Touchstone's own lists (OFAC, UN, UK, EU) don't cover: if you need the CSL, use
+Cachet. Cachet lists Touchstone Guard among the apps that use it.
+
 The tokenizer port and offline runner follow Telegraph's evaluator kit. Truth data comes from NVD, OFAC, Google
 Public DNS, the World Bank, Ethereum public RPC (publicnode), Open-Meteo, OpenAlex and Crossref.
 
