@@ -1,29 +1,35 @@
 {
- "updated": "2026-12-08T03:40:27Z",
- "runs": 11,
+ "updated": "2026-12-08T15:42:47Z",
+ "runs": 12,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 247,
- "validator_checks": 2717,
- "incident_checks": 14,
- "uptime_pct": 99.485,
+ "validator_checks": 2964,
+ "incident_checks": 18,
+ "uptime_pct": 99.393,
  "latest": {
-  "ts": "2026-12-08T03:40:27Z",
-  "checked_epoch": 494469,
+  "ts": "2026-12-08T15:42:47Z",
+  "checked_epoch": 494582,
   "counts": {
-   "HEALTHY": 219,
-   "DEGRADED": 9,
-   "EXITING": 15,
+   "HEALTHY": 225,
+   "DEGRADED": 2,
+   "EXITING": 16,
    "NOT ACTIVE": 5,
    "OFFLINE": 4
   },
-  "eth_on_validators_with_incidents": 703.0,
-  "estimated_cost_per_day_eth": 0.012481,
+  "eth_on_validators_with_incidents": 639.0,
+  "estimated_cost_per_day_eth": 0.012478,
   "incidents": [
    {
-    "validator_index": 352667,
+    "validator_index": 144480,
     "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
+    "why": "attested, but the head vote earned 0 of 2021 gwei (wrong or late head)",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 373423,
+    "verdict": "DEGRADED",
+    "why": "attested, but the head vote earned 0 of 2021 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    },
    {
@@ -45,18 +51,6 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 716231,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 817643,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 854242,
     "verdict": "OFFLINE",
     "why": "missed its attestation (source -2054, target -3815 gwei) and was not seen live",
@@ -71,14 +65,14 @@
    {
     "validator_index": 927284,
     "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_possible: not attesting, earns nothing",
-    "effective_balance_eth": 32.0
+    "why": "status withdrawal_done: not attesting, earns nothing",
+    "effective_balance_eth": 0.0
    },
    {
     "validator_index": 967777,
     "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_possible: not attesting, earns nothing",
-    "effective_balance_eth": 32.0
+    "why": "status withdrawal_done: not attesting, earns nothing",
+    "effective_balance_eth": 0.0
    },
    {
     "validator_index": 1079010,
@@ -87,21 +81,15 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1269951,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
+    "validator_index": 1308590,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
     "effective_balance_eth": 32.0
    },
    {
     "validator_index": 1319217,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 1366329,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    },
    {
@@ -165,12 +153,6 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1677896,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
     "validator_index": 1752570,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
@@ -179,32 +161,14 @@
    {
     "validator_index": 1800382,
     "verdict": "NOT ACTIVE",
-    "why": "status exited_unslashed: not attesting, earns nothing",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 1818841,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 1954501,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
+    "why": "status withdrawal_done: not attesting, earns nothing",
+    "effective_balance_eth": 0.0
    },
    {
     "validator_index": 1971658,
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_done: not attesting, earns nothing",
     "effective_balance_eth": 0.0
-   },
-   {
-    "validator_index": 1991299,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2025 gwei (wrong or late head)",
-    "effective_balance_eth": 32.0
    },
    {
     "validator_index": 1993570,
@@ -223,11 +187,11 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 11,
-   "incidents": 11,
+   "checks": 12,
+   "incidents": 12,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-08T03:40:27Z",
+   "last_seen": "2026-12-08T15:42:47Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
@@ -239,45 +203,48 @@
     "2026-12-06T20:44:08Z",
     "2026-12-07T02:41:58Z",
     "2026-12-07T13:52:40Z",
-    "2026-12-08T03:40:27Z"
+    "2026-12-08T03:40:27Z",
+    "2026-12-08T15:42:47Z"
    ]
-  }
- ],
- "one_off_incidents": [
+  },
   {
    "validator_index": 1444018,
-   "checks": 11,
-   "incidents": 1,
+   "checks": 12,
+   "incidents": 2,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-08T03:40:27Z",
+   "last_seen": "2026-12-08T15:42:47Z",
    "incident_runs": [
-    "2026-12-08T03:40:27Z"
+    "2026-12-08T03:40:27Z",
+    "2026-12-08T15:42:47Z"
    ]
   },
   {
    "validator_index": 1491337,
-   "checks": 11,
-   "incidents": 1,
+   "checks": 12,
+   "incidents": 2,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-08T03:40:27Z",
+   "last_seen": "2026-12-08T15:42:47Z",
    "incident_runs": [
-    "2026-12-08T03:40:27Z"
+    "2026-12-08T03:40:27Z",
+    "2026-12-08T15:42:47Z"
    ]
   },
   {
    "validator_index": 1538050,
-   "checks": 11,
-   "incidents": 1,
+   "checks": 12,
+   "incidents": 2,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-08T03:40:27Z",
+   "last_seen": "2026-12-08T15:42:47Z",
    "incident_runs": [
-    "2026-12-08T03:40:27Z"
+    "2026-12-08T03:40:27Z",
+    "2026-12-08T15:42:47Z"
    ]
   }
  ],
+ "one_off_incidents": [],
  "method": "Every hour: beacon-chain incident report (status, slashing, attestation rewards vs ideal, liveness) for each watched validator. An incident is a missed attestation, offline or slashed. Repeat offender: incidents in two or more runs. Source: public beacon API. Code: bench/validator_watch.py",
  "watchlist": "https://github.com/miracle352/touchstone/blob/main/bench/validator_watchlist.txt"
 }
