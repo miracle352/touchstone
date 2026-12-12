@@ -1,35 +1,28 @@
 {
- "updated": "2026-12-11T12:09:17Z",
- "runs": 17,
+ "updated": "2026-12-12T05:58:36Z",
+ "runs": 18,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 246,
- "validator_checks": 4182,
- "incident_checks": 23,
- "uptime_pct": 99.45,
+ "validator_checks": 4428,
+ "incident_checks": 24,
+ "uptime_pct": 99.458,
  "latest": {
-  "ts": "2026-12-11T12:09:17Z",
-  "checked_epoch": 495224,
+  "ts": "2026-12-12T05:58:36Z",
+  "checked_epoch": 495391,
   "counts": {
-   "HEALTHY": 220,
-   "EXITING": 22,
-   "DEGRADED": 3,
+   "HEALTHY": 221,
+   "EXITING": 24,
    "NOT ACTIVE": 6,
    "OFFLINE": 1
   },
-  "eth_on_validators_with_incidents": 767.0,
-  "estimated_cost_per_day_eth": 0.003083,
+  "eth_on_validators_with_incidents": 831.0,
+  "estimated_cost_per_day_eth": 0.003109,
   "incidents": [
    {
     "validator_index": 12040,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 380477,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2046 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    },
    {
@@ -53,7 +46,7 @@
    {
     "validator_index": 854242,
     "verdict": "OFFLINE",
-    "why": "missed its attestation (source -2054, target -3815 gwei) and was not seen live",
+    "why": "missed its attestation (source -2061, target -3828 gwei) and was not seen live",
     "effective_balance_eth": 31.0
    },
    {
@@ -70,8 +63,8 @@
    },
    {
     "validator_index": 937775,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2046 gwei (wrong or late head)",
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
     "effective_balance_eth": 32.0
    },
    {
@@ -141,13 +134,13 @@
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1661236,
-    "verdict": "DEGRADED",
-    "why": "attested, but the head vote earned 0 of 2046 gwei (wrong or late head)",
+    "validator_index": 1673438,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
     "effective_balance_eth": 32.0
    },
    {
-    "validator_index": 1673438,
+    "validator_index": 1711989,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
     "effective_balance_eth": 32.0
@@ -185,7 +178,7 @@
    {
     "validator_index": 1993570,
     "verdict": "NOT ACTIVE",
-    "why": "status exited_unslashed: not attesting, earns nothing",
+    "why": "status withdrawal_possible: not attesting, earns nothing",
     "effective_balance_eth": 32.0
    },
    {
@@ -217,11 +210,11 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 17,
-   "incidents": 17,
+   "checks": 18,
+   "incidents": 18,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-11T12:09:17Z",
+   "last_seen": "2026-12-12T05:58:36Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
@@ -239,16 +232,17 @@
     "2026-12-09T15:07:00Z",
     "2026-12-10T05:49:55Z",
     "2026-12-10T23:10:58Z",
-    "2026-12-11T12:09:17Z"
+    "2026-12-11T12:09:17Z",
+    "2026-12-12T05:58:36Z"
    ]
   },
   {
    "validator_index": 1444018,
-   "checks": 17,
+   "checks": 18,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-11T12:09:17Z",
+   "last_seen": "2026-12-12T05:58:36Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -256,11 +250,11 @@
   },
   {
    "validator_index": 1491337,
-   "checks": 17,
+   "checks": 18,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-11T12:09:17Z",
+   "last_seen": "2026-12-12T05:58:36Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -268,11 +262,11 @@
   },
   {
    "validator_index": 1538050,
-   "checks": 17,
+   "checks": 18,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-11T12:09:17Z",
+   "last_seen": "2026-12-12T05:58:36Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
