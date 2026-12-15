@@ -38,18 +38,31 @@ def watchlist() -> list[int]:
 def run_once(report=None) -> dict:
     rep = report or v.report
     ids = watchlist()
-    rows, eth, cost, epochs = [], 0.0, 0.0, []
+    rows, eth, cost, epochs, skipped = [], 0.0, 0.0, [], 0
     for k in range(0, len(ids), v.MAX_VALIDATORS):
-        r = rep(ids[k:k + v.MAX_VALIDATORS])
+        batch = ids[k:k + v.MAX_VALIDATORS]
+        r = None
+        for attempt in range(3):  # public beacon nodes time out now and then
+            try:
+                r = rep(batch)
+                break
+            except (OSError, ValueError, KeyError) as e:
+                print(f"batch {k // v.MAX_VALIDATORS} attempt {attempt + 1} failed: {e}", file=sys.stderr)
+                time.sleep(10)
+        if r is None:
+            skipped += len(batch)
+            continue
         rows += r["validators"]
         eth += r["eth_on_validators_with_incidents"]
         cost += r["estimated_cost_per_day_if_incidents_continue_eth"]
         epochs.append(r["checked_epoch"])
+    if not rows:
+        raise SystemExit("beacon API unreachable for every batch; nothing recorded")
     counts = {}
     for x in rows:
         counts[x["verdict"]] = counts.get(x["verdict"], 0) + 1
     return {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "checked_epoch": min(epochs),
-            "validators": len(rows), "counts": counts, "eth_on_validators_with_incidents": eth,
+            "validators": len(rows), "skipped": skipped, "counts": counts, "eth_on_validators_with_incidents": eth,
             "estimated_cost_per_day_eth": round(cost, 6),
             "incidents": [{"validator_index": x["validator_index"], "verdict": x["verdict"], "why": x["why"],
                            "effective_balance_eth": x.get("effective_balance_eth")}
