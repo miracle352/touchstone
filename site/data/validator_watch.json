@@ -1,35 +1,28 @@
 {
- "updated": "2026-12-15T14:51:57Z",
- "runs": 23,
+ "updated": "2026-12-16T07:03:45Z",
+ "runs": 24,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
- "active_validators": 238,
- "validator_checks": 5474,
- "incident_checks": 30,
- "uptime_pct": 99.452,
+ "active_validators": 236,
+ "validator_checks": 5664,
+ "incident_checks": 31,
+ "uptime_pct": 99.453,
  "latest": {
-  "ts": "2026-12-15T14:51:57Z",
-  "checked_epoch": 496149,
+  "ts": "2026-12-16T07:03:45Z",
+  "checked_epoch": 496301,
   "counts": {
-   "HEALTHY": 213,
-   "EXITING": 23,
-   "MISSED": 1,
-   "NOT ACTIVE": 14,
+   "HEALTHY": 207,
+   "EXITING": 28,
+   "NOT ACTIVE": 16,
    "OFFLINE": 1
   },
-  "eth_on_validators_with_incidents": 991.0,
-  "estimated_cost_per_day_eth": 0.006319,
+  "eth_on_validators_with_incidents": 1151.0,
+  "estimated_cost_per_day_eth": 0.003109,
   "incidents": [
    {
     "validator_index": 12040,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 43879,
-    "verdict": "MISSED",
-    "why": "missed its attestation (source -2128, target -3952 gwei) but was seen live: late or on a fork",
     "effective_balance_eth": 32.0
    },
    {
@@ -43,6 +36,12 @@
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_done: not attesting, earns nothing",
     "effective_balance_eth": 0.0
+   },
+   {
+    "validator_index": 603414,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
    },
    {
     "validator_index": 634591,
@@ -73,6 +72,12 @@
     "verdict": "OFFLINE",
     "why": "missed its attestation (source -2061, target -3828 gwei) and was not seen live",
     "effective_balance_eth": 31.0
+   },
+   {
+    "validator_index": 892463,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
    },
    {
     "validator_index": 921018,
@@ -124,8 +129,8 @@
    },
    {
     "validator_index": 1510558,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
+    "verdict": "NOT ACTIVE",
+    "why": "status exited_unslashed: not attesting, earns nothing",
     "effective_balance_eth": 32.0
    },
    {
@@ -133,6 +138,12 @@
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_done: not attesting, earns nothing",
     "effective_balance_eth": 0.0
+   },
+   {
+    "validator_index": 1548761,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
    },
    {
     "validator_index": 1568150,
@@ -201,6 +212,12 @@
     "effective_balance_eth": 32.0
    },
    {
+    "validator_index": 1954501,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
     "validator_index": 1971658,
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_done: not attesting, earns nothing",
@@ -208,15 +225,15 @@
    },
    {
     "validator_index": 1989597,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
+    "verdict": "NOT ACTIVE",
+    "why": "status exited_unslashed: not attesting, earns nothing",
     "effective_balance_eth": 32.0
    },
    {
     "validator_index": 1990341,
     "verdict": "NOT ACTIVE",
-    "why": "status exited_unslashed: not attesting, earns nothing",
-    "effective_balance_eth": 32.0
+    "why": "status withdrawal_done: not attesting, earns nothing",
+    "effective_balance_eth": 0.0
    },
    {
     "validator_index": 1993570,
@@ -235,6 +252,24 @@
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_done: not attesting, earns nothing",
     "effective_balance_eth": 0.0
+   },
+   {
+    "validator_index": 2054472,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 2062322,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 2072786,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
    },
    {
     "validator_index": 2079098,
@@ -259,11 +294,11 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 23,
-   "incidents": 23,
+   "checks": 24,
+   "incidents": 24,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-15T14:51:57Z",
+   "last_seen": "2026-12-16T07:03:45Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
@@ -287,16 +322,17 @@
     "2026-12-13T10:04:55Z",
     "2026-12-14T02:02:10Z",
     "2026-12-14T17:42:48Z",
-    "2026-12-15T14:51:57Z"
+    "2026-12-15T14:51:57Z",
+    "2026-12-16T07:03:45Z"
    ]
   },
   {
    "validator_index": 1444018,
-   "checks": 23,
+   "checks": 24,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-15T14:51:57Z",
+   "last_seen": "2026-12-16T07:03:45Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -304,11 +340,11 @@
   },
   {
    "validator_index": 1491337,
-   "checks": 23,
+   "checks": 24,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-15T14:51:57Z",
+   "last_seen": "2026-12-16T07:03:45Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -316,11 +352,11 @@
   },
   {
    "validator_index": 1538050,
-   "checks": 23,
+   "checks": 24,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-15T14:51:57Z",
+   "last_seen": "2026-12-16T07:03:45Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -330,11 +366,11 @@
  "one_off_incidents": [
   {
    "validator_index": 43879,
-   "checks": 23,
+   "checks": 24,
    "incidents": 1,
    "degraded": 0,
-   "last_verdict": "MISSED",
-   "last_seen": "2026-12-15T14:51:57Z",
+   "last_verdict": "HEALTHY",
+   "last_seen": "2026-12-16T07:03:45Z",
    "incident_runs": [
     "2026-12-15T14:51:57Z"
    ]
