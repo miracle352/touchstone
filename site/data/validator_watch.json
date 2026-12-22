@@ -1,23 +1,24 @@
 {
- "updated": "2026-12-22T16:59:20Z",
- "runs": 50,
+ "updated": "2026-12-22T22:12:48Z",
+ "runs": 51,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
- "active_validators": 228,
- "validator_checks": 11400,
- "incident_checks": 60,
- "uptime_pct": 99.474,
+ "active_validators": 227,
+ "validator_checks": 11577,
+ "incident_checks": 62,
+ "uptime_pct": 99.464,
  "latest": {
-  "ts": "2026-12-22T16:59:20Z",
-  "checked_epoch": 497744,
+  "ts": "2026-12-22T22:12:48Z",
+  "checked_epoch": 497793,
   "counts": {
-   "HEALTHY": 196,
-   "EXITING": 31,
-   "NOT ACTIVE": 24,
-   "OFFLINE": 1
+   "HEALTHY": 195,
+   "EXITING": 30,
+   "NOT ACTIVE": 25,
+   "OFFLINE": 1,
+   "MISSED": 1
   },
-  "eth_on_validators_with_incidents": 1119.0,
-  "estimated_cost_per_day_eth": 0.003108,
+  "eth_on_validators_with_incidents": 1151.0,
+  "estimated_cost_per_day_eth": 0.006303,
   "incidents": [
    {
     "validator_index": 12040,
@@ -128,6 +129,12 @@
     "effective_balance_eth": 0.0
    },
    {
+    "validator_index": 935504,
+    "verdict": "MISSED",
+    "why": "missed its attestation (source -2128, target -3952 gwei) but was seen live: late or on a fork",
+    "effective_balance_eth": 32.0
+   },
+   {
     "validator_index": 937775,
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_done: not attesting, earns nothing",
@@ -213,8 +220,8 @@
    },
    {
     "validator_index": 1652466,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
+    "verdict": "NOT ACTIVE",
+    "why": "status exited_unslashed: not attesting, earns nothing",
     "effective_balance_eth": 32.0
    },
    {
@@ -360,11 +367,11 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 50,
-   "incidents": 50,
+   "checks": 51,
+   "incidents": 51,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-22T16:59:20Z",
+   "last_seen": "2026-12-22T22:12:48Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
@@ -415,16 +422,17 @@
     "2026-12-21T19:15:31Z",
     "2026-12-22T01:39:10Z",
     "2026-12-22T09:13:18Z",
-    "2026-12-22T16:59:20Z"
+    "2026-12-22T16:59:20Z",
+    "2026-12-22T22:12:48Z"
    ]
   },
   {
    "validator_index": 1491337,
-   "checks": 50,
+   "checks": 51,
    "incidents": 3,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T16:59:20Z",
+   "last_seen": "2026-12-22T22:12:48Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z",
@@ -433,11 +441,11 @@
   },
   {
    "validator_index": 43879,
-   "checks": 50,
+   "checks": 51,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T16:59:20Z",
+   "last_seen": "2026-12-22T22:12:48Z",
    "incident_runs": [
     "2026-12-15T14:51:57Z",
     "2026-12-21T09:20:14Z"
@@ -445,11 +453,11 @@
   },
   {
    "validator_index": 1444018,
-   "checks": 50,
+   "checks": 51,
    "incidents": 2,
    "degraded": 1,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T16:59:20Z",
+   "last_seen": "2026-12-22T22:12:48Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -457,11 +465,11 @@
   },
   {
    "validator_index": 1538050,
-   "checks": 50,
+   "checks": 51,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T16:59:20Z",
+   "last_seen": "2026-12-22T22:12:48Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -470,12 +478,23 @@
  ],
  "one_off_incidents": [
   {
+   "validator_index": 935504,
+   "checks": 51,
+   "incidents": 1,
+   "degraded": 0,
+   "last_verdict": "MISSED",
+   "last_seen": "2026-12-22T22:12:48Z",
+   "incident_runs": [
+    "2026-12-22T22:12:48Z"
+   ]
+  },
+  {
    "validator_index": 1654098,
-   "checks": 50,
+   "checks": 51,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T16:59:20Z",
+   "last_seen": "2026-12-22T22:12:48Z",
    "incident_runs": [
     "2026-12-17T06:19:30Z"
    ]
