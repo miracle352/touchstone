@@ -1,157 +1,24 @@
 {
- "updated": "2026-12-22T22:12:48Z",
- "runs": 51,
+ "updated": "2026-12-23T02:38:28Z",
+ "runs": 52,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 227,
- "validator_checks": 11577,
+ "validator_checks": 11711,
  "incident_checks": 62,
- "uptime_pct": 99.464,
+ "uptime_pct": 99.471,
  "latest": {
-  "ts": "2026-12-22T22:12:48Z",
-  "checked_epoch": 497793,
+  "ts": "2026-12-23T02:38:28Z",
+  "checked_epoch": 497835,
   "counts": {
-   "HEALTHY": 195,
-   "EXITING": 30,
-   "NOT ACTIVE": 25,
-   "OFFLINE": 1,
-   "MISSED": 1
+   "HEALTHY": 113,
+   "EXITING": 18,
+   "NOT ACTIVE": 18,
+   "DEGRADED": 3
   },
-  "eth_on_validators_with_incidents": 1151.0,
-  "estimated_cost_per_day_eth": 0.006303,
+  "eth_on_validators_with_incidents": 672.0,
+  "estimated_cost_per_day_eth": 0.0,
   "incidents": [
-   {
-    "validator_index": 12040,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 536731,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 574309,
-    "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_done: not attesting, earns nothing",
-    "effective_balance_eth": 0.0
-   },
-   {
-    "validator_index": 581215,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 603414,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 634591,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 647509,
-    "verdict": "NOT ACTIVE",
-    "why": "status exited_unslashed: not attesting, earns nothing",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 682812,
-    "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_done: not attesting, earns nothing",
-    "effective_balance_eth": 0.0
-   },
-   {
-    "validator_index": 691901,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 704845,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 804055,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 807013,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 825045,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 854242,
-    "verdict": "OFFLINE",
-    "why": "missed its attestation (source -2061, target -3828 gwei) and was not seen live",
-    "effective_balance_eth": 31.0
-   },
-   {
-    "validator_index": 857204,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 892463,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 921018,
-    "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_done: not attesting, earns nothing",
-    "effective_balance_eth": 0.0
-   },
-   {
-    "validator_index": 927284,
-    "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_done: not attesting, earns nothing",
-    "effective_balance_eth": 0.0
-   },
-   {
-    "validator_index": 935504,
-    "verdict": "MISSED",
-    "why": "missed its attestation (source -2128, target -3952 gwei) but was seen live: late or on a fork",
-    "effective_balance_eth": 32.0
-   },
-   {
-    "validator_index": 937775,
-    "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_done: not attesting, earns nothing",
-    "effective_balance_eth": 0.0
-   },
-   {
-    "validator_index": 967777,
-    "verdict": "NOT ACTIVE",
-    "why": "status withdrawal_done: not attesting, earns nothing",
-    "effective_balance_eth": 0.0
-   },
-   {
-    "validator_index": 1079010,
-    "verdict": "EXITING",
-    "why": "active but exiting: leaving the validator set",
-    "effective_balance_eth": 32.0
-   },
    {
     "validator_index": 1191922,
     "verdict": "EXITING",
@@ -219,6 +86,18 @@
     "effective_balance_eth": 32.0
    },
    {
+    "validator_index": 1595686,
+    "verdict": "EXITING",
+    "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 1647939,
+    "verdict": "DEGRADED",
+    "why": "attested, but the head vote earned 0 of 2045 gwei (wrong or late head)",
+    "effective_balance_eth": 32.0
+   },
+   {
     "validator_index": 1652466,
     "verdict": "NOT ACTIVE",
     "why": "status exited_unslashed: not attesting, earns nothing",
@@ -259,6 +138,12 @@
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_done: not attesting, earns nothing",
     "effective_balance_eth": 0.0
+   },
+   {
+    "validator_index": 1795383,
+    "verdict": "DEGRADED",
+    "why": "attested, but the head vote earned 0 of 2045 gwei (wrong or late head)",
+    "effective_balance_eth": 32.0
    },
    {
     "validator_index": 1800382,
@@ -306,6 +191,12 @@
     "validator_index": 2019653,
     "verdict": "NOT ACTIVE",
     "why": "status withdrawal_possible: not attesting, earns nothing",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 2037584,
+    "verdict": "DEGRADED",
+    "why": "attested, but the head vote earned 0 of 2045 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    },
    {
@@ -428,11 +319,11 @@
   },
   {
    "validator_index": 1491337,
-   "checks": 51,
+   "checks": 52,
    "incidents": 3,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T22:12:48Z",
+   "last_seen": "2026-12-23T02:38:28Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z",
@@ -453,11 +344,11 @@
   },
   {
    "validator_index": 1444018,
-   "checks": 51,
+   "checks": 52,
    "incidents": 2,
    "degraded": 1,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T22:12:48Z",
+   "last_seen": "2026-12-23T02:38:28Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -465,11 +356,11 @@
   },
   {
    "validator_index": 1538050,
-   "checks": 51,
+   "checks": 52,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T22:12:48Z",
+   "last_seen": "2026-12-23T02:38:28Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -490,11 +381,11 @@
   },
   {
    "validator_index": 1654098,
-   "checks": 51,
+   "checks": 52,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-22T22:12:48Z",
+   "last_seen": "2026-12-23T02:38:28Z",
    "incident_runs": [
     "2026-12-17T06:19:30Z"
    ]
