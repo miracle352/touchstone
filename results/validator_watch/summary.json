@@ -1,28 +1,35 @@
 {
- "updated": "2026-12-27T22:59:18Z",
- "runs": 71,
+ "updated": "2026-12-28T02:58:12Z",
+ "runs": 72,
  "first_run": "2026-12-04T20:41:24Z",
  "validators_watched": 252,
  "active_validators": 213,
- "validator_checks": 15036,
- "incident_checks": 89,
- "uptime_pct": 99.408,
+ "validator_checks": 15249,
+ "incident_checks": 90,
+ "uptime_pct": 99.41,
  "latest": {
-  "ts": "2026-12-27T22:59:18Z",
-  "checked_epoch": 498925,
+  "ts": "2026-12-28T02:58:12Z",
+  "checked_epoch": 498963,
   "counts": {
-   "HEALTHY": 193,
+   "HEALTHY": 192,
    "EXITING": 19,
+   "DEGRADED": 1,
    "NOT ACTIVE": 39,
    "OFFLINE": 1
   },
   "eth_on_validators_with_incidents": 735.0,
-  "estimated_cost_per_day_eth": 0.003095,
+  "estimated_cost_per_day_eth": 0.003096,
   "incidents": [
    {
     "validator_index": 12040,
     "verdict": "EXITING",
     "why": "active but exiting: leaving the validator set",
+    "effective_balance_eth": 32.0
+   },
+   {
+    "validator_index": 73419,
+    "verdict": "DEGRADED",
+    "why": "attested, but the head vote earned 0 of 2114 gwei (wrong or late head)",
     "effective_balance_eth": 32.0
    },
    {
@@ -378,11 +385,11 @@
  "repeat_offenders": [
   {
    "validator_index": 854242,
-   "checks": 70,
-   "incidents": 70,
+   "checks": 71,
+   "incidents": 71,
    "degraded": 0,
    "last_verdict": "OFFLINE",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-04T20:41:24Z",
     "2026-12-04T20:45:31Z",
@@ -453,16 +460,17 @@
     "2026-12-27T06:04:45Z",
     "2026-12-27T13:41:07Z",
     "2026-12-27T18:58:03Z",
-    "2026-12-27T22:59:18Z"
+    "2026-12-27T22:59:18Z",
+    "2026-12-28T02:58:12Z"
    ]
   },
   {
    "validator_index": 1491337,
-   "checks": 71,
+   "checks": 72,
    "incidents": 4,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z",
@@ -472,11 +480,11 @@
   },
   {
    "validator_index": 43879,
-   "checks": 70,
+   "checks": 71,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-15T14:51:57Z",
     "2026-12-21T09:20:14Z"
@@ -484,11 +492,11 @@
   },
   {
    "validator_index": 1444018,
-   "checks": 71,
+   "checks": 72,
    "incidents": 2,
    "degraded": 1,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -496,11 +504,11 @@
   },
   {
    "validator_index": 1538050,
-   "checks": 71,
+   "checks": 72,
    "incidents": 2,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-08T03:40:27Z",
     "2026-12-08T15:42:47Z"
@@ -510,99 +518,99 @@
  "one_off_incidents": [
   {
    "validator_index": 182441,
-   "checks": 70,
+   "checks": 71,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-25T20:41:50Z"
    ]
   },
   {
    "validator_index": 833091,
-   "checks": 70,
+   "checks": 71,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-24T23:37:53Z"
    ]
   },
   {
    "validator_index": 935504,
-   "checks": 70,
+   "checks": 71,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "EXITING",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-22T22:12:48Z"
    ]
   },
   {
    "validator_index": 1106427,
-   "checks": 70,
+   "checks": 71,
    "incidents": 1,
    "degraded": 1,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-25T20:41:50Z"
    ]
   },
   {
    "validator_index": 1108003,
-   "checks": 70,
+   "checks": 71,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-25T20:41:50Z"
    ]
   },
   {
    "validator_index": 1232804,
-   "checks": 71,
+   "checks": 72,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-24T23:37:53Z"
    ]
   },
   {
    "validator_index": 1654098,
-   "checks": 71,
+   "checks": 72,
    "incidents": 1,
    "degraded": 0,
    "last_verdict": "EXITING",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-17T06:19:30Z"
    ]
   },
   {
    "validator_index": 1795383,
-   "checks": 71,
+   "checks": 72,
    "incidents": 1,
    "degraded": 1,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-26T01:23:43Z"
    ]
   },
   {
    "validator_index": 1988735,
-   "checks": 71,
+   "checks": 72,
    "incidents": 1,
    "degraded": 1,
    "last_verdict": "HEALTHY",
-   "last_seen": "2026-12-27T22:59:18Z",
+   "last_seen": "2026-12-28T02:58:12Z",
    "incident_runs": [
     "2026-12-24T23:37:53Z"
    ]
